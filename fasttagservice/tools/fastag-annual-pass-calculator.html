@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASTag Annual Pass Calculator | Is the ₹3,000 Pass Worth It? — FASTag Service</title>
+    <meta name="description" content="Free calculator — work out whether the ₹3,000 NHAI FASTag Annual Pass saves you money. Enter your monthly National Highway trips and average toll to see your break-even point and yearly saving.">
+    <meta name="keywords" content="FASTag annual pass calculator, is FASTag annual pass worth it, NHAI annual pass 3000, FASTag annual pass savings, toll calculator India, annual pass break even">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#FFFFFF">
+    <link rel="canonical" href="https://fasttagservice.in/tools/fastag-annual-pass-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FASTag Annual Pass Calculator — Is the ₹3,000 Pass Worth It?">
+    <meta property="og:description" content="Enter your monthly highway trips and average toll. See instantly whether the NHAI annual pass saves you money.">
+    <meta property="og:image" content="https://fasttagservice.in/assets/images/og-image.png">
+    <meta property="og:url" content="https://fasttagservice.in/tools/fastag-annual-pass-calculator.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/subpage.css">
+    <style>
+      .calc{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:26px;}
+      .calc .out{margin-top:20px;border-top:1.5px solid var(--line);padding-top:20px;}
+      .verdict{font-family:'Montserrat';font-weight:800;font-size:1.35rem;margin-bottom:6px;}
+      .verdict.yes{color:#15803D;} .verdict.no{color:var(--accent-dark);}
+      .rows{margin-top:14px;}
+      .rrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.94rem;}
+      .rrow:last-child{border-bottom:0;}
+      .rrow b{font-family:'Montserrat';color:var(--ink);}
+      .big-save{font-family:'Montserrat';font-weight:900;font-size:2rem;color:var(--ink);}
+    </style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://fasttagservice.in/"},
+      {"@type":"ListItem","position":2,"name":"Tools","item":"https://fasttagservice.in/tools/"},
+      {"@type":"ListItem","position":3,"name":"Annual Pass Calculator","item":"https://fasttagservice.in/tools/fastag-annual-pass-calculator.html"}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"FASTag Annual Pass Calculator",
+     "applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://fasttagservice.in/tools/fastag-annual-pass-calculator.html",
+     "description":"Calculate whether the ₹3,000 NHAI FASTag Annual Pass saves money based on your monthly National Highway trips and average toll.",
+     "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+     "publisher":{"@type":"Organization","name":"FASTag Service","url":"https://fasttagservice.in/"}}
+    </script>
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Y0YVRBM8Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8Y0YVRBM8Q');
+    </script>
+</head>
+<body>
+
+<div class="loader" id="loader"><div class="spin"></div></div>
+
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="../index.html" class="brand" aria-label="FASTag Service home">
+            <img src="../assets/images/logo.svg" alt="FASTag Service logo">
+            <span><span class="bt">FASTag<span class="in">Service</span></span><span class="bs">Issue · Recharge · KYC</span></span>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="../index.html#banks">Banks</a></li>
+            <li><a href="../cities/index.html">Cities</a></li>
+            <li><a href="../blog/index.html">Guides</a></li>
+            <li><a href="../index.html#contact" class="nav-cta">Get FASTag</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<header class="subhero">
+    <div class="container">
+        <div class="crumb"><a href="../index.html">Home</a> / Tools / Annual Pass Calculator</div>
+        <div class="ic-lg"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-rupee"/></svg></div>
+        <h1>Is the ₹3,000 FASTag Annual Pass worth it for you?</h1>
+        <p>The NHAI annual pass costs a flat ₹3,000 and covers 200 trips or one year on National Highways — whichever runs out first. Put your own numbers in and find out if it pays.</p>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container layout">
+        <div class="prose">
+            <div class="calc">
+                <h3 style="margin-bottom:4px">Your highway travel</h3>
+                <p class="sub" style="color:var(--text-mid);font-size:.9rem;margin-bottom:18px">Estimate is fine — you can change it and see the effect instantly.</p>
+                <div class="frow two">
+                    <div>
+                        <label for="trips">National Highway trips per month</label>
+                        <input id="trips" type="number" min="0" max="200" step="1" value="12">
+                    </div>
+                    <div>
+                        <label for="toll">Average toll per trip (₹)</label>
+                        <input id="toll" type="number" min="0" max="2000" step="5" value="85">
+                    </div>
+                </div>
+
+                <div class="out" id="out" aria-live="polite"></div>
+            </div>
+
+            <h2>How the pass actually works</h2>
+            <p>The pass is a flat ₹3,000 linked to your existing FASTag. It stays valid for <strong>one year or 200 trips, whichever comes first</strong> — so if you burn through 200 trips in seven months, it expires then.</p>
+            <ul class="ticks">
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> For <strong>private, non-commercial</strong> cars, jeeps and vans (Class 4)</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> Works at <strong>NHAI National Highway fee plazas only</strong></li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> Needs a valid, <strong>KYC-complete FASTag</strong> already on the vehicle</li>
+            </ul>
+            <div class="callout"><strong>Where it doesn't apply:</strong> state highway tolls, most private expressways and city/municipal tolls are outside the pass. If most of your driving is on those, the maths above will overstate the benefit.</div>
+
+            <h2>The short version</h2>
+            <p>₹3,000 spread over the full 200 trips works out to <strong>₹15 per trip</strong>. So the pass wins whenever your average National Highway toll is comfortably above ₹15 <em>and</em> you actually make enough trips in the year to use it. Occasional highway drivers usually don't get there; daily commuters on a tolled NH almost always do.</p>
+
+            <h2>Want us to activate it?</h2>
+            <p>If the numbers work for you, we can activate the annual pass on your existing tag — send your vehicle number and we'll confirm eligibility first. See the <a href="../services/fastag-annual-pass.html">annual pass service page</a> for what's needed.</p>
+        </div>
+
+        <aside class="aside">
+            <div class="acard">
+                <h3>Activate the annual pass</h3>
+                <p style="margin-top:8px">We'll check your tag is eligible and KYC-complete, then activate the pass for you.</p>
+                <a href="https://wa.me/919452181700?text=Hi%2C%20I%20want%20the%20FASTag%20annual%20pass" class="btn btn-wa"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg> WhatsApp us</a>
+                <a href="../index.html#contact" class="btn btn-outline">Request a callback</a>
+            </div>
+            <div class="acard dark">
+                <h3>Pass at a glance</h3>
+                <ul class="alist" style="margin-top:10px">
+                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> ₹3,000 flat</li>
+                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> 1 year or 200 trips</li>
+                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> Private cars only</li>
+                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> NHAI highways only</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="section" style="background:var(--bg-2)">
+    <div class="container">
+        <div class="section-head center"><span class="eyebrow">More</span><h2 class="section-title">Related</h2></div>
+        <div class="related">
+            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-ticket"/></svg></div><h3>Annual pass service</h3><p>What's needed and how we activate it.</p><a href="../services/fastag-annual-pass.html">Learn more <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>
+            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-book"/></svg></div><h3>Annual pass explained</h3><p>Eligibility, coverage and the catch.</p><a href="../blog/fastag-annual-pass-explained.html">Read guide <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>
+            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-search"/></svg></div><h3>Status check</h3><p>Is your tag active and KYC-clean?</p><a href="../services/fastag-status-check.html">Check status <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="../index.html" class="brand"><img src="../assets/images/logo.svg" alt="FASTag Service" style="width:42px;height:42px"><span><span class="bt">FASTag<span class="in" style="color:var(--accent)">Service</span></span><span class="bs">Issue · Recharge · KYC</span></span></a>
+                <p>Your one-stop FASTag partner — new tags, recharge, KYC, replacement, status checks and e-challan help for every vehicle, across India.</p>
+                <div class="socials"><a href="https://wa.me/919452181700" aria-label="WhatsApp"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg></a><a href="tel:+919452181700" aria-label="Call"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg></a></div>
+            </div>
+            <div><h4>Services</h4><ul class="footer-links"><li><a href="../services/new-fastag.html">New FASTag</a></li><li><a href="../services/fastag-recharge.html">Recharge</a></li><li><a href="../services/fastag-kyc-update.html">KYC update</a></li><li><a href="../services/fastag-replacement.html">Replacement</a></li><li><a href="../services/fastag-annual-pass.html">Annual pass</a></li><li><a href="../services/fastag-status-check.html">Status check</a></li><li><a href="../services/e-challan.html">E-challan</a></li></ul></div>
+            <div><h4>Company</h4><ul class="footer-links"><li><a href="../cities/index.html">All cities</a></li><li><a href="../pricing.html">Charges</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog/index.html">Guides &amp; blog</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div>
+            <div class="footer-contact"><h4>Reach us</h4><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>+91 94521 81700</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017</span></div></div>
+        </div>
+        <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in — All rights reserved.</div><div>New FASTag · Recharge · KYC · Status · E-challan</div></div>
+    </div>
+    <div class="disclaimer"><div class="container">FASTagService.in is an independent FASTag service facilitator. We are not affiliated with, endorsed by, or an official channel of NHAI, IHMCL, NPCI or any issuing bank. Calculator results are estimates based on the figures you enter and the published ₹3,000 / 200-trip terms — actual savings depend on the plazas you use.</div></div>
+</footer>
+
+<a href="https://wa.me/919452181700?text=Hi%2C%20I%20need%20help%20with%20FASTag" class="wa-float" aria-label="Chat on WhatsApp"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg></a>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up"/></svg></button>
+
+<script>
+(function(){
+  var PASS = 3000, TRIP_CAP = 200;
+  var trips = document.getElementById('trips'),
+      toll  = document.getElementById('toll'),
+      out   = document.getElementById('out');
+  var inr = function(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); };
+
+  function calc(){
+    var pm = Math.max(0, parseFloat(trips.value) || 0);
+    var t  = Math.max(0, parseFloat(toll.value)  || 0);
+    var yearly = pm * 12;
+    var covered = Math.min(yearly, TRIP_CAP);      // pass only covers 200 trips
+    var payg = yearly * t;                          // cost without the pass
+    var withPass = PASS + Math.max(0, yearly - TRIP_CAP) * t; // pass + overflow trips
+    var saving = payg - withPass;
+    var breakEven = t > 0 ? Math.ceil(PASS / t) : 0;
+
+    if (pm === 0 || t === 0) {
+      out.innerHTML = '<p style="color:var(--text-mid)">Enter your trips and average toll to see the result.</p>';
+      return;
+    }
+    var worth = saving > 0;
+    out.innerHTML =
+      '<div class="verdict ' + (worth ? 'yes' : 'no') + '">' +
+        (worth ? 'Worth it — the pass saves you money' : 'Not worth it at these numbers') + '</div>' +
+      '<div class="big-save">' + (worth ? inr(saving) + ' saved a year' : inr(-saving) + ' more than pay-as-you-go') + '</div>' +
+      '<div class="rows">' +
+        '<div class="rrow"><span>Trips a year</span><b>' + yearly.toLocaleString('en-IN') + '</b></div>' +
+        '<div class="rrow"><span>Covered by the pass (max 200)</span><b>' + covered.toLocaleString('en-IN') + '</b></div>' +
+        '<div class="rrow"><span>Paying toll each time</span><b>' + inr(payg) + '</b></div>' +
+        '<div class="rrow"><span>With the ₹3,000 pass' + (yearly > TRIP_CAP ? ' (plus ' + (yearly - TRIP_CAP) + ' extra trips)' : '') + '</span><b>' + inr(withPass) + '</b></div>' +
+        '<div class="rrow"><span>Break-even</span><b>' + breakEven + ' trips at ' + inr(t) + '</b></div>' +
+      '</div>' +
+      '<p style="margin-top:14px;font-size:.86rem;color:var(--text-soft)">Assumes every trip is at an NHAI National Highway plaza. State highway, private expressway and city tolls are not covered by the pass.</p>';
+  }
+  trips.addEventListener('input', calc);
+  toll.addEventListener('input', calc);
+  calc();
+})();
+</script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

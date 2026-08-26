@@ -1,0 +1,81 @@
+/* Subpage / article styles — loaded after style.css */
+.subhero{background:var(--surface);border-bottom:1px solid var(--line);padding:calc(var(--header-h) + 40px) 0 52px;}
+.subhero .container{position:relative;z-index:2;}
+.subhero .crumb{color:var(--text-soft);padding:0 0 14px;}
+.subhero .crumb a{color:var(--text);}
+.subhero .crumb a:hover{color:var(--accent);}
+.subhero .ic-lg{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;
+  font-size:1.4rem;color:var(--accent);margin-bottom:16px;}
+.subhero h1{color:var(--ink);font-size:clamp(1.9rem,3.8vw,2.8rem);max-width:740px;}
+.subhero p{color:var(--text-mid);font-size:1.04rem;max-width:600px;margin-top:14px;}
+.subhero .hero-ctas{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;}
+
+.layout{display:grid;grid-template-columns:1fr 320px;gap:44px;align-items:start;}
+.prose h2{font-size:1.5rem;margin:32px 0 12px;}
+.prose h2:first-child{margin-top:0;}
+.prose h3{font-size:1.1rem;margin:22px 0 7px;}
+.prose p{color:var(--text-mid);margin-bottom:13px;}
+.prose ul.ticks{margin:8px 0 16px;}
+.prose ul.ticks li{display:flex;gap:10px;align-items:flex-start;color:var(--text-mid);padding:5px 0;}
+.prose ul.ticks li .svgi{color:var(--accent);margin-top:5px;font-size:.85rem;}
+.prose .callout{background:var(--accent-soft);border:1.5px solid #FFD9B8;border-radius:var(--r-md);padding:16px 20px;margin:18px 0;color:var(--text);}
+
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px;}
+.doc{display:flex;gap:11px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:13px 15px;}
+.doc .svgi{color:var(--accent);font-size:1.1rem;}
+.doc b{display:block;color:var(--ink);font-size:.92rem;}
+.doc span{font-size:.78rem;color:var(--text-soft);}
+
+.aside{position:sticky;top:92px;display:flex;flex-direction:column;gap:16px;}
+.acard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:22px;}
+.acard.dark{background:var(--ink);color:#fff;border-color:var(--ink);}
+.acard h3{font-size:1.08rem;margin-bottom:5px;}
+.acard.dark h3{color:#fff;}
+.acard p{font-size:.86rem;color:var(--text-mid);margin-bottom:14px;}
+.acard.dark p{color:rgba(255,255,255,.7);}
+.acard .btn{width:100%;margin-bottom:9px;}
+.acard.dark .btn-outline{border-color:#fff;color:#fff;}
+.acard.dark .btn-outline:hover{background:#fff;color:var(--ink);}
+.price-tag{font-family:'Montserrat';font-weight:800;font-size:1.9rem;color:var(--ink);}
+.price-tag small{font-size:.85rem;color:var(--text-soft);font-weight:500;}
+.alist li{display:flex;gap:9px;align-items:flex-start;color:rgba(255,255,255,.8);font-size:.87rem;padding:4px 0;}
+.alist li .svgi{color:var(--accent);margin-top:4px;font-size:.8rem;}
+
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.rcard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:22px;transition:border-color .2s var(--ease);}
+.rcard:hover{border-color:var(--ink);}
+.rcard .ic{color:var(--accent);font-size:1.25rem;margin-bottom:9px;display:flex;}
+.rcard h3{font-size:1.02rem;margin-bottom:5px;}
+.rcard p{color:var(--text-mid);font-size:.87rem;margin-bottom:9px;}
+.rcard a{color:var(--ink);font-weight:600;font-size:.87rem;border-bottom:2px solid var(--accent);padding-bottom:1px;}
+
+/* Blog */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.bcard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:border-color .2s var(--ease);}
+.bcard:hover{border-color:var(--ink);}
+.bcard .top{height:104px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-size:1.8rem;}
+.bcard .body{padding:20px;}
+.bcard .cat{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+.bcard h3{font-size:1.08rem;margin:7px 0;}
+.bcard p{color:var(--text-mid);font-size:.88rem;margin-bottom:11px;}
+.bcard a.more{color:var(--ink);font-weight:600;font-size:.87rem;border-bottom:2px solid var(--accent);padding-bottom:1px;}
+
+/* Service areas (Pune) */
+.area-zone{margin-bottom:26px;}
+.area-zone h3{font-size:1.08rem;margin-bottom:12px;display:flex;align-items:center;gap:9px;}
+.area-zone h3 .svgi{color:var(--accent);}
+.area-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.area{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:9px;
+  padding:10px 12px;font-size:.86rem;color:var(--text-mid);transition:border-color .2s var(--ease);}
+.area:hover{border-color:var(--ink);color:var(--ink);}
+.area .svgi{color:var(--accent);font-size:.74rem;flex:0 0 auto;}
+
+@media(max-width:992px){
+  .layout{grid-template-columns:1fr;}
+  .aside{position:static;}
+  .related,.blog-grid{grid-template-columns:1fr;}
+  .docs-grid{grid-template-columns:1fr;}
+  .area-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:640px){ .area-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:420px){ .area-grid{grid-template-columns:1fr;} }

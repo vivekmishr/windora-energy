@@ -1,0 +1,153 @@
+/* FASTag Service — main.js */
+(function () {
+  // Loader
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var l = document.getElementById('loader');
+      if (l) l.classList.add('hidden');
+    }, 600);
+  });
+
+  // Navbar scroll state + back-to-top
+  var navbar = document.getElementById('navbar');
+  var toTop = document.getElementById('toTop');
+  function onScroll() {
+    var y = window.scrollY;
+    if (navbar) navbar.classList.toggle('scrolled', y > 40);
+    if (toTop) toTop.classList.toggle('show', y > 500);
+    spyNav();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // Mobile menu
+  var burger = document.getElementById('hamburger');
+  var menu = document.getElementById('navMenu');
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      burger.classList.toggle('active');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        burger.classList.remove('active');
+        menu.classList.remove('open');
+      });
+    });
+  }
+
+  // Scroll-spy active nav link
+  var sections = document.querySelectorAll('section[id]');
+  var links = document.querySelectorAll('.nav-menu a[href^="#"]');
+  function spyNav() {
+    var cur = '';
+    sections.forEach(function (s) {
+      if (window.scrollY >= s.offsetTop - 130) cur = s.getAttribute('id');
+    });
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }
+
+  // Typing effect
+  var typeEl = document.getElementById('typing');
+  if (typeEl) {
+    var words = (typeEl.dataset.words || 'cars,bikes,trucks,fleets').split(',');
+    var wi = 0, ci = 0, del = false;
+    (function tick() {
+      var w = words[wi];
+      typeEl.textContent = w.substring(0, ci);
+      if (!del && ci < w.length) { ci++; setTimeout(tick, 90); }
+      else if (del && ci > 0) { ci--; setTimeout(tick, 45); }
+      else {
+        if (!del) { del = true; setTimeout(tick, 1300); }
+        else { del = false; wi = (wi + 1) % words.length; setTimeout(tick, 220); }
+      }
+    })();
+  }
+
+  // Reveal on scroll
+  var revs = document.querySelectorAll('.reveal');
+  var ro = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  revs.forEach(function (el) { ro.observe(el); });
+
+  // Counters
+  var counters = document.querySelectorAll('[data-count]');
+  var co = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && !e.target.dataset.done) {
+        e.target.dataset.done = '1';
+        var target = parseFloat(e.target.dataset.count);
+        var suffix = e.target.dataset.suffix || '';
+        var dur = 1600, start = performance.now();
+        (function step(now) {
+          var p = Math.min((now - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          var val = target * eased;
+          e.target.textContent = (target % 1 === 0 ? Math.floor(val) : val.toFixed(1)).toLocaleString() + suffix;
+          if (p < 1) requestAnimationFrame(step);
+          else e.target.textContent = target.toLocaleString() + suffix;
+        })(start);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function (el) { co.observe(el); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var ans = item.querySelector('.faq-a');
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function (o) {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!open) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+    });
+  });
+
+  // Contact form -> email (FormSubmit). Email is the only delivery path,
+  // so failures must surface rather than silently losing the enquiry.
+  var form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var honey = form.querySelector('[name="_honey"]');
+      if (honey && honey.value) return;
+
+      var btn = form.querySelector('button[type="submit"]');
+      var original = btn ? btn.innerHTML : '';
+      var note = form.querySelector('.form-note');
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+      fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (d) {
+          if (d.success !== true && d.success !== 'true') throw new Error('not sent');
+          form.classList.add('is-sent');
+          var done = document.getElementById('formDone');
+          if (done) done.classList.add('show');
+        })
+        .catch(function () {
+          if (btn) { btn.disabled = false; btn.innerHTML = original; }
+          if (note) {
+            note.textContent = 'Sorry — that didn’t go through. Please call or WhatsApp us on +91 94521 81700.';
+            note.style.color = '#C2410C';
+          }
+        });
+    });
+  }
+
+  // Year
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();

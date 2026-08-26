@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1350px; }
+  body{
+    font-family:'Poppins',sans-serif;
+    background:
+      radial-gradient(1000px 720px at 88% 6%, rgba(244,180,0,.30), transparent 58%),
+      radial-gradient(1000px 800px at 6% 100%, rgba(45,154,75,.55), transparent 60%),
+      linear-gradient(162deg,#06182E 0%,#0A2540 46%,#0F3D33 100%);
+    color:#fff; overflow:hidden; position:relative;
+  }
+  .grid-lines{position:absolute;inset:0;background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(ellipse at 40% 50%,#000 35%,transparent 80%);}
+  .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:64px 64px 0;}
+
+  .top{display:flex;justify-content:space-between;align-items:center;}
+  .brand{display:flex;align-items:center;gap:16px;}
+  .emblem{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.08);
+    border:2px solid rgba(59,192,97,.6);display:grid;place-items:center;}
+  .brand .bt{font-family:'Montserrat';font-weight:900;font-size:26px;letter-spacing:.5px;line-height:1;}
+  .brand .bs{font-size:12.5px;letter-spacing:3px;color:#8FE0AB;font-weight:600;margin-top:5px;text-transform:uppercase;}
+  .newpill{font-family:'Montserrat';font-weight:800;font-size:15px;letter-spacing:2px;
+    background:linear-gradient(120deg,#3bc061,#2196F3);padding:11px 20px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(45,154,75,.45);}
+
+  .eyebrow{margin-top:50px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;
+    font-family:'Montserrat';font-weight:700;font-size:16px;letter-spacing:3.5px;color:#7DE0A0;text-transform:uppercase;
+    background:rgba(45,154,75,.16);border:1px solid rgba(61,192,97,.4);padding:10px 18px;border-radius:999px;}
+  h1{font-family:'Montserrat';font-weight:900;font-size:90px;line-height:.98;margin-top:20px;letter-spacing:-1px;}
+  h1 .ac{background:linear-gradient(120deg,#3bc061 0%,#64B5F6 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .sub{margin-top:22px;font-size:26px;font-weight:500;color:#CDE6D6;max-width:620px;line-height:1.45;}
+
+  .stage{position:relative;flex:1;min-height:0;}
+  .stage svg{position:absolute;right:-10px;top:-186px;width:520px;}
+
+  .proof{position:absolute;left:0;bottom:236px;display:flex;align-items:center;gap:20px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-left:6px solid #3bc061;border-radius:16px;padding:22px 26px;max-width:560px;backdrop-filter:blur(6px);}
+  .proof .big{font-family:'Montserrat';font-weight:900;font-size:40px;line-height:1;white-space:nowrap;}
+  .proof .big .down{color:#3bc061;}
+  .proof .pl{font-size:16px;color:#A9C7B6;margin-top:6px;}
+
+  .chips{position:absolute;left:0;bottom:120px;display:flex;flex-wrap:wrap;gap:14px;max-width:760px;}
+  .chip{display:inline-flex;align-items:center;gap:11px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:13px 20px;font-size:20px;font-weight:600;}
+  .chip i{width:11px;height:11px;border-radius:50%;background:#3bc061;display:inline-block;}
+  .chip.b i{background:#64B5F6;} .chip.y i{background:#F4B400;}
+
+  .footer{margin:0 -64px;background:linear-gradient(120deg,#2D9A4B,#0E7490);padding:30px 64px;
+    display:flex;justify-content:space-between;align-items:center;}
+  .foot-item{display:flex;align-items:center;gap:14px;}
+  .foot-item .fic{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;}
+  .foot-item .fic svg{width:26px;height:26px;}
+  .foot-item .fl{font-size:13px;letter-spacing:2px;color:#E4F6EA;text-transform:uppercase;font-weight:600;}
+  .foot-item .fv{font-family:'Montserrat';font-weight:800;font-size:25px;line-height:1.15;}
+  .foot-sep{width:1px;height:54px;background:rgba(255,255,255,.32);}
+</style>
+</head>
+<body>
+<div class="grid-lines"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <span class="emblem">
+        <svg viewBox="0 0 320 320" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(160,160)">
+            <circle r="148" fill="none" stroke="#3bc061" stroke-width="14"/>
+            <path d="M -120 65 Q -83 18 -10 28 Q -37 83 -102 88 Q -120 83 -120 65 Z" fill="#22C55E"/>
+            <path d="M 120 65 Q 83 14 5 26 Q 32 88 102 91 Q 120 86 120 65 Z" fill="#16A34A"/>
+            <path d="M -65 -84 L 0 46 L 65 -84 L 46 -84 L 0 9 L -46 -84 Z" fill="#64B5F6"/>
+            <circle cx="0" cy="-106" r="9" fill="#3bc061"/>
+          </g>
+        </svg>
+      </span>
+      <span>
+        <div class="bt">WINDORA ENERGY</div>
+        <div class="bs">Wind · Solar · Hybrid</div>
+      </span>
+    </div>
+    <div class="newpill">GO GREEN</div>
+  </div>
+
+  <div class="eyebrow">Engineered for low-wind performance</div>
+  <h1>Cut your bills.<br><span class="ac">Beat power cuts.</span></h1>
+  <p class="sub">Vertical-axis wind turbines + solar, built for Indian rooftops. Near-silent, low-wind optimised, working day and night.</p>
+
+  <div class="stage">
+    <svg viewBox="0 0 520 620" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E6F4EA"/><stop offset="1" stop-color="#9FD8B2"/>
+        </linearGradient>
+        <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#0E7490"/>
+        </linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFE39A"/><stop offset="60%" stop-color="#F4B400" stop-opacity=".7"/><stop offset="100%" stop-color="#F4B400" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- sun -->
+      <circle cx="392" cy="120" r="120" fill="url(#sun)"/>
+      <circle cx="392" cy="120" r="46" fill="#FFD24D"/>
+
+      <!-- wind swooshes -->
+      <g fill="none" stroke="#9FE0FF" stroke-width="5" stroke-linecap="round" opacity=".55">
+        <path d="M40 120 q70 -26 150 0"/>
+        <path d="M30 168 q90 -30 190 0"/>
+        <path d="M55 214 q70 -24 150 0"/>
+      </g>
+
+      <!-- vertical-axis (helical) turbine -->
+      <g>
+        <rect x="150" y="300" width="14" height="250" fill="#5C6B82"/>
+        <ellipse cx="157" cy="556" rx="62" ry="14" fill="rgba(0,0,0,.25)"/>
+        <g transform="translate(157,210)">
+          <line x1="0" y1="0" x2="0" y2="190" stroke="#94A3B8" stroke-width="8"/>
+          <path d="M0 4 C 70 40, 70 100, 0 96 C -70 92, -70 150, 0 188" fill="none" stroke="url(#blade)" stroke-width="20" stroke-linecap="round"/>
+          <path d="M0 4 C -70 40, -70 100, 0 96 C 70 92, 70 150, 0 188" fill="none" stroke="url(#blade)" stroke-width="20" stroke-linecap="round" opacity=".82"/>
+          <circle cx="0" cy="0" r="13" fill="#E6F4EA"/>
+          <circle cx="0" cy="190" r="11" fill="#CBD5E1"/>
+        </g>
+      </g>
+
+      <!-- house + solar -->
+      <g>
+        <rect x="288" y="430" width="200" height="120" fill="#13314f"/>
+        <path d="M278 430 L388 360 L498 430 Z" fill="#0c2540"/>
+        <!-- solar panel on roof -->
+        <g transform="rotate(-32 388 398)">
+          <rect x="338" y="382" width="100" height="58" rx="4" fill="url(#panel)" stroke="#22D3EE" stroke-width="2"/>
+          <g stroke="#22D3EE" stroke-width="1.4" opacity=".7">
+            <line x1="371" y1="382" x2="371" y2="440"/><line x1="404" y1="382" x2="404" y2="440"/>
+            <line x1="338" y1="401" x2="438" y2="401"/><line x1="338" y1="420" x2="438" y2="420"/>
+          </g>
+        </g>
+        <!-- door + windows -->
+        <rect x="372" y="486" width="40" height="64" fill="#3bc061"/>
+        <rect x="306" y="470" width="40" height="34" fill="#F4B400" opacity=".85"/>
+        <rect x="430" y="470" width="40" height="34" fill="#F4B400" opacity=".85"/>
+      </g>
+
+      <!-- ground -->
+      <rect x="0" y="548" width="520" height="8" fill="#0a3a2c"/>
+      <!-- energy spark -->
+      <g fill="#FFD24D"><polygon points="240,250 248,272 270,280 248,288 240,310 232,288 210,280 232,272"/></g>
+    </svg>
+  </div>
+
+  <div class="proof">
+    <div>
+      <div class="big">₹11,000 <span class="down">→ ₹2,200</span></div>
+      <div class="pl">Real customer's monthly bill — first billing cycle, 5 kW hybrid</div>
+    </div>
+  </div>
+
+  <div class="chips">
+    <span class="chip"><i></i>&lt; 35 dB — near silent</span>
+    <span class="chip b"><i></i>Works in low wind</span>
+    <span class="chip y"><i></i>Rooftop-ready</span>
+    <span class="chip"><i></i>1 – 100+ kW</span>
+    <span class="chip b"><i></i>Wind + Solar hybrid</span>
+  </div>
+
+  <div class="footer">
+    <div class="foot-item">
+      <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span><div class="fl">Call / WhatsApp</div><div class="fv">+91 91373 69043</div></span>
+    </div>
+    <div class="foot-sep"></div>
+    <div class="foot-item">
+      <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
+      <span><div class="fl">Get started</div><div class="fv">Free Video Site Analysis</div></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

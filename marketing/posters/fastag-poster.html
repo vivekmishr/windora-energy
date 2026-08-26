@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1350px; }
+  body {
+    font-family:'Poppins',sans-serif;
+    background:
+      radial-gradient(1100px 700px at 82% -8%, rgba(14,165,233,.45), transparent 60%),
+      radial-gradient(900px 700px at 8% 108%, rgba(34,197,94,.28), transparent 60%),
+      linear-gradient(160deg,#0A1E3F 0%,#0D2A57 48%,#103B7E 100%);
+    color:#fff; overflow:hidden; position:relative;
+  }
+  .grid-lines{position:absolute;inset:0;background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 35%,transparent 78%);}
+  .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:64px 64px 0;}
+
+  .top{display:flex;justify-content:space-between;align-items:center;}
+  .brand{display:flex;align-items:center;gap:16px;}
+  .emblem{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;}
+  .brand .bt{font-family:'Montserrat';font-weight:800;font-size:23px;letter-spacing:.5px;line-height:1;}
+  .brand .bs{font-size:13px;letter-spacing:3px;color:#9FC6FF;font-weight:600;margin-top:5px;text-transform:uppercase;}
+  .newpill{font-family:'Montserrat';font-weight:800;font-size:15px;letter-spacing:2px;
+    background:linear-gradient(120deg,#22C55E,#0EA5E9);padding:11px 20px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(14,165,233,.5);}
+
+  .eyebrow{margin-top:54px;display:inline-flex;align-self:flex-start;align-items:center;gap:10px;
+    font-family:'Montserrat';font-weight:700;font-size:17px;letter-spacing:4px;color:#FFD466;text-transform:uppercase;}
+  .eyebrow .ftag{background:#FFC83D;color:#0A1E3F;font-weight:900;padding:5px 11px;border-radius:6px;letter-spacing:1px;}
+  h1{font-family:'Montserrat';font-weight:900;font-size:108px;line-height:.96;margin-top:18px;letter-spacing:-1px;}
+  h1 .ac{background:linear-gradient(120deg,#38BDF8 0%,#22C55E 70%,#A3E635 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .sub{margin-top:22px;font-size:27px;font-weight:500;color:#D6E6FF;max-width:760px;line-height:1.4;}
+
+  .art{position:relative;height:340px;margin-top:8px;}
+  .art svg{position:absolute;left:50%;transform:translateX(-50%);width:880px;}
+
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;}
+  .chip{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 22px;backdrop-filter:blur(6px);}
+  .chip .ic{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#2196F3,#0EA5E9);
+    display:grid;place-items:center;flex:0 0 auto;}
+  .chip .ic svg{width:26px;height:26px;}
+  .chip .tt{font-family:'Montserrat';font-weight:700;font-size:23px;line-height:1.1;}
+  .chip .ds{font-size:15px;color:#AFC8E8;margin-top:3px;}
+
+  .vehicles{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:19px;color:#CFE0F7;font-weight:500;}
+  .vehicles b{color:#fff;font-weight:700;}
+  .dot{width:6px;height:6px;border-radius:50%;background:#38BDF8;}
+
+  .footer{margin:30px -64px 0;background:linear-gradient(120deg,#0EA5E9,#1D4ED8);padding:30px 64px;
+    display:flex;justify-content:space-between;align-items:center;}
+  .foot-item{display:flex;align-items:center;gap:14px;}
+  .foot-item .fic{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;}
+  .foot-item .fic svg{width:26px;height:26px;}
+  .foot-item .fl{font-size:13px;letter-spacing:2px;color:#D6ECFF;text-transform:uppercase;font-weight:600;}
+  .foot-item .fv{font-family:'Montserrat';font-weight:800;font-size:25px;line-height:1.15;}
+  .foot-sep{width:1px;height:54px;background:rgba(255,255,255,.3);}
+</style>
+</head>
+<body>
+<div class="grid-lines"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <span class="emblem">
+        <svg viewBox="0 0 320 320" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(160,160)">
+            <circle r="148" fill="none" stroke="#0EA5E9" stroke-width="14"/>
+            <path d="M -120 65 Q -83 18 -10 28 Q -37 83 -102 88 Q -120 83 -120 65 Z" fill="#22C55E"/>
+            <path d="M 120 65 Q 83 14 5 26 Q 32 88 102 91 Q 120 86 120 65 Z" fill="#16A34A"/>
+            <path d="M -65 -84 L 0 46 L 65 -84 L 46 -84 L 0 9 L -46 -84 Z" fill="#1E40AF"/>
+            <circle cx="0" cy="-106" r="9" fill="#22C55E"/>
+          </g>
+        </svg>
+      </span>
+      <span>
+        <div class="bt">VIVEK FASTag POINT</div>
+        <div class="bs">A Vivek Enterprises Service</div>
+      </span>
+    </div>
+    <div class="newpill">NEW SERVICE</div>
+  </div>
+
+  <div class="eyebrow"><span class="ftag">FASTag</span> for every vehicle</div>
+  <h1>Tag it.<br><span class="ac">Skip the queue.</span></h1>
+  <p class="sub">New tag, instant recharge, KYC &amp; replacement — sorted at one counter. No app confusion, no cash at the booth.</p>
+
+  <div class="art">
+    <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sign" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#2196F3"/><stop offset=".5" stop-color="#0EA5E9"/><stop offset="1" stop-color="#1E40AF"/>
+        </linearGradient>
+        <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#16A34A"/>
+        </linearGradient>
+      </defs>
+      <!-- road -->
+      <rect x="0" y="248" width="880" height="72" fill="rgba(15,23,42,.55)"/>
+      <g fill="#FFC83D" opacity=".9">
+        <rect x="60" y="288" width="50" height="8" rx="4"/><rect x="160" y="288" width="50" height="8" rx="4"/>
+        <rect x="260" y="288" width="50" height="8" rx="4"/><rect x="360" y="288" width="50" height="8" rx="4"/>
+        <rect x="470" y="288" width="50" height="8" rx="4"/><rect x="570" y="288" width="50" height="8" rx="4"/>
+        <rect x="670" y="288" width="50" height="8" rx="4"/><rect x="770" y="288" width="50" height="8" rx="4"/>
+      </g>
+      <!-- gantry -->
+      <rect x="250" y="92" width="18" height="160" rx="4" fill="#7C8BA1"/>
+      <rect x="612" y="92" width="18" height="160" rx="4" fill="#7C8BA1"/>
+      <rect x="250" y="80" width="380" height="22" rx="5" fill="#5C6B82"/>
+      <!-- sign -->
+      <rect x="350" y="26" width="180" height="58" rx="12" fill="url(#sign)"/>
+      <text x="440" y="66" font-family="Montserrat,sans-serif" font-weight="800" font-size="32" text-anchor="middle" fill="#fff" letter-spacing="1">FASTag</text>
+      <!-- reader + waves -->
+      <rect x="426" y="104" width="30" height="18" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+      <g fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round">
+        <path d="M436 132 q-16 16 -16 40" opacity=".9"/>
+        <path d="M424 130 q-26 22 -26 50" opacity=".5"/>
+      </g>
+      <!-- car -->
+      <g transform="translate(372,150)">
+        <path d="M 0 100 L 16 36 Q 20 22 40 22 L 120 22 Q 140 22 148 36 L 168 100 Z" fill="url(#car)"/>
+        <path d="M 30 34 L 42 68 L 78 68 L 78 34 Z" fill="#BAE6FD"/>
+        <path d="M 90 34 L 90 68 L 132 68 L 122 34 Z" fill="#BAE6FD"/>
+        <rect x="-6" y="92" width="180" height="18" rx="6" fill="#15803D"/>
+        <rect x="44" y="38" width="26" height="15" rx="3" fill="#FFC83D"/>
+        <rect x="48" y="43" width="18" height="3" fill="#0F172A"/>
+        <circle cx="26" cy="110" r="16" fill="#0F172A" stroke="#94A3B8" stroke-width="4"/>
+        <circle cx="142" cy="110" r="16" fill="#0F172A" stroke="#94A3B8" stroke-width="4"/>
+      </g>
+      <!-- recharged chip -->
+      <g>
+        <rect x="648" y="120" width="170" height="50" rx="25" fill="#0F172A" stroke="#22C55E" stroke-width="2.5"/>
+        <circle cx="678" cy="145" r="13" fill="#22C55E"/>
+        <path d="M672 145 l4 4 l8 -9" fill="none" stroke="#0F172A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="700" y="152" font-family="Montserrat,sans-serif" font-weight="700" font-size="22" fill="#fff">Recharged</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="chips">
+    <div class="chip">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+      <span><div class="tt">New FASTag</div><div class="ds">All vehicles · banks &amp; NHAI</div></span>
+    </div>
+    <div class="chip">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <span><div class="tt">Instant Recharge</div><div class="ds">UPI, cash or card · in minutes</div></span>
+    </div>
+    <div class="chip">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-1.7 1.3-3 3-3s3 1.3 3 3"/><line x1="14" y1="9" x2="19" y2="9"/><line x1="14" y1="13" x2="19" y2="13"/></svg></span>
+      <span><div class="tt">KYC &amp; Re-KYC</div><div class="ds">Full help with documents</div></span>
+    </div>
+    <div class="chip">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+      <span><div class="tt">Replace &amp; Support</div><div class="ds">Damaged / blacklisted tags</div></span>
+    </div>
+  </div>
+
+  <div class="vehicles">
+    <span class="dot"></span><b>Cars</b><span>·</span><b>SUVs</b><span>·</span><b>Trucks</b><span>·</span><b>Buses</b>
+    <span style="margin-left:8px;color:#7FB0E8;">— all classes, all banks accepted</span>
+  </div>
+
+  <div class="footer">
+    <div class="foot-item">
+      <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span><div class="fl">Call / WhatsApp</div><div class="fv">+91 95981 79040</div></span>
+    </div>
+    <div class="foot-sep"></div>
+    <div class="foot-item">
+      <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span><div class="fl">Visit us</div><div class="fv">Annawa Bazar — 224122</div></span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
