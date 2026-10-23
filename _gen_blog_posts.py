@@ -5,7 +5,7 @@ import os, json, html
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 NAV = ('<nav class="navbar scrolled" id="navbar"><div class="nav-container"><a href="../index.html" class="nav-logo">'
- '<img src="../assets/images/logo.png" alt="Windora Energy" class="logo-img"></a><ul class="nav-menu" id="navMenu">'
+ '<img src="../assets/images/logo-sm.png" alt="Windora Energy" class="logo-img" width="50" height="50"></a><ul class="nav-menu" id="navMenu">'
  '<li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>'
  '<li class="nav-item"><a href="../index.html#products" class="nav-link">Products</a></li>'
  '<li class="nav-item"><a href="../index.html#sectors" class="nav-link">Solutions</a></li>'
@@ -19,7 +19,7 @@ NAV = ('<nav class="navbar scrolled" id="navbar"><div class="nav-container"><a h
  '</ul><div class="hamburger" id="hamburger"><span></span><span></span><span></span></div></div></nav>')
 
 FOOTER = ('<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand">'
- '<img src="../assets/images/logo.png" alt="Windora Energy" class="footer-logo"><p>Wind &amp; hybrid energy solutions engineered for Indian conditions.</p>'
+ '<img src="../assets/images/logo-sm.png" alt="Windora Energy" class="footer-logo" width="50" height="50" loading="lazy"><p>Wind &amp; hybrid energy solutions engineered for Indian conditions.</p>'
  '<p class="footer-tag"><strong>Engineered for Low Wind Performance.</strong></p></div>'
  '<div class="footer-links"><h4>States</h4><ul>'
  '<li><a href="../states/wind-turbine-gujarat.html">Gujarat</a></li>'
@@ -31,7 +31,7 @@ FOOTER = ('<footer class="footer"><div class="container"><div class="footer-grid
  '<li><a href="top-wind-energy-locations-india-vertical-wind-turbines.html">Top 57 Wind Locations</a></li>'
  '<li><a href="vertical-vs-horizontal-wind-turbine.html">Vertical vs Horizontal</a></li></ul></div>'
  '<div class="footer-contact"><h4>Get in Touch</h4><p><i class="fas fa-map-marker-alt"></i> Mira Road East, MH 401107</p>'
- '<p><i class="fas fa-phone-alt"></i> <a href="tel:+919137369043">+91 91373 69043</a></p>'
+ ''
  '<p><i class="fas fa-envelope"></i> <a href="mailto:info@windoraenergy.com">info@windoraenergy.com</a></p></div></div>'
  '<div class="footer-bottom"><p>&copy; 2026 Windora Energy. All rights reserved.</p></div></div></footer>')
 
@@ -54,6 +54,8 @@ TEMPLATE = '''<!DOCTYPE html>
     <link rel="stylesheet" href="../assets/css/animations.css">
     <link rel="stylesheet" href="../assets/css/extra.css">
     <link rel="stylesheet" href="../assets/css/subpage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script type="application/ld+json">@@ARTICLE_SCHEMA@@</script>
@@ -69,7 +71,7 @@ TEMPLATE = '''<!DOCTYPE html>
     </script>
 </head>
 <body class="subpage-body">
-<div class="top-bar"><div class="top-bar-container"><div class="top-bar-left"><a href="tel:+919137369043"><i class="fas fa-phone-alt"></i> +91 91373 69043</a><a href="mailto:info@windoraenergy.com"><i class="fas fa-envelope"></i> info@windoraenergy.com</a></div><div class="top-bar-right"><span><i class="fas fa-map-marker-alt"></i> India-wide installations</span></div></div></div>
+<div class="top-bar"><div class="top-bar-container"><div class="top-bar-left"><a href="mailto:info@windoraenergy.com"><i class="fas fa-envelope"></i> info@windoraenergy.com</a></div><div class="top-bar-right"><span><i class="fas fa-map-marker-alt"></i> India-wide installations</span></div></div></div>
 @@NAV@@
 
 <section class="subpage-hero article-hero">
@@ -96,13 +98,12 @@ TEMPLATE = '''<!DOCTYPE html>
         <p>Free remote wind-resource analysis. Real estimates, honest assessment.</p>
         <div class="page-cta-buttons">
             <a href="../index.html#contact" class="btn btn-primary"><i class="fas fa-search-location"></i><span>Get Free Video Analysis</span></a>
-            <a href="tel:+919137369043" class="btn btn-outline"><i class="fas fa-phone-alt"></i><span>+91 91373 69043</span></a>
+            
         </div>
     </div>
 </section>
 
 <a href="https://wa.me/919137369043?text=Hi%20Windora%2C%20@@WA@@" class="float-btn float-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i><span class="float-label">Chat on WhatsApp</span></a>
-<a href="tel:+919137369043" class="float-btn float-call" aria-label="Call"><i class="fas fa-phone-alt"></i></a>
 <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
 
 @@FOOTER@@

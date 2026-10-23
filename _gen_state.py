@@ -171,7 +171,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wind Turbine in {name} | Vertical VAWT &amp; Hybrid Systems | Windora Energy</title>
+    <title>Wind Turbine in {name} | Windora Energy</title>
     <meta name="description" content="Wind turbine in {name} — vertical axis turbines, solar panels, and hybrid green energy systems for homes, farms, and businesses across {name}. Low-wind optimized for Indian conditions. Free site analysis.">
     <meta name="keywords" content="wind turbine {name}, vertical wind turbine {name}, rooftop wind turbine {name}, residential wind turbine {name}, wind energy {name}, hybrid solar wind {name}, small wind turbine {name}, {name} renewable energy">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -183,9 +183,11 @@ TEMPLATE = '''<!DOCTYPE html>
     <link rel="stylesheet" href="../assets/css/animations.css">
     <link rel="stylesheet" href="../assets/css/extra.css">
     <link rel="stylesheet" href="../assets/css/subpage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Windora Energy — {name}","image":"https://windoraenergy.com/assets/images/logo.png","telephone":"+91-91373-69043","email":"info@windoraenergy.com","areaServed":{{"@type":"State","name":"{name}"}}}}</script>
+    <script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Windora Energy — {name}","image":"https://windoraenergy.com/assets/images/logo.png","email":"info@windoraenergy.com","areaServed":{{"@type":"State","name":"{name}"}}}}</script>
     <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"https://windoraenergy.com/"}},{{"@type":"ListItem","position":3,"name":"Wind Turbine in {name}","item":"https://windoraenergy.com/states/wind-turbine-{slug}.html"}}]}}</script>
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N3GTX10XW5"></script>
@@ -197,8 +199,8 @@ TEMPLATE = '''<!DOCTYPE html>
     </script>
 </head>
 <body class="subpage-body">
-<div class="top-bar"><div class="top-bar-container"><div class="top-bar-left"><a href="tel:+919137369043"><i class="fas fa-phone-alt"></i> +91 91373 69043</a><a href="mailto:info@windoraenergy.com"><i class="fas fa-envelope"></i> info@windoraenergy.com</a></div><div class="top-bar-right"><span><i class="fas fa-map-marker-alt"></i> {name}</span></div></div></div>
-<nav class="navbar scrolled" id="navbar"><div class="nav-container"><a href="../index.html" class="nav-logo"><img src="../assets/images/logo.png" alt="Wind Turbine {name} — Windora" class="logo-img"></a><ul class="nav-menu" id="navMenu"><li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li><li class="nav-item"><a href="../index.html#products" class="nav-link">Products</a></li><li class="nav-item"><a href="../index.html#sectors" class="nav-link">Solutions</a></li><li class="nav-item"><a href="../blog/index.html" class="nav-link">Blog</a></li><li class="nav-item"><a href="../index.html#contact" class="nav-link cta-btn">Get Free Site Analysis</a></li></ul><div class="hamburger" id="hamburger"><span></span><span></span><span></span></div></div></nav>
+<div class="top-bar"><div class="top-bar-container"><div class="top-bar-left"><a href="mailto:info@windoraenergy.com"><i class="fas fa-envelope"></i> info@windoraenergy.com</a></div><div class="top-bar-right"><span><i class="fas fa-map-marker-alt"></i> {name}</span></div></div></div>
+<nav class="navbar scrolled" id="navbar"><div class="nav-container"><a href="../index.html" class="nav-logo"><img src="../assets/images/logo-sm.png" alt="Wind Turbine {name} — Windora" class="logo-img" width="50" height="50"></a><ul class="nav-menu" id="navMenu"><li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li><li class="nav-item"><a href="../index.html#products" class="nav-link">Products</a></li><li class="nav-item"><a href="../index.html#sectors" class="nav-link">Solutions</a></li><li class="nav-item"><a href="../blog/index.html" class="nav-link">Blog</a></li><li class="nav-item"><a href="../index.html#contact" class="nav-link cta-btn">Get Free Site Analysis</a></li></ul><div class="hamburger" id="hamburger"><span></span><span></span><span></span></div></div></nav>
 
 <section class="subpage-hero">
     <div class="container">
@@ -295,16 +297,15 @@ TEMPLATE = '''<!DOCTYPE html>
         <p>Free site survey, custom system design, transparent quote. Cities and rural sites alike.</p>
         <div class="page-cta-buttons">
             <a href="../index.html#contact" class="btn btn-primary"><i class="fas fa-search-location"></i><span>{name} Survey</span></a>
-            <a href="tel:+919137369043" class="btn btn-outline"><i class="fas fa-phone-alt"></i><span>+91 91373 69043</span></a>
+            
         </div>
     </div>
 </section>
 
 <a href="https://wa.me/919137369043?text=Hi%20Windora%2C%20{name}." class="float-btn float-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i><span class="float-label">Chat on WhatsApp</span></a>
-<a href="tel:+919137369043" class="float-btn float-call" aria-label="Call"><i class="fas fa-phone-alt"></i></a>
 <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
 
-<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="../assets/images/logo.png" alt="Windora Energy" class="footer-logo"><p>Wind &amp; hybrid energy solutions engineered for Indian conditions.</p><p class="footer-tag"><strong>Engineered for Low Wind Performance.</strong></p></div><div class="footer-links"><h4>Products</h4><ul><li><a href="../products/helical-vertical-wind-turbine.html">Helical Turbine</a></li><li><a href="../products/tulip-vertical-wind-turbine.html">Tulip Turbine</a></li><li><a href="../products/hybrid-solar-wind-system.html">Hybrid Solar + Wind</a></li><li><a href="../products/off-grid-wind-system.html">Off-Grid Systems</a></li></ul></div><div class="footer-links"><h4>States</h4><ul><li><a href="wind-turbine-maharashtra.html">Maharashtra</a></li><li><a href="wind-turbine-gujarat.html">Gujarat</a></li><li><a href="wind-turbine-karnataka.html">Karnataka</a></li><li><a href="wind-turbine-tamil-nadu.html">Tamil Nadu</a></li><li><a href="wind-turbine-rajasthan.html">Rajasthan</a></li><li><a href="wind-turbine-telangana-andhra-pradesh.html">Telangana / AP</a></li><li><a href="wind-turbine-madhya-pradesh.html">MP</a></li><li><a href="wind-turbine-kerala.html">Kerala</a></li></ul></div><div class="footer-contact"><h4>Get in Touch</h4><p><i class="fas fa-map-marker-alt"></i> Mira Road East, MH 401107</p><p><i class="fas fa-phone-alt"></i> <a href="tel:+919137369043">+91 91373 69043</a></p><p><i class="fas fa-envelope"></i> <a href="mailto:info@windoraenergy.com">info@windoraenergy.com</a></p></div></div><div class="footer-bottom"><p>&copy; 2026 Windora Energy. All rights reserved.</p></div></div></footer>
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><img src="../assets/images/logo-sm.png" alt="Windora Energy" class="footer-logo" width="50" height="50" loading="lazy"><p>Wind &amp; hybrid energy solutions engineered for Indian conditions.</p><p class="footer-tag"><strong>Engineered for Low Wind Performance.</strong></p></div><div class="footer-links"><h4>Products</h4><ul><li><a href="../products/helical-vertical-wind-turbine.html">Helical Turbine</a></li><li><a href="../products/tulip-vertical-wind-turbine.html">Tulip Turbine</a></li><li><a href="../products/hybrid-solar-wind-system.html">Hybrid Solar + Wind</a></li><li><a href="../products/off-grid-wind-system.html">Off-Grid Systems</a></li></ul></div><div class="footer-links"><h4>States</h4><ul><li><a href="wind-turbine-maharashtra.html">Maharashtra</a></li><li><a href="wind-turbine-gujarat.html">Gujarat</a></li><li><a href="wind-turbine-karnataka.html">Karnataka</a></li><li><a href="wind-turbine-tamil-nadu.html">Tamil Nadu</a></li><li><a href="wind-turbine-rajasthan.html">Rajasthan</a></li><li><a href="wind-turbine-telangana-andhra-pradesh.html">Telangana / AP</a></li><li><a href="wind-turbine-madhya-pradesh.html">MP</a></li><li><a href="wind-turbine-kerala.html">Kerala</a></li></ul></div><div class="footer-contact"><h4>Get in Touch</h4><p><i class="fas fa-map-marker-alt"></i> Mira Road East, MH 401107</p><p><i class="fas fa-envelope"></i> <a href="mailto:info@windoraenergy.com">info@windoraenergy.com</a></p></div></div><div class="footer-bottom"><p>&copy; 2026 Windora Energy. All rights reserved.</p></div></div></footer>
 <script src="../assets/js/main.js"></script>
 </body>
 </html>
