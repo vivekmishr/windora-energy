@@ -9,16 +9,99 @@ spec.loader.exec_module(gc)
 CITIES = gc.CITIES
 WA, PHONE_D = gc.WA, gc.PHONE_D
 
-STATE_SLUG = {
- "Maharashtra":"maharashtra","Uttar Pradesh":"uttar-pradesh","Gujarat":"gujarat",
- "Rajasthan":"rajasthan","Haryana":"haryana","Tamil Nadu":"tamil-nadu",
- "Madhya Pradesh":"madhya-pradesh","Delhi":"delhi","Karnataka":"karnataka",
- "Telangana":"telangana","West Bengal":"west-bengal","Bihar":"bihar",
- "Chandigarh":"chandigarh","Punjab":"punjab","Kerala":"kerala",
- "Andhra Pradesh":"andhra-pradesh","Odisha":"odisha",
- "Uttarakhand":"uttarakhand","Jharkhand":"jharkhand",
- "Chhattisgarh":"chhattisgarh","Assam":"assam",
-}
+import html, json
+
+GEO_STRIP = ('        <div class="footer-geo"><span>Popular areas:</span>'
+ '<a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a>'
+ '<a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a>'
+ '<a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a>'
+ '<a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a>'
+ '<a href="/states/">All states</a></div>\n')
+
+# Priority service areas, surfaced on the hubs and in the footer of every page.
+PRIORITY = [
+ ("Noida", "/cities/fastag-noida", "UP 16", "Yamuna Expressway, NH 9 and the EPE ring"),
+ ("Greater Noida", "/cities/fastag-greater-noida", "UP 16", "Pari Chowk, the Jewar airport corridor and the EPE"),
+ ("Delhi", "/cities/fastag-delhi", "DL", "NH 48, the Meerut and Mumbai expressways, plus MCD border tags"),
+ ("Pune", "/pune", "MH 12", "Mumbai–Pune Expressway, NH 48 and the Nashik corridor"),
+ ("Ayodhya", "/cities/fastag-ayodhya", "UP 42", "NH 27 and the Purvanchal Expressway interchanges"),
+ ("Ambedkar Nagar", "/cities/fastag-ambedkar-nagar", "UP 45", "the Purvanchal Expressway through Akbarpur and Tanda"),
+]
+
+
+def faq_section(heading, qa, eyebrow="FAQ"):
+    items = "\n".join(
+        '                <div class="faq-item">\n'
+        '                    <button class="faq-q" type="button">' + html.escape(q) +
+        '<svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button>\n'
+        '                    <div class="faq-a"><p>' + html.escape(a) + '</p></div>\n'
+        '                </div>'
+        for q, a in qa)
+    return ('\n<section class="section" id="faq">\n    <div class="container">\n'
+            '        <div class="section-head center"><span class="eyebrow">' + eyebrow +
+            '</span><h2 class="section-title">' + heading + '</h2></div>\n'
+            '        <div class="faq-list" style="max-width:820px;margin:0 auto">\n'
+            + items + '\n        </div>\n    </div>\n</section>\n')
+
+
+def faq_ld(qa):
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q,
+                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+    return ('    <script type="application/ld+json">\n    '
+            + json.dumps(ld, ensure_ascii=False) + '\n    </script>\n')
+
+
+def state_faqs(state, cs, corridors):
+    names = [c["name"] for c in cs]
+    top = ", ".join(names[:5])
+    corr = ", ".join(corridors[:4])
+    rtos = ", ".join(sorted({c["rto"].split(",")[0].strip() for c in cs})[:6])
+    return [
+     ("Do you provide FASTag service across all of %s?" % state,
+      "Yes. We cover %s and the towns around them, and we handle vehicles registered anywhere in %s. "
+      "Issuance, recharge, KYC, status checks and e-challan lookups are all done over WhatsApp, so where you "
+      "are in the state makes no difference to how fast it gets sorted." % (top, state)),
+     ("Which toll corridors in %s run on FASTag?" % state,
+      "All of them. The main tolled routes here include %s, and every NETC lane on them is cashless. "
+      "Some are conventional plazas and some are closed, distance-based expressways where the charge is "
+      "deducted at the exit instead of along the way." % corr),
+     ("Can you issue a FASTag for a %s-registered vehicle without me travelling?" % state,
+      "Yes. Send a photo of the RC and the vehicle number on WhatsApp. We confirm the correct vehicle class, "
+      "issue the tag from whichever NETC bank suits you, and arrange collection or delivery. Vehicles on the "
+      "%s series are routine for us." % rtos),
+     ("My FASTag went blacklisted while driving in %s. What now?" % state,
+      "A tag is blacklisted for low balance, incomplete or expired KYC, or because the issuer hotlisted it. "
+      "Send us the vehicle number and we identify which of the three it is, clear the balance or KYC side the "
+      "same day, and replace the tag if it is physically damaged."),
+     ("Do you charge more for service outside the big %s cities?" % state,
+      "No. Recharge, KYC, status checks and challan lookups are remote work, so the charge is the same whether "
+      "you are in a metro or a district town. Our published charges are on the charges page, and we tell you the "
+      "cost before we start, not after."),
+    ]
+
+
+
+def state_ld(state, ss, cs):
+    import json as _j
+    ld = {"@context": "https://schema.org", "@type": "Service",
+          "name": "FASTag service in " + state,
+          "serviceType": "FASTag issuance, recharge, KYC, status check and e-challan assistance",
+          "provider": {"@type": "LocalBusiness", "@id": "https://fasttagservice.in/#organization",
+                       "name": "FASTag Service", "url": "https://fasttagservice.in/",
+                       "telephone": "+91-94521-81700",
+                       "address": {"@type": "PostalAddress", "streetAddress": "Shivraj Nagar, Rahatani",
+                                   "addressLocality": "Pimpri-Chinchwad", "addressRegion": "Maharashtra",
+                                   "postalCode": "411017", "addressCountry": "IN"}},
+          "areaServed": [{"@type": "State", "name": state}] +
+                        [{"@type": "City", "name": c["name"]} for c in cs],
+          "url": "https://fasttagservice.in/states/fastag-" + ss + ".html"}
+    return ('    <script type="application/ld+json">\n    '
+            + _j.dumps(ld, ensure_ascii=False) + '\n    </script>\n')
+
+
+STATE_SLUG = gc.STATE_SLUG
+
 STATE_BLURB = {
  "Maharashtra":"Maharashtra carries more tolled highway than almost any other state — the Mumbai–Pune Expressway, Samruddhi Mahamarg and NH 48 all run through it. We're based in Pimpri-Chinchwad, so this is home ground.",
  "Uttar Pradesh":"UP has India's densest expressway network — Yamuna, Agra–Lucknow and Purvanchal are all fully tolled, and long expressway runs drain a FASTag balance fast.",
@@ -50,6 +133,13 @@ HEAD = """<!DOCTYPE html>
     <meta property="og:description" content="{desc}">
     <meta property="og:image" content="https://fasttagservice.in/assets/images/og-image.png">
     <meta property="og:url" content="https://fasttagservice.in/{canon}">
+    <meta property="og:site_name" content="FASTag Service">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{title}">
+    <meta name="twitter:description" content="{desc}">
+    <meta name="twitter:image" content="https://fasttagservice.in/assets/images/og-image.png">
+    <link rel="alternate" hreflang="en-IN" href="https://fasttagservice.in/{canon}">
     <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +148,14 @@ HEAD = """<!DOCTYPE html>
     <link rel="stylesheet" href="../assets/css/subpage.css">
     <script type="application/ld+json">
     {breadcrumb}
+    </script>
+{extra_ld}    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Y0YVRBM8Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+      gtag('config', 'G-8Y0YVRBM8Q');
     </script>
 </head>
 <body>
@@ -109,6 +207,7 @@ FOOT = """
             <div><h4>Company</h4><ul class="footer-links"><li><a href="../cities/index.html">All cities</a></li><li><a href="../pricing.html">Charges</a></li><li><a href="../tools/fastag-annual-pass-calculator.html">Pass calculator</a></li><li><a href="../index.html#banks">Banks</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog/index.html">Guides &amp; blog</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div>
             <div class="footer-contact"><h4>Reach us</h4><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>{phone_d}</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017</span></div></div>
         </div>
+        <div class="footer-geo"><span>Popular areas:</span><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a><a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a><a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/">All states</a></div>
         <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in — All rights reserved.</div><div>New FASTag · Recharge · KYC · Status · E-challan</div></div>
     </div>
     <div class="disclaimer"><div class="container">FASTagService.in is an independent FASTag service facilitator. We are not affiliated with, endorsed by, or an official channel of NHAI, IHMCL, NPCI, any issuing bank, or any traffic or transport authority. "FASTag" and bank names are trademarks of their respective owners.</div></div>
@@ -125,6 +224,8 @@ by_state = collections.OrderedDict()
 for c in sorted(CITIES, key=lambda x: (x["state"], x["name"])):
     by_state.setdefault(c["state"], []).append(c)
 
+HUB_QA = [('How do I find FASTag service in my city?', 'Pick your city from the list on this page and you will get the toll corridors, plazas, RTO series and local detail for it. If your city is not listed we almost certainly still cover it - send your vehicle number on WhatsApp and we will confirm.'), ('Is the service different in different cities?', 'The work is the same everywhere: issuance, recharge, KYC, replacement, status checks and e-challan lookups. What changes city to city is which plazas and expressways you actually pay at, and that is what each city page sets out.'), ('Do I have to be in Pimpri-Chinchwad, where you are based?', 'No. Our counter is at Shivraj Nagar, Rahatani, Pimpri-Chinchwad, but recharge, KYC, status checks and challan lookups are all handled remotely over WhatsApp. Only an in-person tag collection needs you to be nearby.'), ('Which areas do you handle most?', 'Noida, Greater Noida, Delhi, Pune, Ayodhya and Ambedkar Nagar see the most of our work, along with the rest of Uttar Pradesh and Maharashtra. Each of those has a page of its own with the local plaza and corridor detail.')]
+
 # ---------- cities hub ----------
 blocks = []
 for state, cs in by_state.items():
@@ -132,7 +233,7 @@ for state, cs in by_state.items():
     has_state_page = len(cs) >= 2
     heading = (f'<a href="../states/fastag-{ss}.html">{state}</a>' if has_state_page else state)
     chips = "\n".join(
-        f'                <a class="area" href="fastag-{c["slug"]}.html"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg>{c["name"]}</a>'
+        f'                <a class="area" href="{gc.HREF.get(c["slug"], "fastag-" + c["slug"] + ".html")}"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg>{c["name"]}</a>'
         for c in cs)
     blocks.append(f'''        <div class="area-zone">
             <h3><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-map"/></svg> {heading}</h3>
@@ -142,14 +243,15 @@ for state, cs in by_state.items():
         </div>''')
 
 hub = HEAD.format(
-    title="FASTag Service Near You | City-Wise FASTag, Recharge &amp; E-Challan — All India",
+    title="FASTag Service Near You — City-Wise Help Across India",
     desc=f"FASTag service in {len(CITIES)}+ Indian cities — new tag, recharge, KYC, status check and e-challan help. Find your city and message us on WhatsApp.",
     canon="cities/index.html",
     breadcrumb='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fasttagservice.in/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://fasttagservice.in/cities/"}]}',
     crumb='<a href="../index.html">Home</a> / Cities',
     h1="FASTag service, city by city",
     lead=f"We handle FASTag for vehicles across India — {len(CITIES)} cities listed below, and plenty more besides. Pick yours, or just WhatsApp your vehicle number.",
-    wa=WA, phone_d=PHONE_D)
+    wa=WA, phone_d=PHONE_D,
+    extra_ld=faq_ld(HUB_QA))
 hub += f'''
 <section class="section">
     <div class="container">
@@ -161,7 +263,18 @@ hub += f'''
 {chr(10).join(blocks)}
     </div>
 </section>
+
+<section class="section" style="background:var(--bg-2)">
+    <div class="container">
+        <div class="section-head center"><span class="eyebrow">Priority areas</span><h2 class="section-title">Where we do the most work</h2><p class="section-lead">These are the service areas we cover in the most depth — local plazas, corridors and RTO detail on every one.</p></div>
+        <div class="related">
+{chr(10).join('            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div><h3>' + nm + '</h3><p>' + rto + ' · ' + blurb.capitalize() + '.</p><a href="' + href + '">FASTag in ' + nm + ' <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>' for nm, href, rto, blurb in PRIORITY)}
+        </div>
+        <p class="center" style="margin-top:26px"><a href="../states/index.html" class="btn btn-outline">Browse by state</a></p>
+    </div>
+</section>
 '''
+hub += faq_section("Finding FASTag service near you", HUB_QA)
 hub += FOOT.format(wa=WA, phone_d=PHONE_D)
 pathlib.Path("cities/index.html").write_text(hub)
 
@@ -176,21 +289,34 @@ for state, cs in by_state.items():
     cards = "\n".join(
         f'            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div>'
         f'<h3>{c["name"]}</h3><p>{c["rto"]} · FASTag, recharge, KYC and e-challan help.</p>'
-        f'<a href="../cities/fastag-{c["slug"]}.html">FASTag in {c["name"]} <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>'
+        f'<a href="{"../pune.html" if c["slug"]=="pune" else "../cities/fastag-" + c["slug"] + ".html"}">FASTag in {c["name"]} <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>'
         for c in cs)
     corridors = sorted({x for c in cs for x in c["corridors"]})
     corr_li = "\n".join(
         f'                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> {x}</li>'
         for x in corridors)
+    qa = state_faqs(state, cs, corridors)
+    in_state = [x for x in PRIORITY if x[0] in {c["name"] for c in cs}]
+    prio_block = ("" if not in_state else
+        '            <h2>Where we go deepest in ' + state + '</h2>\n'
+        '            <p>These are the ' + state + ' areas we cover in the most detail, down to the individual plazas you pass:</p>\n'
+        '            <ul class="ticks">\n' + "\n".join(
+            '                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> '
+            '<a href="' + h + '"><strong>' + nm + '</strong></a> (' + rt + ') — ' + bl + '</li>'
+            for nm, h, rt, bl in in_state) + '\n            </ul>\n')
     page = HEAD.format(
-        title=f"FASTag Service in {state} | New Tag, Recharge, KYC &amp; E-Challan",
-        desc=f"FASTag service across {state} — new FASTag, recharge, KYC update, status check and e-challan help in {', '.join(c['name'] for c in cs[:5])} and more.",
+        title=(f"FASTag Service in {state} — New Tag, Recharge, KYC"
+               if len(f"FASTag Service in {state} — New Tag, Recharge, KYC") <= 60
+               else f"FASTag Service in {state} — Recharge, KYC"),
+        desc=(f"FASTag service across {state} — new tag, recharge, KYC, status check and "
+              f"e-challan help in {', '.join(c['name'] for c in cs[:3])} and more."),
         canon=f"states/fastag-{ss}.html",
         breadcrumb='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fasttagservice.in/"},{"@type":"ListItem","position":2,"name":"States","item":"https://fasttagservice.in/states/"},{"@type":"ListItem","position":3,"name":"FASTag in ' + state + '","item":"https://fasttagservice.in/states/fastag-' + ss + '.html"}]}',
         crumb=f'<a href="../index.html">Home</a> / <a href="../cities/index.html">Cities</a> / {state}',
         h1=f"FASTag service in {state}",
         lead=STATE_BLURB.get(state, f"FASTag issuance, recharge, KYC and e-challan help across {state}."),
-        wa=WA, phone_d=PHONE_D)
+        wa=WA, phone_d=PHONE_D,
+        extra_ld=faq_ld(qa) + state_ld(state, ss, cs))
     page += f'''
 <section class="section">
     <div class="container">
@@ -200,6 +326,9 @@ for state, cs in by_state.items():
             <ul class="ticks">
 {corr_li}
             </ul>
+            <h2>Open plazas or closed expressways — it changes what you need on the tag</h2>
+            <p>Not all of {state}&rsquo;s tolled road works the same way. A conventional plaza charges a fixed fare as you pass, so a small balance gets you through. A closed, distance-based expressway reads your tag at the entry and deducts the whole journey at the exit — and if the balance will not cover it, you find out at an exit gantry with nowhere to pull over. Before any long run in {state}, it is worth a <a href="../services/fastag-status-check.html">thirty-second status check</a>.</p>
+{prio_block}
             <h2>What we handle</h2>
             <p>New FASTag issuance for every vehicle class, instant recharge across all NETC banks, KYC and re-KYC, replacement of damaged or blacklisted tags, status and balance checks, the NHAI annual pass, and e-challan lookups — all for {state} vehicles, mostly over WhatsApp.</p>
             <div class="callout"><strong>Based in Maharashtra, serving all of {state}.</strong> Our counter is in Pimpri-Chinchwad, but recharge, KYC, status checks and challan lookups are handled remotely — just send your vehicle number.</div>
@@ -217,7 +346,80 @@ for state, cs in by_state.items():
     </div>
 </section>
 '''
+    page += faq_section(f"FASTag in {state} — common questions", qa)
     page += FOOT.format(wa=WA, phone_d=PHONE_D)
     (st_dir / f"fastag-{ss}.html").write_text(page)
 
 print(f"cities hub + {n_states} state pages generated")
+
+# ---------- /states/ hub ----------
+# The state-page breadcrumbs point at https://fasttagservice.in/states/, so this
+# page has to exist; it also gives every state page a second inbound link.
+st_pages = [(st, STATE_SLUG[st], cs) for st, cs in by_state.items() if len(cs) >= 2]
+st_pages.sort(key=lambda x: -len(x[2]))
+
+STATES_QA = [
+ ("Which states do you cover for FASTag service?",
+  "We handle vehicles registered anywhere in India. The states listed on this page are the ones where we cover "
+  "enough cities to map the toll corridors in detail - Uttar Pradesh and Maharashtra most of all. If your state "
+  "is not listed, send your vehicle number on WhatsApp and we will still sort the tag."),
+ ("Does the FASTag work in every state?",
+  "Yes. A NETC FASTag is valid at every NETC plaza in the country regardless of which state issued it or which "
+  "bank it came from. What differs by state is the toll structure you meet - conventional plazas in some places, "
+  "closed distance-based expressways in others."),
+ ("Do I need a different FASTag if I move to another state?",
+  "No. The tag is tied to the vehicle, not to a state. You only need to change anything if the vehicle is "
+  "re-registered with a new number, in which case the old tag has to be closed and a fresh one issued against "
+  "the new RC - which we can do for you."),
+ ("Which states do you do the most work in?",
+  "Uttar Pradesh and Maharashtra. In UP that means Noida, Greater Noida, Ayodhya, Ambedkar Nagar and Lucknow; in "
+  "Maharashtra it is Pune and Pimpri-Chinchwad, where our counter is. Delhi and the rest of NCR are covered in the "
+  "same depth."),
+]
+
+cards = "\n".join(
+ f'            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-map"/></svg></div>'
+ f'<h3>{st}</h3><p>{len(cs)} cities covered · {", ".join(c["name"] for c in cs[:3])} and more.</p>'
+ f'<a href="fastag-{ss}.html">FASTag in {st} <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>'
+ for st, ss, cs in st_pages)
+
+prio_cards = "\n".join(
+ f'            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div>'
+ f'<h3>{nm}</h3><p>{rto} · {bl.capitalize()}.</p>'
+ f'<a href="{h}">FASTag in {nm} <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>'
+ for nm, h, rto, bl in PRIORITY)
+
+sp = HEAD.format(
+    title="FASTag Service by State — All India Coverage",
+    desc=f"FASTag service across {len(st_pages)} Indian states — new tag, recharge, KYC, status check and e-challan help. Pick your state and message us on WhatsApp.",
+    canon="states/index.html",
+    breadcrumb='{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fasttagservice.in/"},{"@type":"ListItem","position":2,"name":"States","item":"https://fasttagservice.in/states/"}]}',
+    extra_ld=faq_ld(STATES_QA),
+    crumb='<a href="../index.html">Home</a> / States',
+    h1="FASTag service, state by state",
+    lead="A NETC FASTag works at every plaza in the country — but what you actually pay, and where, depends on the corridors you drive. Pick your state for the local picture.",
+    wa=WA, phone_d=PHONE_D)
+sp += f'''
+<section class="section">
+    <div class="container">
+        <div class="section-head center"><span class="eyebrow">Coverage</span><h2 class="section-title">States we map in <span class="hl">detail</span></h2><p class="section-lead">Each state page lists the tolled corridors that matter there and every city we cover in it.</p></div>
+        <div class="related">
+{cards}
+        </div>
+        <p class="center" style="margin-top:26px"><a href="../cities/index.html" class="btn btn-outline">See all {len(CITIES)} cities</a></p>
+    </div>
+</section>
+
+<section class="section" style="background:var(--bg-2)">
+    <div class="container">
+        <div class="section-head center"><span class="eyebrow">Priority areas</span><h2 class="section-title">Where we go deepest</h2></div>
+        <div class="related">
+{prio_cards}
+        </div>
+    </div>
+</section>
+'''
+sp += faq_section("FASTag across states — common questions", STATES_QA)
+sp += FOOT.format(wa=WA, phone_d=PHONE_D)
+pathlib.Path("states/index.html").write_text(sp)
+print("states hub generated")

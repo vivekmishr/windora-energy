@@ -303,17 +303,59 @@ section{position:relative;}
   .contact-grid,.footer-grid{grid-template-columns:1fr;}
   .footer-grid{gap:28px;}
 }
-@media(max-width:640px){
-  .section{padding:58px 0;}
+@media(max-width:950px){
   .nav-menu{position:fixed;top:var(--header-h);left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;
     padding:16px;gap:4px;border-bottom:1px solid var(--line);clip-path:inset(0 0 100% 0);transition:clip-path .35s var(--ease);}
   .nav-menu.open{clip-path:inset(0 0 0 0);}
   .nav-menu a{padding:12px 14px;}
   .nav-menu .nav-cta{text-align:center;margin-left:0;margin-top:6px;}
   .hamburger{display:flex;}
+}
+
+@media(max-width:640px){
+  .section{padding:58px 0;}
   .services-grid,.why-grid,.tgrid,.steps{grid-template-columns:1fr;}
   .banks{grid-template-columns:repeat(2,1fr);}
   .vclass{grid-template-columns:repeat(2,1fr);}
   .frow.two{grid-template-columns:1fr;}
   .hero-ctas .btn{flex:1;}
 }
+
+/* ---------------------------------------------------------------
+   SEO pass additions: footer area links, toll-plaza tables, and the
+   related-card grid promoted out of subpage.css so index.html (which
+   loads style.css only) can use it too. Values match subpage.css
+   verbatim, so pages loading both cascade to the same result.
+   --------------------------------------------------------------- */
+.footer-geo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:18px 0 4px;border-top:1px solid rgba(255,255,255,.12);margin-top:26px;font-size:.84rem;}
+.footer-geo span{font-family:'Montserrat';font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.7rem;opacity:.6;}
+.footer-geo a{opacity:.78;transition:opacity .2s var(--ease);}
+.footer-geo a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;}
+
+.ptable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 18px;}
+.ptable{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.94rem;}
+.ptable th,.ptable td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+.ptable th{font-family:'Montserrat';font-weight:700;color:var(--ink);background:var(--bg);font-size:.86rem;}
+.ptable tr:last-child td{border-bottom:0;}
+.ptable-wrap .ptable{margin:0;min-width:520px;}
+.fineprint{font-size:.8rem;color:var(--text-mid);opacity:.85;margin:-6px 0 22px;}
+
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.rcard{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:22px;transition:border-color .2s var(--ease);}
+.rcard:hover{border-color:var(--ink);}
+.rcard .ic{color:var(--accent);font-size:1.25rem;margin-bottom:9px;display:flex;}
+.rcard h3{font-size:1.02rem;margin-bottom:5px;}
+.rcard p{color:var(--text-mid);font-size:.87rem;margin-bottom:9px;}
+.rcard a{color:var(--ink);font-weight:600;font-size:.87rem;border-bottom:2px solid var(--accent);padding-bottom:1px;}
+@media(max-width:992px){ .related{grid-template-columns:1fr;} }
+@media(max-width:640px){
+  .ptable th,.ptable td{padding:10px 8px;font-size:.86rem;}
+  .footer-geo{font-size:.8rem;gap:7px 12px;}
+}
+
+/* Grid/flex children default to min-width:auto, so a wide plaza table makes the
+   whole page scroll sideways on a phone instead of the table scrolling inside
+   its own wrapper. These three lines keep the overflow where it belongs. */
+.layout > *{min-width:0;}
+.prose{min-width:0;max-width:100%;}
+.ptable-wrap{max-width:100%;min-width:0;}

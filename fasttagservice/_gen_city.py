@@ -5,7 +5,7 @@ Each city gets genuinely unique content — RTO code, the real toll corridors
 serving that city, local areas and commuter context — so the pages are not
 thin duplicates of one another.
 """
-import pathlib
+import pathlib, html, json, collections
 
 WA = "919452181700"
 PHONE_D = "+91 94521 81700"
@@ -518,8 +518,8 @@ PAGE = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FASTag Service in {name} | New Tag, Recharge, KYC &amp; E-Challan — {state}</title>
-    <meta name="description" content="FASTag service in {name} ({rto}) — new FASTag for any vehicle, instant recharge, KYC update, status check and e-challan help. Covering {area_head} and all of {name}. WhatsApp {phone_d}.">
+    <title>{title}</title>
+    <meta name="description" content="{desc}">
     <meta name="keywords" content="FASTag {name}, FASTag service {name}, new FASTag {name}, FASTag recharge {name}, FASTag agent {name}, FASTag near me {name}, e challan {name}, FASTag KYC {name}, FASTag balance check {name}">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="geo.region" content="{sc}">
@@ -527,10 +527,17 @@ PAGE = """<!DOCTYPE html>
     <meta name="theme-color" content="#FFFFFF">
     <link rel="canonical" href="https://fasttagservice.in/cities/fastag-{slug}.html">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="FASTag Service in {name} | New Tag, Recharge &amp; KYC">
+    <meta property="og:title" content="{title}">
     <meta property="og:description" content="Every FASTag service in {name} — new tag, recharge, KYC, replacement, status check and e-challan help.">
     <meta property="og:image" content="https://fasttagservice.in/assets/images/og-image.png">
     <meta property="og:url" content="https://fasttagservice.in/cities/fastag-{slug}.html">
+    <meta property="og:site_name" content="FASTag Service">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{title}">
+    <meta name="twitter:description" content="Every FASTag service in {name} — new tag, recharge, KYC, replacement, status check and e-challan help.">
+    <meta name="twitter:image" content="https://fasttagservice.in/assets/images/og-image.png">
+    <link rel="alternate" hreflang="en-IN" href="https://fasttagservice.in/cities/fastag-{slug}.html">
     <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -550,6 +557,14 @@ PAGE = """<!DOCTYPE html>
         "url":"https://fasttagservice.in/","telephone":"+91-94521-81700",
         "address":{{"@type":"PostalAddress","streetAddress":"Shivraj Nagar, Rahatani","addressLocality":"Pimpri-Chinchwad","addressRegion":"Maharashtra","postalCode":"411017","addressCountry":"IN"}}}},
       "areaServed":{{"@type":"City","name":"{name}","containedInPlace":{{"@type":"State","name":"{state}"}}}}}}
+    </script>
+{faq_ld}    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8Y0YVRBM8Q"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){{dataLayer.push(arguments);}}
+      gtag('js', new Date());
+      gtag('config', 'G-8Y0YVRBM8Q');
     </script>
 </head>
 <body>
@@ -615,9 +630,12 @@ PAGE = """<!DOCTYPE html>
 {area_chips}
             </div>
 
+            <p>Outside {name}? We cover the rest of the state too — see <a href="{state_href}">FASTag service across {state}</a>, or browse <a href="index.html">every city we serve</a>.</p>
+
             <h2>{name} vehicle registration &amp; tag class</h2>
             <p>{name} vehicles carry <strong>{rto}</strong> registration. The FASTag you need depends on your vehicle class, not the city — a private car is Class 4, while trucks and buses run from Class 6 up to Class 16 by axle count. Send us the RC and we'll confirm the correct class before issuing, so you're never charged the wrong toll rate.</p>
 
+{plaza_block}{extra_block}
             <div class="callout"><strong>Anywhere in {name}.</strong> Most of what we do — recharge, KYC, status checks, e-challan lookups — is handled remotely over WhatsApp, so you don't need to visit. Just send your vehicle number.</div>
         </div>
 
@@ -641,6 +659,7 @@ PAGE = """<!DOCTYPE html>
     </div>
 </section>
 
+{faq_block}
 <section class="section" style="background:var(--bg-2)">
     <div class="container">
         <div class="section-head center"><span class="eyebrow">Nearby</span><h2 class="section-title">FASTag in nearby cities</h2></div>
@@ -663,6 +682,7 @@ PAGE = """<!DOCTYPE html>
             <div><h4>Company</h4><ul class="footer-links"><li><a href="index.html">All cities</a></li><li><a href="../pricing.html">Charges</a></li><li><a href="../tools/fastag-annual-pass-calculator.html">Pass calculator</a></li><li><a href="../index.html#banks">Banks</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog/index.html">Guides &amp; blog</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div>
             <div class="footer-contact"><h4>Reach us</h4><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>{phone_d}</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017</span></div></div>
         </div>
+        <div class="footer-geo"><span>Popular areas:</span><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a><a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a><a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/">All states</a></div>
         <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in — All rights reserved.</div><div>New FASTag · Recharge · KYC · Status · E-challan</div></div>
     </div>
     <div class="disclaimer"><div class="container">FASTagService.in is an independent FASTag service facilitator. We are not affiliated with, endorsed by, or an official channel of NHAI, IHMCL, NPCI, any issuing bank, or any traffic or transport authority. "FASTag" and bank names are trademarks of their respective owners.</div></div>
@@ -674,6 +694,344 @@ PAGE = """<!DOCTYPE html>
 </body>
 </html>
 """
+
+# ---------------------------------------------------------------------------
+# Priority service areas get extra depth: a toll-plaza table, extra prose
+# sections and extra FAQs on top of the six auto-generated ones. Merged into
+# the city dicts below so the dataset above stays readable.
+# ---------------------------------------------------------------------------
+
+DOCS_UL = """            <ul class="ticks">
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <strong>RC</strong> — photo of the registration certificate, front and back</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <strong>Vehicle photo</strong> — one clear shot showing the number plate</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <strong>Owner ID</strong> — Aadhaar, PAN, driving licence or passport</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <strong>Commercial vehicles</strong> — permit and fitness certificate as well</li>
+            </ul>
+            <p>That is the whole list. Send them on WhatsApp and we handle the rest — see the <a href="../services/new-fastag.html">new FASTag</a> and <a href="../services/fastag-kyc-update.html">KYC update</a> pages for the detail on each.</p>"""
+
+DEEP = {
+
+"noida": dict(
+  nearby=["greater-noida", "delhi", "ghaziabad"],
+  plazas=[
+    ("Jewar", "Yamuna Expressway", "First plaza on the Agra and Mathura run; the busiest point for Noida traffic heading south"),
+    ("Chhijarsi", "NH 9, towards Hapur", "The Ghaziabad&ndash;Hapur leg, with a heavy commuter and freight mix"),
+    ("Eastern Peripheral Expressway", "EPE bypass ring", "Closed, distance-based tolling &mdash; your tag is read at entry and charged at exit, so a low balance strands you there"),
+    ("Delhi&ndash;Meerut Expressway", "Dasna&ndash;Meerut section", "Charged by distance on the Meerut leg; the Delhi&ndash;Dasna stretch is free"),
+    ("DND Flyway", "Noida&ndash;Delhi direct link", "No toll since 2016 &mdash; nothing is deducted here, so do not let anyone tell you otherwise"),
+  ],
+  extra=[
+   ("Noida commuters and the balance that keeps running out",
+    """            <p>Noida is unusual: you can drive a week inside the city and never pass a plaza, then lose a few hundred rupees in a single afternoon the moment you turn onto the Yamuna Expressway or head out on NH 9. That pattern is exactly what catches people out &mdash; the tag sits untouched, the balance drifts down below the plaza minimum, and the first deduction of the month is the one that fails.</p>
+            <p>If your running is mostly Noida&ndash;Greater Noida with an occasional Agra or Hapur trip, keep a standing balance rather than topping up per journey. We can <a href="../services/fastag-recharge.html">recharge any NETC issuer</a> in minutes on WhatsApp, so there is no reason to travel for it.</p>"""),
+   ("Documents we need for a Noida FASTag", DOCS_UL),
+  ],
+  faqs=[
+   ("Is there a toll on the DND Flyway or the Noida-Greater Noida Expressway?",
+    "No. The DND Flyway has carried no toll since 2016, and the Noida-Greater Noida Expressway has no plaza on it either. "
+    "Your FASTag matters the moment those roads feed into the tolled network - the Yamuna Expressway at Pari Chowk, "
+    "NH 9 towards Hapur, or the Eastern Peripheral Expressway."),
+   ("How much FASTag balance do I need for a Noida to Agra round trip?",
+    "Keep enough for both legs of the Yamuna Expressway plus a margin - the expressway is distance-tolled and the return "
+    "charge lands separately. Send us your vehicle number before you set off and we will top the tag up to a comfortable "
+    "level so the homeward plaza is not the one that fails."),
+   ("Do you deliver a new FASTag in Noida, or do I have to collect it?",
+    "Either. Tell us the sector and we will confirm delivery, or you can collect. Everything after issuance - recharge, "
+    "KYC, status checks, challan lookups - is handled remotely over WhatsApp, so a Noida vehicle never needs a second visit."),
+  ],
+),
+
+"delhi": dict(
+  nearby=["noida", "greater-noida", "gurugram"],
+  plazas=[
+    ("Kherki Daula", "NH 48, Delhi&ndash;Jaipur via Gurugram", "The single busiest plaza for Delhi drivers heading south-west"),
+    ("Delhi&ndash;Meerut Expressway", "Dasna&ndash;Meerut section", "Distance-based; the Delhi&ndash;Dasna stretch carries no toll"),
+    ("Eastern &amp; Western Peripheral Expressways", "EPE and KMP bypass rings", "Closed, distance-based tolling read off your FASTag at the exit"),
+    ("Delhi&ndash;Mumbai Expressway", "Sohna onward", "Now the main south-bound freight route out of the capital, fully tolled"),
+    ("MCD border RFID points", "Commercial entry into Delhi", "A separate MCD tag, not FASTag &mdash; goods vehicles need both to enter without being stopped"),
+  ],
+  extra=[
+   ("The Delhi detail most FASTag pages miss: commercial vehicles need two tags",
+    """            <p>For a private car, Delhi is simple &mdash; one FASTag covers the plazas on NH 48, the peripheral expressways and the Meerut and Mumbai corridors. For goods vehicles it is not. Commercial vehicles entering Delhi are charged toll and the Environment Compensation Charge at the city&rsquo;s border points through a <strong>separate MCD RFID tag</strong>, which is a different system from NETC FASTag and is topped up separately.</p>
+            <p>Operators find this out the hard way, usually at a border point with a loaded vehicle. If you run goods vehicles into Delhi, you need both tags funded. We issue and <a href="../services/fastag-recharge.html">recharge the NETC FASTag</a> side and will tell you plainly where the MCD tag has to be arranged, rather than pretending one tag does both.</p>"""),
+   ("NCR running: one tag, five jurisdictions",
+    """            <p>A Delhi vehicle crosses into Haryana and Uttar Pradesh constantly, and the toll logic changes as it goes &mdash; open plazas on NH 48, closed distance-tolling on EPE and KMP, free stretches like the DND Flyway and the Delhi&ndash;Dasna leg. The FASTag itself does not care about the border; it is the balance and the KYC that decide whether you get through.</p>
+            <p>If you commute across NCR, check the <a href="/cities/fastag-noida">Noida</a>, <a href="/cities/fastag-greater-noida">Greater Noida</a>, <a href="../cities/fastag-ghaziabad.html">Ghaziabad</a>, <a href="../cities/fastag-gurugram.html">Gurugram</a> and <a href="../cities/fastag-faridabad.html">Faridabad</a> pages for the plazas on each leg. One working tag covers all of them.</p>"""),
+  ],
+  faqs=[
+   ("Do commercial vehicles entering Delhi need something besides FASTag?",
+    "Yes. Goods vehicles entering Delhi are charged toll and the Environment Compensation Charge through a separate MCD "
+    "RFID tag at the border points. That is a different system from NETC FASTag and is funded separately - you need both "
+    "topped up. We handle the FASTag side and will tell you honestly that the MCD tag is arranged elsewhere."),
+   ("Which roads out of Delhi are toll-free?",
+    "The DND Flyway carries no toll, and on the Delhi-Meerut Expressway the Delhi-Dasna stretch is free with charging "
+    "starting on the Meerut leg. Almost everything else - NH 48 towards Gurugram and Jaipur, EPE, KMP and the "
+    "Delhi-Mumbai Expressway - is tolled and runs on FASTag."),
+   ("Can you sort a Delhi-registered FASTag if I live in Noida or Gurugram?",
+    "Yes. The tag is tied to the vehicle, not to where you happen to park it. Send the vehicle number and we handle "
+    "issuance, recharge, KYC and challan lookups for any DL-series vehicle anywhere in NCR, entirely over WhatsApp."),
+  ],
+),
+
+"lucknow": dict(
+  nearby=["ayodhya", "kanpur", "ambedkar-nagar"],
+  plazas=[
+    ("Agra&ndash;Lucknow Expressway", "Lucknow&ndash;Agra, 302 km", "Closed, distance-based tolling &mdash; one long charge, so the balance has to cover the whole run"),
+    ("Purvanchal Expressway", "Lucknow&ndash;Ghazipur, 341 km", "Entry near Chand Sarai; charged by distance at the exit, including the Ayodhya and Ambedkar Nagar interchanges"),
+    ("NH 27", "Lucknow&ndash;Ayodhya&ndash;Gorakhpur", "The pilgrim and freight corridor east; conventional plazas along the way"),
+    ("NH 27 / NH 19", "Lucknow&ndash;Kanpur", "Daily commuter and industrial traffic between the two cities"),
+  ],
+  extra=[
+   ("Lucknow runs on long expressway hops, not short plaza hops",
+    """            <p>Most of UP&rsquo;s tolled kilometres are closed, distance-based expressways rather than open plazas &mdash; Agra&ndash;Lucknow and Purvanchal both read your tag at entry and charge at the exit. That changes what &ldquo;enough balance&rdquo; means. A tag with a couple of hundred rupees will take you through an open plaza and then fail at the end of a 300 km expressway run, in the one place where there is no easy alternative.</p>
+            <p>Before a long run on either expressway, send us the vehicle number and we will <a href="../services/fastag-status-check.html">check the balance and status</a> and top it up. It takes a minute and it is the cheapest insurance on the trip.</p>"""),
+   ("Lucknow to Ayodhya, Ambedkar Nagar and the east",
+    """            <p>Lucknow is the staging point for the whole eastern corridor. Taxi operators running pilgrims to <a href="/cities/fastag-ayodhya">Ayodhya</a>, goods vehicles heading for <a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a> and Tanda, and the long hauls to <a href="../cities/fastag-varanasi.html">Varanasi</a> and <a href="../cities/fastag-gorakhpur.html">Gorakhpur</a> all start here, and all of them are tolled end to end.</p>
+            <p>For operators running the same route daily, the right answer is usually a correctly classed tag plus a standing balance &mdash; and for private cars, possibly the <a href="../services/fastag-annual-pass.html">NHAI annual pass</a>. Our <a href="../tools/fastag-annual-pass-calculator.html">pass calculator</a> will tell you in a few seconds whether it pays for your running.</p>"""),
+  ],
+  faqs=[
+   ("How does tolling work on the Agra-Lucknow and Purvanchal Expressways?",
+    "Both are closed, distance-based systems. Your FASTag is read when you enter and the charge for the distance you "
+    "actually travelled is deducted when you exit. There are no small plaza-by-plaza deductions along the way, so the "
+    "balance needs to cover the whole journey before you join the expressway."),
+   ("Can you issue a FASTag for a UP 32 taxi running Lucknow to Ayodhya daily?",
+    "Yes. Send the RC and permit and we will confirm the correct commercial class before issuing, so the plaza never "
+    "charges you the wrong rate. For a vehicle on that route every day we would also set up a standing balance and "
+    "monthly statements so the toll spend is reconcilable."),
+  ],
+),
+
+"pimpri-chinchwad": dict(
+  plazas=[
+    ("Urse", "Mumbai&ndash;Pune Expressway", "The Pune-side plaza on the Expressway; the one PCMC commuters hit first"),
+    ("Khalapur", "Mumbai&ndash;Pune Expressway", "The Mumbai-side plaza on the same run; both legs charge separately"),
+    ("Khed Shivapur", "NH 48, Pune&ndash;Satara&ndash;Bengaluru", "The southbound plaza for anything heading down NH 48"),
+    ("Dehu Road / Katraj bypass", "NH 48 and the PCMC bypass", "The industrial belt&rsquo;s own through-traffic route"),
+  ],
+  extra=[
+   ("Our counter is here, in Rahatani",
+    """            <p>Pimpri-Chinchwad is not just another entry in a city list for us &mdash; our counter is at Shivraj Nagar, Rahatani, a few minutes from the Expressway entry at Ravet. If you would rather hand over an RC in person than send a photo, this is the one place you can.</p>
+            <p>Everything else &mdash; <a href="../services/fastag-recharge.html">recharge</a>, <a href="../services/fastag-kyc-update.html">KYC</a>, <a href="../services/fastag-status-check.html">status checks</a>, <a href="../services/e-challan.html">challan lookups</a> &mdash; we still do over WhatsApp, because there is no reason to make you drive for it.</p>"""),
+   ("Fleet tags for the Bhosari and Chakan belt",
+    """            <p>PCMC runs on commercial vehicles: Bhosari MIDC, the Chakan auto plants, and the container movement down NH 48. For an operator, the two things that actually cost money are the wrong vehicle class on the tag &mdash; which means being charged the wrong rate at every single plaza &mdash; and a tag going hotlisted mid-route.</p>
+            <p>We issue in bulk with the class checked against each RC, recharge centrally so no vehicle is stranded, and provide statements you can reconcile against trips. See <a href="/states/fastag-maharashtra">FASTag across Maharashtra</a> for the wider corridor picture, or the <a href="../pricing.html">charges page</a> for what each service costs.</p>"""),
+  ],
+  faqs=[
+   ("Can I visit your counter in Pimpri-Chinchwad instead of doing it on WhatsApp?",
+    "Yes. Our counter is at Shivraj Nagar, Rahatani, Pimpri-Chinchwad 411017, open 8am to 9pm. Bring the RC and the "
+    "vehicle. That said, recharge, KYC, status checks and challan lookups are all handled remotely, so most customers "
+    "never need to come in."),
+   ("Do you issue FASTags in bulk for PCMC fleets?",
+    "Yes - that is a large part of what we do here, given Bhosari MIDC and the Chakan belt. Send the RC list and we "
+    "confirm the correct class for each vehicle before issuing, then set up central recharge and statements you can "
+    "reconcile against trips."),
+  ],
+),
+
+}
+
+NEW_CITIES = [
+ dict(slug="greater-noida", name="Greater Noida", state="Uttar Pradesh", sc="IN-UP", rto="UP 16",
+   corridors=["Yamuna Expressway", "Eastern Peripheral Expressway", "Noida–Greater Noida Expressway", "NH 34 (Dadri–Bulandshahr)"],
+   areas=["Pari Chowk", "Alpha 1", "Alpha 2", "Beta 1", "Gamma 1", "Delta 1", "Knowledge Park", "Jaypee Greens", "Sector Omega", "Techzone 4", "Greater Noida West", "Gaur City", "Bisrakh", "Surajpur", "Kasna", "Dadri"],
+   intro="Greater Noida sits at the head of the Yamuna Expressway, with the Jewar airport corridor and the Eastern Peripheral ring on its doorstep.",
+   context="Greater Noida is where Delhi NCR meets the long-distance expressway network. Pari Chowk feeds straight onto the Yamuna Expressway towards Jewar, Mathura and Agra; the Eastern Peripheral ring carries the freight that bypasses Delhi; and the Kasna and Surajpur industrial sectors put thousands of goods vehicles on tolled road every day. A tag with a thin balance is fine inside the sectors and useless the moment you join the expressway.",
+   nearby=["noida", "delhi", "ghaziabad"],
+   plazas=[
+     ("Jewar", "Yamuna Expressway", "The first charge out of Pari Chowk and the gateway to the Noida airport corridor"),
+     ("Mathura", "Yamuna Expressway", "Mid-point on the Agra run; the expressway is distance-tolled, so this is part of one longer charge"),
+     ("Eastern Peripheral Expressway", "EPE bypass ring", "Closed, distance-based tolling read off your tag at the exit"),
+     ("Chhijarsi", "NH 9, towards Hapur", "The eastbound commuter and freight leg via Noida and Ghaziabad"),
+   ],
+   extra=[
+    ("Jewar airport and what it does to a Greater Noida toll bill",
+     """            <p>The Noida International Airport at Jewar has turned a once-quiet stretch of the Yamuna Expressway into a daily commute. Cab and taxi operators running Pari Chowk to Jewar and back are now paying expressway toll twice a day, every day, and that is a very different spend pattern from the occasional Agra trip the tag was topped up for.</p>
+             <p>If you are running that route commercially, the vehicle class on the tag matters more than anything else &mdash; get it wrong and every single trip is billed at the wrong rate. Send us the RC and permit and we will check it before issuing. For private cars doing the airport run often, the <a href="../tools/fastag-annual-pass-calculator.html">annual pass calculator</a> will show whether the &#8377;3,000 <a href="../services/fastag-annual-pass.html">NHAI pass</a> pays for itself.</p>"""),
+    ("Fleet and institutional tags in Kasna, Surajpur and the Ecotech sectors",
+     """            <p>Greater Noida&rsquo;s industrial sectors move goods on tolled road constantly &mdash; down the Yamuna Expressway, around the Eastern Peripheral ring, and out on NH 34 towards Bulandshahr. For an operator, the two expensive failures are a wrongly classed tag and a vehicle hotlisted mid-route with a load on board.</p>
+             <p>We issue in bulk with the class verified against each RC, recharge centrally so nothing is stranded at an exit gantry, and hand over statements that reconcile against trips. See <a href="/states/fastag-uttar-pradesh">FASTag across Uttar Pradesh</a> for the full corridor picture.</p>"""),
+    ("Documents we need for a Greater Noida FASTag", DOCS_UL),
+   ],
+   faqs=[
+    ("Is there a toll on the Noida to Greater Noida Expressway?",
+     "No, that stretch has no plaza. Your FASTag starts mattering at Pari Chowk, where the road feeds onto the "
+     "Yamuna Expressway, and on the Eastern Peripheral Expressway and NH 9 - all of which are tolled and run on NETC FASTag."),
+    ("How is the Yamuna Expressway toll charged from Greater Noida?",
+     "By distance. Your tag is read when you join the expressway and the charge for the distance travelled is deducted "
+     "at the exit, so the balance has to cover the whole run before you set off - not just the first plaza."),
+    ("Can you issue a commercial FASTag for a Greater Noida to Jewar airport taxi?",
+     "Yes. Send the RC and the permit and we will confirm the correct commercial class before issuing, so the expressway "
+     "never bills you at the wrong rate. For a vehicle doing that run twice a day we would also set up a standing "
+     "balance and monthly statements."),
+   ]),
+
+ dict(slug="ayodhya", name="Ayodhya", state="Uttar Pradesh", sc="IN-UP", rto="UP 42",
+   corridors=["NH 27 (Lucknow–Ayodhya–Gorakhpur)", "Purvanchal Expressway", "NH 330 (Ayodhya–Sultanpur)", "Ayodhya Bypass"],
+   areas=["Ram Path", "Ayodhya Dham", "Naya Ghat", "Saket", "Civil Lines", "Faizabad", "Ranopali", "Darshan Nagar", "Sahadatganj", "Rikabganj", "Devkali", "Chowk"],
+   intro="Ayodhya has become one of India's busiest pilgrim destinations, and almost every vehicle arriving here has come down a tolled highway to get in.",
+   context="Ayodhya&rsquo;s traffic is unlike any other city its size. Cars, tempo travellers and full coaches arrive continuously from Lucknow on NH 27, from the Purvanchal Expressway interchanges, and from Gorakhpur and Varanasi in the east &mdash; all tolled routes. For the taxi and coach operators who do this run daily, the FASTag is a working expense, and the vehicle class on it decides whether every single trip is billed correctly.",
+   nearby=["lucknow", "ambedkar-nagar", "gorakhpur"],
+   extra=[
+    ("Pilgrim vehicles: getting the class right matters more here than anywhere",
+     """            <p>Ayodhya runs on passenger vehicles that are not ordinary cars &mdash; tempo travellers, mini buses and full coaches. FASTag charges by vehicle class, and the class is decided by the vehicle category and axle count, not by how full it is. A tempo traveller tagged as a car, or a coach tagged a class too low, means the plaza either bills you wrong or refuses the tag and hotlists it.</p>
+             <p>Operators who get this wrong usually discover it after weeks of running. Send us the RC and permit for each vehicle and we will confirm the class against it before issuing &mdash; see the <a href="../services/new-fastag.html">new FASTag</a> page for how classes work, or the <a href="../blog/fastag-vehicle-classes-explained.html">vehicle class guide</a> for the detail.</p>"""),
+    ("Is the &#8377;3,000 annual pass worth it for Ayodhya running?",
+     """            <p>Often not &mdash; and it is worth knowing why before you pay for it. The NHAI FASTag Annual Pass is only for <strong>private, non-commercial</strong> cars, jeeps and vans, and it covers 200 trips or one year on National Highway plazas, whichever comes first. A commercial taxi or a coach running pilgrims does not qualify for it at all, whatever anybody tells you.</p>
+             <p>For a private car that drives to Ayodhya a few times a year, it rarely pays. For a private car commuting a tolled highway most weeks, it often does. Our <a href="../tools/fastag-annual-pass-calculator.html">pass calculator</a> works it out from your actual trip count in a few seconds, and the <a href="../services/fastag-annual-pass.html">annual pass page</a> explains the conditions in full.</p>"""),
+    ("Documents we need for an Ayodhya FASTag", DOCS_UL),
+   ],
+   faqs=[
+    ("Which tolled routes do vehicles take to reach Ayodhya?",
+     "The main approaches are NH 27 from Lucknow in the west and Gorakhpur in the east, the Purvanchal Expressway "
+     "interchanges to the south, and NH 330 from Sultanpur. All of them are tolled and run on NETC FASTag, so a "
+     "working tag with a real balance is part of the trip whichever way you come in."),
+    ("What FASTag class does a tempo traveller or coach need for Ayodhya trips?",
+     "It depends on the vehicle category and axle count, not on seating alone - a tempo traveller is not a car and a "
+     "coach is not a light vehicle. Send us the RC and permit and we will confirm the correct class before issuing, "
+     "because the wrong class means every trip is billed at the wrong rate or the tag gets hotlisted."),
+    ("Does the NHAI annual pass work for a commercial Ayodhya taxi?",
+     "No. The 3,000 rupee annual pass is only for private, non-commercial cars, jeeps and vans, and covers 200 trips "
+     "or one year on National Highway plazas. Commercial taxis and coaches are not eligible, regardless of what they "
+     "are told by anyone selling it."),
+   ]),
+
+ dict(slug="ambedkar-nagar", name="Ambedkar Nagar", state="Uttar Pradesh", sc="IN-UP", rto="UP 45",
+   corridors=["Purvanchal Expressway", "NH 233 (Akbarpur–Azamgarh)", "Akbarpur–Ayodhya Road", "Tanda–Basti Road"],
+   areas=["Akbarpur", "Tanda", "Jalalpur", "Baskhari", "Katehari", "Alapur", "Bhiti", "Rajesultanpur", "Ashrafpur Kichhauchha", "Malipur", "Shahzadpur", "Bhiyaon"],
+   intro="The Purvanchal Expressway runs straight through Ambedkar Nagar district, putting Akbarpur and Tanda on a fully tolled route to Lucknow and Ghazipur.",
+   context="Ambedkar Nagar used to be off the expressway map. The Purvanchal Expressway changed that: Akbarpur now sits on a 341 km distance-tolled corridor that reaches Lucknow in one direction and Ghazipur in the other. Tanda&rsquo;s cloth trade moves goods on it, pilgrim coaches to Ashrafpur Kichhauchha and on to Ayodhya use it, and commuters to Lucknow who once lost a day to the journey now do it in hours &mdash; all of them on FASTag.",
+   nearby=["ayodhya", "lucknow", "varanasi"],
+   extra=[
+    ("The Purvanchal Expressway through Ambedkar Nagar",
+     """            <p>The Purvanchal Expressway is closed, distance-based tolling &mdash; not a string of small plazas. Your FASTag is read when you join at an interchange and the charge for the distance you actually travelled is deducted when you leave. For a run from Akbarpur to Lucknow or east towards Azamgarh and Ghazipur, that means the balance has to cover the whole journey <em>before</em> you get on.</p>
+             <p>This is the single most common way drivers here get caught out: a tag with a couple of hundred rupees on it is fine on an ordinary highway and fails at an expressway exit gantry, which is the worst possible place for it. Send us the vehicle number before a long run and we will <a href="../services/fastag-status-check.html">check the balance and status</a> and top it up in minutes.</p>"""),
+    ("Tanda, Jalalpur and commercial tags for the cloth trade",
+     """            <p>Tanda&rsquo;s powerloom and cloth trade moves goods out towards Lucknow, Varanasi and beyond, and Jalalpur and Akbarpur add their own goods traffic on NH 233. For a goods vehicle, the vehicle class on the tag is the number that matters: it is set by axle count, and a wrong class means being overcharged at every plaza and every expressway exit for as long as the tag is in use.</p>
+             <p>We check the class against each RC before issuing, recharge centrally for operators running several vehicles, and provide statements that reconcile against trips. See <a href="/states/fastag-uttar-pradesh">FASTag across Uttar Pradesh</a> for the wider corridor view, or the <a href="../blog/fastag-for-commercial-vehicles-and-fleets.html">fleet guide</a> for how bulk issuance works.</p>"""),
+    ("Documents we need for an Ambedkar Nagar FASTag", DOCS_UL),
+   ],
+   faqs=[
+    ("Does the Purvanchal Expressway pass through Ambedkar Nagar?",
+     "Yes. The expressway runs through Ambedkar Nagar district, with interchange access near Akbarpur, linking it to "
+     "Lucknow in one direction and Azamgarh, Mau and Ghazipur in the other. It is tolled by distance and runs entirely "
+     "on NETC FASTag."),
+    ("How much balance do I need for Akbarpur to Lucknow on the expressway?",
+     "Enough to cover the full distance in one charge, because closed tolling deducts at the exit rather than in small "
+     "steps along the way. Send us your vehicle number before you leave and we will check the balance and top it up - "
+     "running out at an exit gantry is a far worse problem than running out at a plaza."),
+    ("Can you issue a FASTag for a UP 45 goods vehicle from Tanda or Jalalpur?",
+     "Yes. Send the RC, permit and fitness certificate and we confirm the correct axle class before issuing, so the tag "
+     "is never billed at the wrong rate. For operators running several vehicles we set up central recharge and monthly "
+     "statements as well."),
+   ]),
+]
+
+CITIES.extend(NEW_CITIES)
+for _c in CITIES:
+    _c.update(DEEP.get(_c["slug"], {}))
+
+STATE_SLUG = {
+ "Maharashtra":"maharashtra","Uttar Pradesh":"uttar-pradesh","Gujarat":"gujarat",
+ "Rajasthan":"rajasthan","Haryana":"haryana","Tamil Nadu":"tamil-nadu",
+ "Madhya Pradesh":"madhya-pradesh","Delhi":"delhi","Karnataka":"karnataka",
+ "Telangana":"telangana","West Bengal":"west-bengal","Bihar":"bihar",
+ "Chandigarh":"chandigarh","Punjab":"punjab","Kerala":"kerala",
+ "Andhra Pradesh":"andhra-pradesh","Odisha":"odisha",
+ "Uttarakhand":"uttarakhand","Jharkhand":"jharkhand",
+ "Chhattisgarh":"chhattisgarh","Assam":"assam",
+}
+
+MULTI_STATES = {st for st, k in collections.Counter(c["state"] for c in CITIES).items() if k >= 2}
+
+
+def auto_faqs(c):
+    """Six localised FAQs per city. Unique per page because every answer names the
+    city, its RTO series, its real toll corridors and its own areas."""
+    n, rto = c["name"], c["rto"]
+    corr = c["corridors"]
+    corr_txt = (", ".join(corr[:-1]) + " and " + corr[-1]) if len(corr) > 1 else corr[0]
+    areas = ", ".join(c["areas"][:6])
+    return [
+     ("How do I get a new FASTag in %s?" % n,
+      "Send a WhatsApp to %s with a photo of your RC and the vehicle number. We confirm the "
+      "correct vehicle class, issue the tag from whichever NETC bank suits you, and tell you where "
+      "to collect it or have it delivered in %s. Vehicles on the %s series are usually handled the "
+      "same day." % (PHONE_D, n, rto)),
+     ("Can I recharge my FASTag in %s without visiting a counter?" % n,
+      "Yes. Recharge is fully remote — send your vehicle number and the amount on WhatsApp and we "
+      "top up the tag on any NETC issuer within minutes. You do not need to travel anywhere in %s "
+      "to do it." % n),
+     ("Which toll plazas near %s need a FASTag?" % n,
+      "All of them. The routes %s drivers use most — %s — run entirely on NETC FASTag and the lanes "
+      "are cashless. Without a working tag you pay the higher cash rate at the plaza, where that "
+      "option still exists at all." % (n, corr_txt)),
+     ("My FASTag is blacklisted — can you fix it from %s?" % n,
+      "Usually yes. A tag goes blacklisted for one of three reasons: low balance, incomplete or "
+      "expired KYC, or the issuer hotlisting it. We check which it is against your vehicle number, "
+      "clear the balance or KYC side the same day, and arrange a replacement if the tag itself is "
+      "damaged. No visit from %s is needed." % n),
+     ("How do I check pending e-challans on a %s vehicle?" % rto,
+      "Send us the vehicle number and we look up pending e-challans against it, then tell you what "
+      "is outstanding and where it was raised. We can only look a challan up and explain it — we "
+      "cannot cancel, reduce or waive one, and nobody legitimately can."),
+     ("Do you cover areas outside central %s?" % n,
+      "Yes — we serve all of %s and the belt around it, including %s. Recharge, KYC, status checks "
+      "and challan lookups all happen over WhatsApp, so distance makes no difference." % (n, areas)),
+    ]
+
+
+def build_faq(c):
+    """-> (visible HTML section, JSON-LD script block)"""
+    qa = auto_faqs(c) + [tuple(x) for x in c.get("faqs", [])]
+    items = "\n".join(
+        '                <div class="faq-item">\n'
+        '                    <button class="faq-q" type="button">' + html.escape(q) +
+        '<svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button>\n'
+        '                    <div class="faq-a"><p>' + html.escape(a) + '</p></div>\n'
+        '                </div>'
+        for q, a in qa)
+    sec = ('\n<section class="section" id="faq">\n'
+           '    <div class="container">\n'
+           '        <div class="section-head center"><span class="eyebrow">FAQ</span>'
+           '<h2 class="section-title">FASTag in ' + c["name"] + ' &mdash; common questions</h2></div>\n'
+           '        <div class="faq-list" style="max-width:820px;margin:0 auto">\n'
+           + items + '\n        </div>\n    </div>\n</section>\n')
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q,
+                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+    ldb = ('    <script type="application/ld+json">\n    '
+           + json.dumps(ld, ensure_ascii=False) + '\n    </script>\n')
+    return sec, ldb
+
+
+def build_plazas(c):
+    rows = c.get("plazas")
+    if not rows:
+        return ""
+    trs = "\n".join(
+        '                    <tr><td><strong>' + html.escape(nm) + '</strong></td><td>'
+        + html.escape(rt) + '</td><td>' + html.escape(nt) + '</td></tr>'
+        for nm, rt, nt in rows)
+    n = c["name"]
+    return ('\n            <h2>Toll plazas ' + n + ' drivers pass through</h2>\n'
+            '            <p>These are the plazas you actually meet on the way in and out of ' + n +
+            '. Every one of them is a FASTag lane — keep a balance that covers the round trip, '
+            'not just the outbound leg.</p>\n'
+            '            <div class="ptable-wrap">\n            <table class="ptable">\n'
+            '                <thead><tr><th>Toll plaza</th><th>On route</th><th>Why it matters</th></tr></thead>\n'
+            '                <tbody>\n' + trs + '\n                </tbody>\n'
+            '            </table>\n            </div>\n'
+            '            <p class="fineprint">Plaza names and locations as commonly signposted. NHAI and '
+            'the state road authorities revise toll rates, and occasionally plaza locations, so treat the '
+            'board at the plaza as the final word on the fare.</p>\n')
+
+
+def build_extra(c):
+    out = []
+    for head, body in c.get("extra", []):
+        out.append('\n            <h2>' + html.escape(head) + '</h2>\n' + body + '\n')
+    return "".join(out)
+
 
 BY_SLUG = {c["slug"]: c for c in CITIES}
 out = pathlib.Path("cities"); out.mkdir(exist_ok=True)
@@ -703,7 +1061,24 @@ for c in CITIES:
             f'            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div>'
             f'<h3>{o["name"]}</h3><p>FASTag, recharge, KYC and e-challan help in {o["name"]}.</p>'
             f'<a href="{href}">FASTag in {o["name"]} <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>')
-    html = PAGE.format(
+    title = f"FASTag Service in {c['name']} — New Tag, Recharge, KYC"
+    if len(title) > 60:
+        title = f"FASTag Service in {c['name']} — Recharge, KYC"
+    if len(title) > 60:
+        title = f"FASTag Service in {c['name']}"
+    desc = (f"FASTag service in {c['name']} ({c['rto']}) — new tag, instant recharge, "
+            f"KYC update, status check and e-challan help. WhatsApp {PHONE_D}.")
+    if len(desc) > 158:
+        desc = (f"FASTag service in {c['name']} — new tag, instant recharge, KYC update, "
+                f"status check and e-challan help.")
+    faq_block, faq_ld = build_faq(c)
+    state_href = ('../states/fastag-%s.html' % STATE_SLUG[c["state"]]
+                  if c["state"] in MULTI_STATES and c["state"] in STATE_SLUG else 'index.html')
+    html_out = PAGE.format(
+        title=title, desc=desc,
+        faq_block=faq_block, faq_ld=faq_ld,
+        plaza_block=build_plazas(c), extra_block=build_extra(c),
+        state_href=state_href,
         name=c["name"], slug=c["slug"], state=c["state"], sc=c["sc"], rto=c["rto"],
         intro=c["intro"], context=c["context"],
         corridor_li=corridor_li, area_chips=area_chips,
@@ -711,7 +1086,7 @@ for c in CITIES:
         area_head=", ".join(c["areas"][:4]),
         name_url=c["name"].replace(" ", "%20"),
         wa=WA, phone_d=PHONE_D)
-    (out / f"fastag-{c['slug']}.html").write_text(html)
+    (out / f"fastag-{c['slug']}.html").write_text(html_out)
     written += 1
 
 print(f"generated {written} city pages in cities/ ({len(CITIES)} cities in dataset)")
