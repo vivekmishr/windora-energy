@@ -607,12 +607,13 @@ PAGE = """<!DOCTYPE html>
             <p>{context}</p>
 
             <h2>Toll corridors around {name}</h2>
-            <p>These are the tolled routes {name} vehicles use most — every one of them runs on FASTag:</p>
+            <p>{corridor_lead}</p>
             <ul class="ticks">
 {corridor_li}
             </ul>
 
             <h2>Every FASTag service, for {name} vehicles</h2>
+            <p>{services_lead}</p>
             <ul class="ticks">
                 <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <a href="../services/new-fastag.html"><strong>New FASTag</strong></a> — cars, SUVs, trucks and buses, any bank</li>
                 <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <a href="../services/fastag-recharge.html"><strong>Instant recharge</strong></a> — any issuer, in minutes</li>
@@ -623,18 +624,19 @@ PAGE = """<!DOCTYPE html>
             </ul>
 
             <h2>Areas we cover in {name}</h2>
-            <p>We serve all of {name} and the surrounding belt. A snapshot:</p>
+            <p>{areas_lead}</p>
             <div class="area-grid">
 {area_chips}
             </div>
+            <p>{areas_para}</p>
 
             <p>Outside {name}? We cover the rest of the state too — see <a href="{state_href}">FASTag service across {state}</a>, or browse <a href="index.html">every city we serve</a>.</p>
 
             <h2>{name} vehicle registration &amp; tag class</h2>
-            <p>{name} vehicles carry <strong>{rto}</strong> registration. The FASTag you need depends on your vehicle class, not the city — a private car is Class 4, while trucks and buses run from Class 6 up to Class 16 by axle count. Send us the RC and we'll confirm the correct class before issuing, so you're never charged the wrong toll rate.</p>
+            <p>{class_para}</p>
 
 {plaza_block}{extra_block}
-            <div class="callout"><strong>Anywhere in {name}.</strong> Most of what we do — recharge, KYC, status checks, e-challan lookups — is handled remotely over WhatsApp, so you don't need to visit. Just send your vehicle number.</div>
+            <div class="callout">{callout}</div>
         </div>
 
         <aside class="aside">
@@ -647,10 +649,7 @@ PAGE = """<!DOCTYPE html>
             <div class="acard dark">
                 <h3>Why us</h3>
                 <ul class="alist" style="margin-top:10px">
-                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> All NETC banks</li>
-                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> Every vehicle class</li>
-                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> Handled on WhatsApp</li>
-                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> Transparent charges</li>
+{why_us_li}
                 </ul>
             </div>
         </aside>
@@ -959,45 +958,9 @@ STATE_SLUG = {
 MULTI_STATES = {st for st, k in collections.Counter(c["state"] for c in CITIES).items() if k >= 2}
 
 
-def auto_faqs(c):
-    """Six localised FAQs per city. Unique per page because every answer names the
-    city, its RTO series, its real toll corridors and its own areas."""
-    n, rto = c["name"], c["rto"]
-    corr = c["corridors"]
-    corr_txt = (", ".join(corr[:-1]) + " and " + corr[-1]) if len(corr) > 1 else corr[0]
-    areas = ", ".join(c["areas"][:6])
-    return [
-     ("How do I get a new FASTag in %s?" % n,
-      "Send a WhatsApp to %s with a photo of your RC and the vehicle number. We confirm the "
-      "correct vehicle class, issue the tag from whichever NETC bank suits you, and tell you where "
-      "to collect it or have it delivered in %s. Vehicles on the %s series are usually handled the "
-      "same day." % (PHONE_D, n, rto)),
-     ("Can I recharge my FASTag in %s without visiting a counter?" % n,
-      "Yes. Recharge is fully remote — send your vehicle number and the amount on WhatsApp and we "
-      "top up the tag on any NETC issuer within minutes. You do not need to travel anywhere in %s "
-      "to do it." % n),
-     ("Which toll plazas near %s need a FASTag?" % n,
-      "All of them. The routes %s drivers use most — %s — run entirely on NETC FASTag and the lanes "
-      "are cashless. Without a working tag you pay the higher cash rate at the plaza, where that "
-      "option still exists at all." % (n, corr_txt)),
-     ("My FASTag is blacklisted — can you fix it from %s?" % n,
-      "Usually yes. A tag goes blacklisted for one of three reasons: low balance, incomplete or "
-      "expired KYC, or the issuer hotlisting it. We check which it is against your vehicle number, "
-      "clear the balance or KYC side the same day, and arrange a replacement if the tag itself is "
-      "damaged. No visit from %s is needed." % n),
-     ("How do I check pending e-challans on a %s vehicle?" % rto,
-      "Send us the vehicle number and we look up pending e-challans against it, then tell you what "
-      "is outstanding and where it was raised. We can only look a challan up and explain it — we "
-      "cannot cancel, reduce or waive one, and nobody legitimately can."),
-     ("Do you cover areas outside central %s?" % n,
-      "Yes — we serve all of %s and the belt around it, including %s. Recharge, KYC, status checks "
-      "and challan lookups all happen over WhatsApp, so distance makes no difference." % (n, areas)),
-    ]
-
-
-def build_faq(c):
+def build_faq(c, qa_base):
     """-> (visible HTML section, JSON-LD script block)"""
-    qa = auto_faqs(c) + [tuple(x) for x in c.get("faqs", [])]
+    qa = list(qa_base) + [tuple(x) for x in c.get("faqs", [])]
     items = "\n".join(
         '                <div class="faq-item">\n'
         '                    <button class="faq-q" type="button">' + html.escape(q) +
@@ -1048,6 +1011,304 @@ def build_extra(c):
     return "".join(out)
 
 
+# ---------------------------------------------------------------------------
+# Content variation for the long-tail city pages.
+#
+# Every city page used to run the same six FAQs and the same prose blocks with
+# the city name swapped in, which put generic pages at ~71% textual similarity
+# to each other (worst pair 84%) and made the FAQ alone 48% of the page. Google
+# treats that pattern as doorway pages.
+#
+# Each city now draws a different subset of questions and a different phrasing
+# of each prose block, chosen deterministically from the slug so builds stay
+# reproducible and a page's content does not churn between runs. The facts
+# injected are the city's own: its RTO series, its real toll corridors, its
+# areas and its neighbours. Nothing here invents anything about a city that is
+# not already in the dataset.
+# ---------------------------------------------------------------------------
+import hashlib as _hl
+import random as _rnd
+
+
+def _rng(slug, seed=0):
+    return _rnd.Random(int(_hl.sha1(("%s#%d" % (slug, seed)).encode()).hexdigest()[:12], 16))
+
+
+def _facts(c):
+    corr, ar = c["corridors"], c["areas"]
+    nb = [BY_SLUG[s]["name"] for s in c.get("nearby", []) if s in BY_SLUG]
+    return dict(
+        n=c["name"], rto=c["rto"], state=c["state"],
+        corr1=corr[0], corr2=corr[1] if len(corr) > 1 else corr[0],
+        ncorr=len(corr),
+        corr_txt=(", ".join(corr[:-1]) + " and " + corr[-1]) if len(corr) > 1 else corr[0],
+        a1=ar[0], a2=ar[1] if len(ar) > 1 else ar[0], a3=ar[2] if len(ar) > 2 else ar[0],
+        areas3=", ".join(ar[:3]), areas6=", ".join(ar[:6]),
+        nb_txt=(", ".join(nb[:-1]) + " and " + nb[-1]) if len(nb) > 1 else (nb[0] if nb else c["state"]),
+        phone=PHONE_D,
+    )
+
+
+# --- the anchor question: always present, four phrasings ------------------
+ANCHOR = ("How do I get a new FASTag in {n}?", [
+ "Send a WhatsApp to {phone} with a photo of your RC and the vehicle number. We confirm the correct "
+ "vehicle class, issue the tag from whichever NETC bank suits you, and tell you where to collect it or "
+ "have it delivered in {n}. Vehicles on the {rto} series are usually handled the same day.",
+
+ "It starts with a photo. Send your RC and vehicle number on WhatsApp to {phone} and we check the vehicle "
+ "class against the registration before anything is issued, because the wrong class means the wrong toll "
+ "rate at every plaza. Once that is confirmed we issue the tag and arrange collection or delivery in {n}.",
+
+ "Message us on {phone} with the RC and the vehicle number. There is no form to fill in and no queue. We "
+ "confirm the class, issue from a NETC bank that fits how you prefer to recharge, and get the tag to you in "
+ "{n} — usually the same day for a {rto} vehicle.",
+
+ "Two things get it moving: a photo of the RC and the vehicle number, sent to {phone} on WhatsApp. We verify "
+ "the vehicle class first, then issue the tag from whichever NETC issuer makes sense for you and sort "
+ "collection or delivery within {n}.",
+])
+
+# --- pool: each city draws six of these -----------------------------------
+FAQ_POOL = [
+ ("Can I recharge my FASTag in {n} without visiting a counter?",
+  "Yes. Recharge is fully remote — send your vehicle number and the amount on WhatsApp and we top up the tag "
+  "on any NETC issuer within minutes. You do not need to travel anywhere in {n} to do it."),
+
+ ("Which toll plazas near {n} need a FASTag?",
+  "All of them. The routes {n} drivers use most — {corr_txt} — run entirely on NETC FASTag and the lanes are "
+  "cashless. Without a working tag you pay the higher cash rate at the plaza, where that option still exists at all."),
+
+ ("My FASTag is blacklisted — can you fix it from {n}?",
+  "Usually yes. A tag goes blacklisted for one of three reasons: low balance, incomplete or expired KYC, or the "
+  "issuer hotlisting it. We check which it is against your vehicle number, clear the balance or KYC side the same "
+  "day, and arrange a replacement if the tag itself is damaged. No visit from {n} is needed."),
+
+ ("How do I check pending e-challans on a {rto} vehicle?",
+  "Send us the vehicle number and we look up pending e-challans against it, then tell you what is outstanding and "
+  "where it was raised. We can only look a challan up and explain it — we cannot cancel, reduce or waive one, and "
+  "nobody legitimately can."),
+
+ ("Do you cover areas outside central {n}?",
+  "Yes — we serve all of {n} and the belt around it, including {areas6}. Recharge, KYC, status checks and challan "
+  "lookups all happen over WhatsApp, so distance makes no difference."),
+
+ ("Which bank's FASTag should a {n} driver choose?",
+  "For a private car it makes very little practical difference — every NETC tag is read at every NETC plaza, "
+  "including the ones on {corr1}. What actually matters is whether the recharge route suits you and whether your "
+  "documents fit that issuer's KYC. We suggest one based on your vehicle and how you prefer to pay."),
+
+ ("What documents do I need for a FASTag in {n}?",
+  "The RC for the vehicle, one clear photo of the vehicle showing its number plate, and an owner ID — Aadhaar, PAN, "
+  "driving licence or passport. Commercial vehicles also need the permit and fitness certificate. That is the whole list."),
+
+ ("Do you issue FASTags for commercial vehicles in {n}?",
+  "Yes, and the vehicle class is the part worth getting right. Class is set by category and axle count, so a wrongly "
+  "classed tag is overcharged at every plaza for as long as it is in use. Send the RC and permit and we confirm the "
+  "class before issuing. For several vehicles we set up central recharge and statements you can reconcile."),
+
+ ("What happens if my FASTag has no balance at a plaza near {n}?",
+  "The lane rejects the tag and you pay at the booth, at the higher rate, with a queue behind you. Worse, repeated "
+  "low-balance rejections are one of the reasons issuers hotlist a tag. On a distance-tolled expressway it is harder "
+  "still, because the charge lands at the exit with nowhere to pull over."),
+
+ ("Can I use a {rto} FASTag outside {state}?",
+  "Yes. A NETC FASTag is valid at every NETC plaza in the country, whichever state issued it and whichever bank it "
+  "came from. Nothing about the tag is tied to {state} — only the vehicle's registration is."),
+
+ ("Is the NHAI annual pass worth it for {n} drivers?",
+  "It depends entirely on how many National Highway plaza trips you make in a year. The pass is 3,000 rupees for 200 "
+  "trips or one year, and it is only for private, non-commercial cars, jeeps and vans — commercial taxis and goods "
+  "vehicles are not eligible. Our pass calculator works it out from your own trip count rather than guessing."),
+
+ ("How do I update FASTag KYC from {n}?",
+  "Send the RC and one owner ID on WhatsApp and we complete the update with the issuer. KYC matters more than most "
+  "people realise: a tag with a healthy balance and lapsed KYC is declined at the plaza exactly the same way as an "
+  "empty one, and the plaza staff cannot tell you which it is."),
+
+ ("My FASTag is damaged — can I get a replacement in {n}?",
+  "Yes. If the tag is cracked, peeling or no longer reading despite a good balance and valid KYC, replacement is the "
+  "right fix. Send the vehicle number and a photo of the tag if you still have it. If the problem is actually balance "
+  "or KYC we will tell you that instead, rather than selling you a tag you do not need."),
+
+ ("Can I move my FASTag to another vehicle?",
+  "No. A FASTag is issued against one registration number and is designed to stop working once it is peeled off the "
+  "windscreen — that is deliberate, to stop tags being swapped between vehicles. Reusing one gets it hotlisted. A new "
+  "vehicle needs a fresh tag against its own RC."),
+
+ ("What does a new FASTag cost in {n}?",
+  "The total is made of the tag cost set by the issuing bank, a refundable security deposit, your first recharge which "
+  "stays as usable balance, and our service charge. The exact figure depends on the bank and your vehicle class, and "
+  "we confirm it before you pay rather than after."),
+
+ ("Do I need a separate FASTag for each of my vehicles?",
+  "Yes. Each tag is bound to one registration number and is read off the windscreen it is fixed to. For operators "
+  "running several vehicles in {n} we issue in bulk against an RC list, with the class checked per vehicle, and set up "
+  "one recharge point for the whole set."),
+
+ ("How do I check my FASTag balance from {n}?",
+  "Send your vehicle number on WhatsApp and we check the balance and the tag's status with the issuer — active, "
+  "hotlisted or blacklisted, and why. You do not need to know which bank issued it, and you do not need the tag ID."),
+
+ ("What FASTag class will my vehicle be in {n}?",
+  "Private cars, jeeps and vans are Class 4. Light commercial vehicles, buses, trucks and multi-axle vehicles run from "
+  "Class 5 up to Class 16, decided by category and axle count rather than by size or weight alone. We check it against "
+  "the RC before issuing."),
+
+ ("Do you deliver the FASTag in {n} or do I collect it?",
+  "Either — tell us the area and we will confirm which is quicker for you. Everything after issuance, including "
+  "recharge, KYC, status checks and challan lookups, is handled remotely, so a {n} vehicle never needs a second trip."),
+
+ ("My FASTag deducted the wrong amount near {n}. What can be done?",
+  "First we check what class the tag is actually registered as, because a wrongly classed tag is charged at the wrong "
+  "rate every single time and that is the usual cause. If the class is right, the deduction has to be disputed with the "
+  "issuer, and we will tell you what the plaza receipt needs to show for that to go anywhere."),
+
+ ("Is a FASTag mandatory for driving around {n}?",
+  "For using the tolled national highways around {n}, effectively yes — the lanes are cashless and a vehicle without a "
+  "working tag pays a penalty rate where cash is accepted at all. Inside the city, on untolled roads, it makes no "
+  "difference. It is the moment you join {corr1} that it starts to matter."),
+]
+
+# --- prose block variants --------------------------------------------------
+CORRIDOR_LEAD = [
+ "These are the tolled routes {n} vehicles use most — every one of them runs on FASTag:",
+ "{n} drivers meet tolled road on {ncorr} main routes. All of them are FASTag lanes:",
+ "Which plaza you pay at depends on the direction you leave {n} in. These are the routes that matter:",
+ "The tolled corridors below carry most of {n}'s outbound traffic, and every one of them is cashless:",
+]
+
+SERVICES_LEAD = [
+ "Everything below is handled for {n} vehicles, most of it without you leaving wherever you are:",
+ "The full list, for any vehicle registered in {n}:",
+ "Whatever the tag needs — issuing, topping up, fixing or checking — it is on this list:",
+ "All of it applies to {n} vehicles, and all of it starts with a vehicle number on WhatsApp:",
+]
+
+AREAS_LEAD = [
+ "We serve all of {n} and the surrounding belt. A snapshot:",
+ "Coverage is the whole of {n}, not a shortlist of neighbourhoods. Some of what that includes:",
+ "Anywhere in {n} and the areas around it — including these:",
+ "The areas below are a sample, not a boundary. If yours is not listed, we still cover it:",
+]
+
+AREAS_PARA = [
+ "In practice that means {a1}, {a2} and {a3} are as routine for us as anywhere else in {n} — and because "
+ "recharge, KYC, status checks and challan lookups are all handled over WhatsApp, which area you are in "
+ "changes nothing about how quickly it gets sorted.",
+
+ "Customers from {areas3} and the rest of {n} get the same service, because almost none of it depends on "
+ "where you are. Only an in-person tag collection has a location attached to it; everything else is a message.",
+
+ "Whether you are in {a1}, {a2} or anywhere else across {n}, the process is identical: send the vehicle "
+ "number, we tell you what the tag needs, and it is dealt with remotely unless you specifically want to collect in person.",
+
+ "{a1}, {a2}, {a3} — the area makes no practical difference. The only part of this that happens in a physical "
+ "place is handing over a tag, and most {n} customers never need that step at all.",
+]
+
+CLASS_PARA = [
+ "{n} vehicles carry <strong>{rto}</strong> registration. The FASTag you need depends on your vehicle class, not "
+ "the city — a private car is Class 4, while trucks and buses run from Class 6 up to Class 16 by axle count. "
+ "Send us the RC and we will confirm the correct class before issuing, so you are never charged the wrong toll rate.",
+
+ "Registrations here run on the <strong>{rto}</strong> series, but the series is not what decides your toll. Class "
+ "is: Class 4 for a private car, jeep or van, and Class 5 to 16 for commercial vehicles by category and axle count. "
+ "A tag issued in the wrong class is overcharged at every plaza on {corr1} for as long as it is in use, which is why "
+ "we check the RC first.",
+
+ "You will see <strong>{rto}</strong> on {n} plates, though what actually sets your toll is the vehicle class on the "
+ "tag. Cars, jeeps and vans sit in Class 4; everything commercial runs from Class 5 to Class 16 depending on category "
+ "and axles. Send the RC across and we confirm it before the tag is issued rather than after you have been billed wrongly.",
+
+ "{n} plates run on the <strong>{rto}</strong> series. Your toll rate, though, comes from the vehicle class — Class 4 "
+ "covers private cars, jeeps and vans, and Class 5 through 16 covers commercial vehicles by axle count. Getting this "
+ "wrong is the most expensive small mistake in FASTag, so we verify it against the registration every time.",
+]
+
+CALLOUT = [
+ "<strong>Anywhere in {n}.</strong> Most of what we do — recharge, KYC, status checks, e-challan lookups — is handled "
+ "remotely over WhatsApp, so you don't need to visit. Just send your vehicle number.",
+
+ "<strong>No trip required.</strong> Recharge, KYC, status checks and challan lookups for {n} vehicles are all done "
+ "over WhatsApp. Send the vehicle number and we will tell you what the tag needs.",
+
+ "<strong>Start with the vehicle number.</strong> That is genuinely all we need to tell you whether a {n} tag is "
+ "active, what the balance is, and whether the problem is money, KYC or a hotlist.",
+
+ "<strong>{n}, remotely.</strong> Everything except physically handing over a new tag happens on WhatsApp — top-ups, "
+ "KYC, status checks and challan lookups included. Nobody needs to drive anywhere for it.",
+]
+
+WHY_US = [
+ ["All NETC banks", "Every vehicle class", "Handled on WhatsApp", "Transparent charges"],
+ ["Any issuer, any tag", "Class checked against the RC", "No counter visit needed", "Price told up front"],
+ ["Works with every NETC bank", "Cars to 16-axle vehicles", "Sorted over chat", "No surprise charges"],
+ ["Issuer-agnostic", "Correct class, every time", "Remote by default", "Charges confirmed first"],
+]
+
+
+_PROSE = (("corridor_lead", CORRIDOR_LEAD), ("services_lead", SERVICES_LEAD),
+          ("areas_lead", AREAS_LEAD), ("areas_para", AREAS_PARA),
+          ("class_para", CLASS_PARA), ("callout", CALLOUT), ("why_us", WHY_US))
+
+
+def _draw(slug, seed=0):
+    """Which variant of each block, and which six pool questions, this city gets."""
+    r = _rng(slug, seed)
+    d = {"anchor": r.randrange(len(ANCHOR[1])),
+         "pool": tuple(sorted(r.sample(range(len(FAQ_POOL)), 6))),
+         "shuffle": r.randrange(1 << 30)}
+    for k, pool in _PROSE:
+        d[k] = r.randrange(len(pool))
+    return d
+
+
+def _overlap(a, b):
+    """0-14: how much two cities' drawn content has in common."""
+    keys = ("anchor",) + tuple(k for k, _ in _PROSE)
+    return sum(a[k] == b[k] for k in keys) + len(set(a["pool"]) & set(b["pool"]))
+
+
+# Drawing independently per city still leaves the odd colliding pair - two cities
+# that happen to roll the same phrasings and overlapping questions, which is how
+# bareilly and salem came out 58% alike. Re-roll a city's seed until its draw is
+# far enough from every city already assigned. Slug order keeps it deterministic.
+MAX_OVERLAP = 6
+
+
+def _assign():
+    chosen, rerolled = {}, 0
+    for c in sorted(CITIES, key=lambda x: x["slug"]):
+        for seed in range(400):
+            d = _draw(c["slug"], seed)
+            if all(_overlap(d, o) <= MAX_OVERLAP for o in chosen.values()):
+                chosen[c["slug"]] = d
+                rerolled += (seed > 0)
+                break
+        else:
+            chosen[c["slug"]] = _draw(c["slug"], 0)
+    return chosen, rerolled
+
+
+_DRAWS, _REROLLED = _assign()
+
+
+def city_content(c):
+    """Deterministic per-city selection of FAQs and prose phrasings."""
+    d = _DRAWS[c["slug"]]
+    f = _facts(c)
+    qa = [(ANCHOR[0].format(**f), ANCHOR[1][d["anchor"]].format(**f))]
+    for i in d["pool"]:
+        q, a = FAQ_POOL[i]
+        qa.append((q.format(**f), a.format(**f)))
+    _rnd.Random(d["shuffle"]).shuffle(qa)
+    out = {"qa": qa}
+    for k, pool in _PROSE:
+        v = pool[d[k]]
+        out[k] = v if k == "why_us" else v.format(**f)
+    return out
+
+
 BY_SLUG = {c["slug"]: c for c in CITIES}
 out = pathlib.Path("cities"); out.mkdir(exist_ok=True)
 
@@ -1086,12 +1347,20 @@ for c in CITIES:
     if len(desc) > 158:
         desc = (f"FASTag service in {c['name']} — new tag, instant recharge, KYC update, "
                 f"status check and e-challan help.")
-    faq_block, faq_ld = build_faq(c)
+    cv = city_content(c)
+    faq_block, faq_ld = build_faq(c, cv["qa"])
+    why_us_li = "\n".join(
+        '                    <li><svg class="svgi" aria-hidden="true">'
+        '<use href="/assets/icons.svg#i-circle-check"/></svg> ' + x + '</li>'
+        for x in cv["why_us"])
     state_href = ('../states/fastag-%s.html' % STATE_SLUG[c["state"]]
                   if c["state"] in MULTI_STATES and c["state"] in STATE_SLUG else 'index.html')
     html_out = PAGE.format(
         title=title, desc=desc,
         provider_ld=(LOCAL_PROVIDER if c["slug"] in LOCAL_BUSINESS_PAGES else ORG_PROVIDER),
+        corridor_lead=cv["corridor_lead"], services_lead=cv["services_lead"],
+        areas_lead=cv["areas_lead"], areas_para=cv["areas_para"],
+        class_para=cv["class_para"], callout=cv["callout"], why_us_li=why_us_li,
         faq_block=faq_block, faq_ld=faq_ld,
         plaza_block=build_plazas(c), extra_block=build_extra(c),
         state_href=state_href,
