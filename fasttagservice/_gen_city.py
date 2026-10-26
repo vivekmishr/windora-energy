@@ -553,9 +553,7 @@ PAGE = """<!DOCTYPE html>
     <script type="application/ld+json">
     {{"@context":"https://schema.org","@type":"Service","name":"FASTag service in {name}",
       "serviceType":"FASTag issuance, recharge, KYC, status check and e-challan assistance",
-      "provider":{{"@type":"LocalBusiness","@id":"https://fasttagservice.in/#organization","name":"FASTag Service",
-        "url":"https://fasttagservice.in/","telephone":"+91-94521-81700",
-        "address":{{"@type":"PostalAddress","streetAddress":"Shivraj Nagar, Rahatani","addressLocality":"Pimpri-Chinchwad","addressRegion":"Maharashtra","postalCode":"411017","addressCountry":"IN"}}}},
+      "provider":{provider_ld},
       "areaServed":{{"@type":"City","name":"{name}","containedInPlace":{{"@type":"State","name":"{state}"}}}}}}
     </script>
 {faq_ld}    <!-- Google Analytics 4 -->
@@ -930,6 +928,23 @@ CITIES.extend(NEW_CITIES)
 for _c in CITIES:
     _c.update(DEEP.get(_c["slug"], {}))
 
+# LocalBusiness asserts a physical place of business. We have exactly one, in
+# Rahatani, so only the pages that are genuinely about that location may claim
+# it; every other city and state page describes a service delivered remotely and
+# gets a plain Organization provider instead. LocalBusiness is a subtype of
+# Organization, so the shared @id stays consistent across both forms.
+ORG_PROVIDER = ('{"@type":"Organization","@id":"https://fasttagservice.in/#organization",'
+                '"name":"FASTag Service","url":"https://fasttagservice.in/",'
+                '"telephone":"+91-94521-81700"}')
+LOCAL_PROVIDER = ('{"@type":"LocalBusiness","@id":"https://fasttagservice.in/#organization",'
+                  '"name":"FASTag Service","url":"https://fasttagservice.in/",'
+                  '"telephone":"+91-94521-81700",'
+                  '"address":{"@type":"PostalAddress","streetAddress":"Shivraj Nagar, Rahatani",'
+                  '"addressLocality":"Pimpri-Chinchwad","addressRegion":"Maharashtra",'
+                  '"postalCode":"411017","addressCountry":"IN"},'
+                  '"openingHours":"Mo-Su 08:00-21:00"}')
+LOCAL_BUSINESS_PAGES = {"pimpri-chinchwad"}
+
 STATE_SLUG = {
  "Maharashtra":"maharashtra","Uttar Pradesh":"uttar-pradesh","Gujarat":"gujarat",
  "Rajasthan":"rajasthan","Haryana":"haryana","Tamil Nadu":"tamil-nadu",
@@ -1076,6 +1091,7 @@ for c in CITIES:
                   if c["state"] in MULTI_STATES and c["state"] in STATE_SLUG else 'index.html')
     html_out = PAGE.format(
         title=title, desc=desc,
+        provider_ld=(LOCAL_PROVIDER if c["slug"] in LOCAL_BUSINESS_PAGES else ORG_PROVIDER),
         faq_block=faq_block, faq_ld=faq_ld,
         plaza_block=build_plazas(c), extra_block=build_extra(c),
         state_href=state_href,

@@ -87,12 +87,11 @@ def state_ld(state, ss, cs):
     ld = {"@context": "https://schema.org", "@type": "Service",
           "name": "FASTag service in " + state,
           "serviceType": "FASTag issuance, recharge, KYC, status check and e-challan assistance",
-          "provider": {"@type": "LocalBusiness", "@id": "https://fasttagservice.in/#organization",
+          # State pages describe a remotely delivered service, not a place of
+          # business -- see LOCAL_BUSINESS_PAGES in _gen_city.py.
+          "provider": {"@type": "Organization", "@id": "https://fasttagservice.in/#organization",
                        "name": "FASTag Service", "url": "https://fasttagservice.in/",
-                       "telephone": "+91-94521-81700",
-                       "address": {"@type": "PostalAddress", "streetAddress": "Shivraj Nagar, Rahatani",
-                                   "addressLocality": "Pimpri-Chinchwad", "addressRegion": "Maharashtra",
-                                   "postalCode": "411017", "addressCountry": "IN"}},
+                       "telephone": "+91-94521-81700"},
           "areaServed": [{"@type": "State", "name": state}] +
                         [{"@type": "City", "name": c["name"]} for c in cs],
           "url": "https://fasttagservice.in/states/fastag-" + ss + ".html"}
