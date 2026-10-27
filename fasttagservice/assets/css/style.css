@@ -13,18 +13,18 @@
   --line:#E2E2E2;
   --line-2:#D4D4D4;
 
-  --accent:#FF7A00;
-  --accent-dark:#D95F00;
-  --accent-soft:#FFF2E6;
+  --accent:#4F46E5;
+  --accent-dark:#3730A3;
+  --accent-soft:#EEF0FE;
   --green:#22C55E;
   --wa:#25D366;
 
   /* legacy aliases kept so existing rules keep working */
   --navy:#111111;
   --navy-dark:#111111;
-  --blue:#FF7A00;
-  --blue-dark:#D95F00;
-  --cyan-light:#FF7A00;
+  --blue:#4F46E5;
+  --blue-dark:#3730A3;
+  --cyan-light:#4F46E5;
   --amber:#FFC200;
 
   --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
@@ -157,7 +157,7 @@ section{position:relative;}
 .svc ul li{display:flex;gap:8px;align-items:flex-start;color:var(--text-mid);font-size:.87rem;padding:3px 0;}
 .svc ul li .svgi{color:var(--accent);margin-top:4px;font-size:.8rem;}
 .svc .more{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:.88rem;margin-top:14px;border-bottom:2px solid var(--accent);padding-bottom:2px;}
-.svc.feature{background:var(--accent-soft);border-color:#FFD9B8;}
+.svc.feature{background:var(--accent-soft);border-color:#C7CBF5;}
 .svc .flag{position:absolute;top:18px;right:18px;background:var(--ink);color:#fff;font-size:.6rem;font-weight:700;
   letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:var(--r-pill);}
 

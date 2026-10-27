@@ -18,7 +18,7 @@
 .prose ul.ticks{margin:8px 0 16px;}
 .prose ul.ticks li{display:flex;gap:10px;align-items:flex-start;color:var(--text-mid);padding:5px 0;}
 .prose ul.ticks li .svgi{color:var(--accent);margin-top:5px;font-size:.85rem;}
-.prose .callout{background:var(--accent-soft);border:1.5px solid #FFD9B8;border-radius:var(--r-md);padding:16px 20px;margin:18px 0;color:var(--text);}
+.prose .callout{background:var(--accent-soft);border:1.5px solid #C7CBF5;border-radius:var(--r-md);padding:16px 20px;margin:18px 0;color:var(--text);}
 
 .docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px;}
 .doc{display:flex;gap:11px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:13px 15px;}

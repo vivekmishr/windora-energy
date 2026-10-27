@@ -19,7 +19,7 @@ POP = ImageFont.truetype(S + "/Poppins-400.ttf", 29)
 POP_S = ImageFont.truetype(S + "/Poppins-400.ttf", 25)
 
 BG, CARD, LINE, INK, MID, ACCENT = ((242, 242, 242), (255, 255, 255), (226, 226, 226),
-                                    (17, 17, 17), (90, 90, 90), (255, 122, 0))
+                                    (17, 17, 17), (90, 90, 90), (79, 70, 229))
 LOGO = Image.open(S + "/logo512.png").convert("RGBA").resize((92, 92), Image.LANCZOS)
 
 SECTION = [("cities/", "Service area"), ("states/", "Statewide"), ("services/", "Service"),

@@ -1,28 +1,28 @@
 <svg viewBox="0 0 96 96" width="96" height="96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FASTag Service logo">
   <defs>
     <linearGradient id="ftRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFC04D"/>
-      <stop offset="50%" stop-color="#FF7A00"/>
-      <stop offset="100%" stop-color="#C2410C"/>
+      <stop offset="0%" stop-color="#A5B4FC"/>
+      <stop offset="50%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#3730A3"/>
     </linearGradient>
     <linearGradient id="ftTag" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF8A00"/>
-      <stop offset="100%" stop-color="#C2410C"/>
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#3730A3"/>
     </linearGradient>
   </defs>
-  <circle cx="48" cy="48" r="44" fill="#2B1206"/>
+  <circle cx="48" cy="48" r="44" fill="#1B1448"/>
   <circle cx="48" cy="48" r="44" fill="none" stroke="url(#ftRing)" stroke-width="5"/>
   <!-- tag body -->
   <g transform="rotate(-18 48 50)">
     <path d="M30 34 L58 34 A6 6 0 0 1 64 40 L64 56 L47 70 L30 56 Z" fill="url(#ftTag)"/>
-    <circle cx="53" cy="42" r="4.4" fill="#2B1206"/>
-    <circle cx="53" cy="42" r="1.8" fill="#FFC04D"/>
+    <circle cx="53" cy="42" r="4.4" fill="#1B1448"/>
+    <circle cx="53" cy="42" r="1.8" fill="#A5B4FC"/>
     <!-- chip lines -->
-    <rect x="35" y="50" width="20" height="3" rx="1.5" fill="#FFE0B2" opacity="0.95"/>
-    <rect x="35" y="57" width="14" height="3" rx="1.5" fill="#FFE0B2" opacity="0.65"/>
+    <rect x="35" y="50" width="20" height="3" rx="1.5" fill="#E0E3FD" opacity="0.95"/>
+    <rect x="35" y="57" width="14" height="3" rx="1.5" fill="#E0E3FD" opacity="0.65"/>
   </g>
   <!-- signal waves -->
-  <g fill="none" stroke="#FFC04D" stroke-width="3" stroke-linecap="round">
+  <g fill="none" stroke="#A5B4FC" stroke-width="3" stroke-linecap="round">
     <path d="M66 30 a14 14 0 0 1 0 20" opacity="0.95"/>
     <path d="M72 24 a22 22 0 0 1 0 32" opacity="0.55"/>
   </g>
