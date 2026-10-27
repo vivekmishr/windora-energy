@@ -1,3 +1,26 @@
+# Cloudflare's "Managed robots.txt" feature injects a block of AI-crawler rules
+# ABOVE this file's contents, and that block contains:
+#
+#     User-agent: Google-Extended
+#     Disallow: /
+#
+# Google-Extended governs whether Google may use these pages to ground AI
+# Overviews -- the answer panel that sits above the ordinary results. Blocking it
+# keeps this site out of precisely the surface its FAQ and local city content is
+# built to answer, so it is re-permitted below.
+#
+# Google merges groups that share a user-agent, and where an Allow and a Disallow
+# match a URL with equal specificity it applies the least restrictive rule. The
+# group below therefore re-permits Google-Extended despite the injected Disallow.
+#
+# This is a workaround, not the fix. The fix is to disable or edit the managed
+# block in the Cloudflare dashboard for this zone. The other AI crawlers that
+# block disallows (GPTBot, ClaudeBot, CCBot and the rest) are left blocked on
+# purpose -- only Google-Extended is re-permitted here.
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 
