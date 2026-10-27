@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url><loc>https://fasttagservice.in/</loc><lastmod>2026-10-25</lastmod></url>
-    <url><loc>https://fasttagservice.in/blog/</loc><lastmod>2026-10-25</lastmod></url>
+    <url><loc>https://fasttagservice.in/</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/airtel-payments-bank-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/axis-bank-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/bank-of-baroda-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/hdfc-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/icici-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/idfc-first-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/kotak-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/paytm-fastag-migration</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/banks/sbi-fastag</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/blog/</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/blog/fastag-annual-pass-explained</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/blog/fastag-blacklisted-what-to-do</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/blog/fastag-for-commercial-vehicles-and-fleets</loc><lastmod>2026-10-27</lastmod></url>
@@ -95,8 +105,8 @@
     <url><loc>https://fasttagservice.in/cities/fastag-vijayawada</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/cities/fastag-visakhapatnam</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/cities/fastag-warangal</loc><lastmod>2026-10-27</lastmod></url>
-    <url><loc>https://fasttagservice.in/pricing</loc><lastmod>2026-10-26</lastmod></url>
-    <url><loc>https://fasttagservice.in/pune</loc><lastmod>2026-10-25</lastmod></url>
+    <url><loc>https://fasttagservice.in/pricing</loc><lastmod>2026-10-27</lastmod></url>
+    <url><loc>https://fasttagservice.in/pune</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/services/e-challan</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/services/fastag-annual-pass</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/services/fastag-kyc-update</loc><lastmod>2026-10-27</lastmod></url>
@@ -124,5 +134,5 @@
     <url><loc>https://fasttagservice.in/states/fastag-uttar-pradesh</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/states/fastag-uttarakhand</loc><lastmod>2026-10-27</lastmod></url>
     <url><loc>https://fasttagservice.in/states/fastag-west-bengal</loc><lastmod>2026-10-27</lastmod></url>
-    <url><loc>https://fasttagservice.in/tools/fastag-annual-pass-calculator</loc><lastmod>2026-10-25</lastmod></url>
+    <url><loc>https://fasttagservice.in/tools/fastag-annual-pass-calculator</loc><lastmod>2026-10-27</lastmod></url>
 </urlset>

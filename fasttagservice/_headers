@@ -2,3 +2,11 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Fonts and the icon sprite are content-addressed by name and never change in
+# place, so they can be cached hard. HTML is left alone: it must revalidate.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/icons.svg
+  Cache-Control: public, max-age=604800

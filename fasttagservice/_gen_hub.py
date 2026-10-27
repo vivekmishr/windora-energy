@@ -347,12 +347,14 @@ HEAD = """<!DOCTYPE html>
     <meta name="twitter:description" content="{desc}">
     <meta name="twitter:image" content="https://fasttagservice.in/assets/images/og-image.png">
     <link rel="alternate" hreflang="en-IN" href="https://fasttagservice.in/{canon}">
-    <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/subpage.css">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/montserrat-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/subpage.css">
     <script type="application/ld+json">
     {breadcrumb}
     </script>
@@ -372,14 +374,14 @@ HEAD = """<!DOCTYPE html>
 <nav class="navbar" id="navbar">
     <div class="container">
         <a href="../index.html" class="brand" aria-label="FASTag Service home">
-            <img src="../assets/images/logo.svg" alt="FASTag Service logo">
+            <img src="/assets/images/logo.svg" alt="FASTag Service logo" width="36" height="36">
             <span><span class="bt">FASTag<span class="in">Service</span></span><span class="bs">Issue · Recharge · KYC</span></span>
         </a>
         <ul class="nav-menu" id="navMenu">
             <li><a href="../index.html">Home</a></li>
             <li><a href="../index.html#services">Services</a></li>
             <li><a href="../cities/index.html">Cities</a></li>
-            <li><a href="../index.html#banks">Banks</a></li>
+            <li><a href="/banks/">Banks</a></li>
             <li><a href="../blog/index.html">Guides</a></li>
             <li><a href="../index.html#contact" class="nav-cta">Get FASTag</a></li>
         </ul>
@@ -406,12 +408,12 @@ FOOT = """
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a href="../index.html" class="brand"><img src="../assets/images/logo.svg" alt="FASTag Service" style="width:42px;height:42px"><span><span class="bt">FASTag<span class="in" style="color:var(--accent)">Service</span></span><span class="bs">Issue · Recharge · KYC</span></span></a>
+                <a href="../index.html" class="brand"><img src="/assets/images/logo.svg" alt="FASTag Service" width="42" height="42"><span><span class="bt">FASTag<span class="in" style="color:var(--accent)">Service</span></span><span class="bs">Issue · Recharge · KYC</span></span></a>
                 <p>Your one-stop FASTag partner — new tags, recharge, KYC, replacement, status checks and e-challan help for every vehicle, across India.</p>
                 <div class="socials"><a href="https://wa.me/{wa}" aria-label="WhatsApp"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg></a><a href="tel:+{wa}" aria-label="Call"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg></a></div>
             </div>
             <div><h4>Services</h4><ul class="footer-links"><li><a href="../services/new-fastag.html">New FASTag</a></li><li><a href="../services/fastag-recharge.html">Recharge</a></li><li><a href="../services/fastag-kyc-update.html">KYC update</a></li><li><a href="../services/fastag-replacement.html">Replacement</a></li><li><a href="../services/fastag-annual-pass.html">Annual pass</a></li><li><a href="../services/fastag-status-check.html">Status check</a></li><li><a href="../services/e-challan.html">E-challan</a></li></ul></div>
-            <div><h4>Company</h4><ul class="footer-links"><li><a href="../cities/index.html">All cities</a></li><li><a href="../pricing.html">Charges</a></li><li><a href="../tools/fastag-annual-pass-calculator.html">Pass calculator</a></li><li><a href="../index.html#banks">Banks</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog/index.html">Guides &amp; blog</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div>
+            <div><h4>Company</h4><ul class="footer-links"><li><a href="../cities/index.html">All cities</a></li><li><a href="../banks/index.html">FASTag by bank</a></li><li><a href="../pricing.html">Charges</a></li><li><a href="../tools/fastag-annual-pass-calculator.html">Pass calculator</a></li><li><a href="/banks/">Banks</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog/index.html">Guides &amp; blog</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div>
             <div class="footer-contact"><h4>Reach us</h4><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>{phone_d}</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017</span></div></div>
         </div>
         <div class="footer-geo"><span>Popular areas:</span><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a><a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a><a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/">All states</a></div>
@@ -422,7 +424,7 @@ FOOT = """
 
 <a href="https://wa.me/{wa}?text=Hi%2C%20I%20need%20help%20with%20FASTag" class="wa-float" aria-label="Chat on WhatsApp"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg></a>
 <button class="to-top" id="toTop" aria-label="Back to top"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up"/></svg></button>
-<script src="../assets/js/main.js"></script>
+<script src="/assets/js/main.js"></script>
 </body>
 </html>
 """
