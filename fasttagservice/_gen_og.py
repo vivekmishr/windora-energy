@@ -23,7 +23,7 @@ BG, CARD, LINE, INK, MID, ACCENT = ((242, 242, 242), (255, 255, 255), (226, 226,
 LOGO = Image.open(S + "/logo512.png").convert("RGBA").resize((92, 92), Image.LANCZOS)
 
 SECTION = [("cities/", "Service area"), ("states/", "Statewide"), ("services/", "Service"),
-           ("banks/", "FASTag by bank"), ("blog/", "Guide"), ("tools/", "Tool")]
+           ("banks/", "FASTag by bank"), ("blog/", "Guide"), ("tools/", "Tool"), ("help/", "Hindi me")]
 
 
 def section_for(rel):
