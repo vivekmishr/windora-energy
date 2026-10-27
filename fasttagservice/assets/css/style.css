@@ -84,12 +84,6 @@ section{position:relative;}
 .section .btn-outline:hover{background:var(--ink);color:#fff;}
 
 /* ---------- Loader ---------- */
-.loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:grid;place-items:center;
-  transition:opacity .4s var(--ease),visibility .4s var(--ease);}
-.loader.hidden{opacity:0;visibility:hidden;}
-.loader .spin{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);
-  border-top-color:var(--accent);animation:spin .9s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
 
 /* ---------- Navbar ---------- */
 .navbar{position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:1000;
@@ -179,7 +173,7 @@ section{position:relative;}
 .vc:hover{border-color:var(--ink);}
 .vc .ic{font-size:1.6rem;color:var(--accent);margin-bottom:9px;display:flex;justify-content:center;}
 .vc .tag{font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--text-soft);text-transform:uppercase;}
-.vc h4{font-size:.98rem;margin:4px 0;}
+.vc h3{font-size:.98rem;margin:4px 0;}
 .vc p{font-size:.8rem;color:var(--text-mid);}
 
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
@@ -262,7 +256,7 @@ section{position:relative;}
 .footer .brand .bt .in{color:var(--accent);}
 .footer .brand .bs{color:rgba(255,255,255,.4);}
 .footer-brand p{margin:16px 0;font-size:.88rem;line-height:1.7;}
-.footer h4{color:#fff;font-size:.95rem;margin-bottom:15px;font-family:'Montserrat';}
+.footer h3{color:#fff;font-size:.95rem;margin-bottom:15px;font-family:'Montserrat';}
 .footer-links li{margin-bottom:9px;}
 .footer-links a{font-size:.88rem;transition:color .2s;}
 .footer-links a:hover{color:var(--accent);}
@@ -285,7 +279,9 @@ section{position:relative;}
 .to-top.show{opacity:1;visibility:visible;}
 
 /* ---------- Reveal ---------- */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);}
+/* Hidden only when JS is available to reveal it again -- otherwise a slow or
+   failed script leaves whole sections invisible, and LCP waits on JS. */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease);}
 .reveal.in{opacity:1;transform:none;}
 .reveal.d1{transition-delay:.05s;}.reveal.d2{transition-delay:.1s;}.reveal.d3{transition-delay:.15s;}.reveal.d4{transition-delay:.2s;}
 
@@ -359,3 +355,18 @@ section{position:relative;}
 .layout > *{min-width:0;}
 .prose{min-width:0;max-width:100%;}
 .ptable-wrap{max-width:100%;min-width:0;}
+
+/* A blurred, fixed navbar recomposites on every scroll frame. Desktop GPUs
+   shrug; mid-range Android phones do not, and that is most of this audience.
+   Below tablet width, swap the blur for a near-opaque background: the look is
+   all but identical and the per-frame cost disappears. */
+@media (max-width: 860px) {
+  .navbar { backdrop-filter: none; -webkit-backdrop-filter: none;
+            background: rgba(242, 242, 242, .97); }
+}
+/* Respect a stated preference for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+    scroll-behavior: auto !important; }
+}

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.className+=" js";</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FASTag Service — New Tag, Recharge, KYC &amp; E-Challan</title>
     <meta name="description" content="Every FASTag need in one place — new tag for any vehicle, instant recharge on all banks, KYC update, status check and e-challan help. All India.">
@@ -37,7 +38,7 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
     <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/montserrat-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/style.css">
 
@@ -123,7 +124,6 @@
 </head>
 <body>
 
-<div class="loader" id="loader"><div class="spin"></div></div>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -305,10 +305,10 @@
             <p class="section-lead">From a two-wheeler to a seven-axle truck, every NETC vehicle class is covered. Not sure which class your vehicle is? We'll check the RC and tell you.</p>
         </div>
         <div class="vclass">
-            <div class="vc reveal"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-car"/></svg></div><div class="tag">Class 4</div><h4>Car · Jeep · Van</h4><p>Private &amp; taxi cars, SUVs</p></div>
-            <div class="vc reveal d1"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-van"/></svg></div><div class="tag">Class 5 / 7</div><h4>LCV &amp; Mini-bus</h4><p>Light commercial vehicles</p></div>
-            <div class="vc reveal d2"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-bus"/></svg></div><div class="tag">Class 6 / 8</div><h4>Bus &amp; 2-Axle Truck</h4><p>Buses and trucks</p></div>
-            <div class="vc reveal d3"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-truck"/></svg></div><div class="tag">Class 9–16</div><h4>Multi-Axle &amp; HCM</h4><p>3–7 axle &amp; earth movers</p></div>
+            <div class="vc reveal"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-car"/></svg></div><div class="tag">Class 4</div><h3>Car · Jeep · Van</h3><p>Private &amp; taxi cars, SUVs</p></div>
+            <div class="vc reveal d1"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-van"/></svg></div><div class="tag">Class 5 / 7</div><h3>LCV &amp; Mini-bus</h3><p>Light commercial vehicles</p></div>
+            <div class="vc reveal d2"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-bus"/></svg></div><div class="tag">Class 6 / 8</div><h3>Bus &amp; 2-Axle Truck</h3><p>Buses and trucks</p></div>
+            <div class="vc reveal d3"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-truck"/></svg></div><div class="tag">Class 9–16</div><h3>Multi-Axle &amp; HCM</h3><p>3–7 axle &amp; earth movers</p></div>
         </div>
     </div>
 </section>
@@ -499,7 +499,7 @@
                 <input type="hidden" name="_subject" value="New FASTag enquiry from fasttagservice.in">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" name="_captcha" value="false">
-                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="form-body">
                     <h3>Request a callback</h3>
                     <p class="sub">Fill this in and we'll reach out with the next step.</p>
@@ -550,7 +550,7 @@
                 </div>
             </div>
             <div>
-                <h4>Services</h4>
+                <h3>Services</h3>
                 <ul class="footer-links">
                     <li><a href="/services/new-fastag">New FASTag</a></li>
                     <li><a href="/services/fastag-recharge">Recharge</a></li>
@@ -560,7 +560,7 @@
                 </ul>
             </div>
             <div>
-                <h4>Company</h4>
+                <h3>Company</h3>
                 <ul class="footer-links">
                     <li><a href="/cities/">All cities</a></li><li><a href="/banks/">FASTag by bank</a></li><li><a href="/pricing">Charges</a></li><li><a href="/tools/fastag-annual-pass-calculator">Pass calculator</a></li>
                     <li><a href="/pune">FASTag in Pune</a></li>
@@ -572,7 +572,7 @@
                 </ul>
             </div>
             <div class="footer-contact">
-                <h4>Reach us</h4>
+                <h3>Reach us</h3>
                 <div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>+91 94521 81700</span></div>
                 
                 <div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017</span></div>

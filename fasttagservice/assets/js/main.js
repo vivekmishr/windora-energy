@@ -1,13 +1,6 @@
 /* FASTag Service — main.js */
 (function () {
   // Loader
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      var l = document.getElementById('loader');
-      if (l) l.classList.add('hidden');
-    }, 600);
-  });
-
   // Navbar scroll state + back-to-top
   var navbar = document.getElementById('navbar');
   var toTop = document.getElementById('toTop');
@@ -75,6 +68,15 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
   revs.forEach(function (el) { ro.observe(el); });
 
+  // Content must never be stuck invisible. If the observer does not report --
+  // an occluded tab, a zero-size viewport, a blocked script -- reveal
+  // everything anyway. Also reveal at once for anyone who prefers no motion.
+  function revealAll() { revs.forEach(function (el) { el.classList.add('in'); }); }
+  try {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) revealAll();
+  } catch (e) { /* older browsers */ }
+  setTimeout(revealAll, 1200);
+
   // Counters
   var counters = document.querySelectorAll('[data-count]');
   var co = new IntersectionObserver(function (entries) {
@@ -96,6 +98,13 @@
     });
   }, { threshold: 0.5 });
   counters.forEach(function (el) { co.observe(el); });
+
+  // Same failsafe for the stat counters.
+  setTimeout(function () {
+    counters.forEach(function (el) {
+      if (!el.dataset.done) { el.dataset.done = '1'; el.textContent = el.dataset.count; }
+    });
+  }, 1400);
 
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(function (btn) {
