@@ -1314,6 +1314,56 @@ out = pathlib.Path("cities"); out.mkdir(exist_ok=True)
 
 # Pune keeps its own richer page at /pune.html — keep it in the dataset for
 # "nearby" links, but never emit a competing cities/ page for it.
+# --- nearby-city graph -----------------------------------------------------
+# Hand-written "nearby" lists gave each city 3 outbound links, which left the
+# long tail with 1-2 inbound links each (Dehradun had exactly one). Widen every
+# list to six using same-state neighbours, then repair: any city still below
+# MIN_INBOUND gets appended to the lists of same-state cities until it is not.
+TARGET_NEARBY = 6
+MIN_INBOUND = 6
+MAX_NEARBY = 9
+
+
+def _build_nearby():
+    by_state = collections.OrderedDict()
+    for c in CITIES:
+        by_state.setdefault(c["state"], []).append(c["slug"])
+    allslugs = [c["slug"] for c in CITIES]
+    out = {}
+    for c in CITIES:
+        sl = c["slug"]
+        picks = [x for x in c.get("nearby", []) if x in BY_SLUG and x != sl]
+        for pool in (by_state[c["state"]], allslugs):
+            start = pool.index(sl) + 1 if sl in pool else 0
+            ring = pool[start:] + pool[:start]
+            for x in ring:
+                if len(picks) >= TARGET_NEARBY:
+                    break
+                if x != sl and x not in picks:
+                    picks.append(x)
+        out[sl] = picks[:TARGET_NEARBY]
+
+    for _ in range(6):
+        indeg = collections.Counter(x for lst in out.values() for x in lst)
+        starved = [x for x in allslugs if indeg[x] < MIN_INBOUND]
+        if not starved:
+            break
+        for x in starved:
+            need = MIN_INBOUND - indeg[x]
+            same = [h for h in by_state[BY_SLUG[x]["state"]] if h != x]
+            hosts = [h for h in same + allslugs
+                     if h != x and x not in out[h] and len(out[h]) < MAX_NEARBY]
+            seen = set()
+            hosts = [h for h in hosts if not (h in seen or seen.add(h))]
+            hosts.sort(key=lambda h: len(out[h]))
+            for h in hosts[:need]:
+                out[h].append(x)
+                indeg[x] += 1
+    return out
+
+
+NEARBY = _build_nearby()
+
 SKIP_PAGE = {"pune"}
 HREF = {"pune": "../pune.html"}
 
@@ -1328,7 +1378,7 @@ for c in CITIES:
         f'                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>{a}</span>'
         for a in c["areas"])
     cards = []
-    for n in c["nearby"]:
+    for n in NEARBY[c["slug"]]:
         o = BY_SLUG.get(n)
         if not o:
             continue

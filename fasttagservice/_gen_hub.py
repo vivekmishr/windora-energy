@@ -52,36 +52,6 @@ def faq_ld(qa):
             + json.dumps(ld, ensure_ascii=False) + '\n    </script>\n')
 
 
-def state_faqs(state, cs, corridors):
-    names = [c["name"] for c in cs]
-    top = ", ".join(names[:5])
-    corr = ", ".join(corridors[:4])
-    rtos = ", ".join(sorted({c["rto"].split(",")[0].strip() for c in cs})[:6])
-    return [
-     ("Do you provide FASTag service across all of %s?" % state,
-      "Yes. We cover %s and the towns around them, and we handle vehicles registered anywhere in %s. "
-      "Issuance, recharge, KYC, status checks and e-challan lookups are all done over WhatsApp, so where you "
-      "are in the state makes no difference to how fast it gets sorted." % (top, state)),
-     ("Which toll corridors in %s run on FASTag?" % state,
-      "All of them. The main tolled routes here include %s, and every NETC lane on them is cashless. "
-      "Some are conventional plazas and some are closed, distance-based expressways where the charge is "
-      "deducted at the exit instead of along the way." % corr),
-     ("Can you issue a FASTag for a %s-registered vehicle without me travelling?" % state,
-      "Yes. Send a photo of the RC and the vehicle number on WhatsApp. We confirm the correct vehicle class, "
-      "issue the tag from whichever NETC bank suits you, and arrange collection or delivery. Vehicles on the "
-      "%s series are routine for us." % rtos),
-     ("My FASTag went blacklisted while driving in %s. What now?" % state,
-      "A tag is blacklisted for low balance, incomplete or expired KYC, or because the issuer hotlisted it. "
-      "Send us the vehicle number and we identify which of the three it is, clear the balance or KYC side the "
-      "same day, and replace the tag if it is physically damaged."),
-     ("Do you charge more for service outside the big %s cities?" % state,
-      "No. Recharge, KYC, status checks and challan lookups are remote work, so the charge is the same whether "
-      "you are in a metro or a district town. Our published charges are on the charges page, and we tell you the "
-      "cost before we start, not after."),
-    ]
-
-
-
 def state_ld(state, ss, cs):
     import json as _j
     ld = {"@context": "https://schema.org", "@type": "Service",
@@ -99,6 +69,238 @@ def state_ld(state, ss, cs):
             + _j.dumps(ld, ensure_ascii=False) + '\n    </script>\n')
 
 
+# ---------------------------------------------------------------------------
+# State-page content variation. Same problem the city pages had: the prose and
+# the five FAQs were fixed, so state pages sat at 80-82% similarity to each
+# other (42 of 78 pairs over 50%). Same remedy — pools drawn deterministically
+# from the state slug, with a de-collision pass.
+# ---------------------------------------------------------------------------
+import hashlib as _shl
+import random as _srnd
+
+
+def _srng(slug, seed=0):
+    return _srnd.Random(int(_shl.sha1(("st:%s#%d" % (slug, seed)).encode()).hexdigest()[:12], 16))
+
+
+def _sfacts(state, cs, corridors):
+    names = [c["name"] for c in cs]
+    rtos = sorted({c["rto"].split(",")[0].strip() for c in cs})
+    return dict(
+        st=state, n=len(cs),
+        c1=names[0], c2=names[1] if len(names) > 1 else names[0],
+        cities_txt=(", ".join(names[:-1]) + " and " + names[-1]) if len(names) > 1 else names[0],
+        cities5=", ".join(names[:5]),
+        corr1=corridors[0],
+        corr_txt=(", ".join(corridors[:3]) + " and " + corridors[3]) if len(corridors) > 3
+                 else (", ".join(corridors[:-1]) + " and " + corridors[-1]) if len(corridors) > 1
+                 else corridors[0],
+        rtos=", ".join(rtos[:5]),
+        phone=PHONE_D,
+    )
+
+
+ST_FAQ_POOL = [
+ ("Do you provide FASTag service across all of {st}?",
+  "Yes. We cover {cities5} and the towns around them, and we handle vehicles registered anywhere in {st}. "
+  "Issuance, recharge, KYC, status checks and e-challan lookups are all done over WhatsApp, so where you are "
+  "in the state makes no difference to how fast it gets sorted."),
+
+ ("Which toll corridors in {st} run on FASTag?",
+  "All of them. The main tolled routes here include {corr_txt}, and every NETC lane on them is cashless. Some "
+  "are conventional plazas and some are closed, distance-based expressways where the charge is deducted at the "
+  "exit instead of along the way."),
+
+ ("Can you issue a FASTag for a {st} vehicle without me travelling?",
+  "Yes. Send a photo of the RC and the vehicle number on WhatsApp. We confirm the correct vehicle class, issue "
+  "the tag from whichever NETC bank suits you, and arrange collection or delivery. Vehicles on the {rtos} series "
+  "are routine for us."),
+
+ ("My FASTag went blacklisted while driving in {st}. What now?",
+  "A tag is blacklisted for low balance, incomplete or expired KYC, or because the issuer hotlisted it. Send us "
+  "the vehicle number and we identify which of the three it is, clear the balance or KYC side the same day, and "
+  "replace the tag if it is physically damaged."),
+
+ ("Do you charge more for service outside the big {st} cities?",
+  "No. Recharge, KYC, status checks and challan lookups are remote work, so the charge is the same whether you "
+  "are in a metro or a district town. Our charges are published, and we tell you the cost before we start rather "
+  "than after."),
+
+ ("Does a FASTag issued in {st} work in other states?",
+  "Yes, everywhere. A NETC FASTag is read at every NETC plaza in the country regardless of which state issued it "
+  "or which bank it came from. Nothing about the tag is tied to {st} — only the vehicle's registration is."),
+
+ ("Which {st} cities do you cover?",
+  "We list {n} in {st} with pages of their own — {cities_txt} — but the list is not a boundary. We handle "
+  "vehicles from anywhere in the state, and if your town is not listed we still cover it. Send the vehicle number "
+  "and we will confirm."),
+
+ ("How long does a new FASTag take for a {st} vehicle?",
+  "Usually the same day once we have the RC. The part that takes thought is the vehicle class, which we verify "
+  "against the registration before anything is issued — a wrongly classed tag is billed at the wrong rate at "
+  "every plaza in {st} and beyond."),
+
+ ("What documents does a {st} vehicle need for a FASTag?",
+  "The RC, one clear photo of the vehicle showing its number plate, and an owner ID — Aadhaar, PAN, driving "
+  "licence or passport. Commercial vehicles also need the permit and fitness certificate. That is the complete list."),
+
+ ("Do you handle commercial vehicles and fleets in {st}?",
+  "Yes, and it is a large part of what we do here. For operators the two costly failures are a wrongly classed "
+  "tag, which overcharges at every plaza, and a vehicle hotlisted mid-route with a load on board. We check class "
+  "against each RC, recharge centrally, and provide statements you can reconcile against trips."),
+
+ ("How do I check e-challans on a {st} vehicle?",
+  "Send the vehicle number and we look up what is pending against it, with the date and where it was raised. We "
+  "can look a challan up and explain it — we cannot cancel, reduce or waive one, and anybody claiming otherwise "
+  "is not offering something you want."),
+
+ ("Is the NHAI annual pass useful on {st} highways?",
+  "It depends how much of your running is on National Highway fee plazas, because that is all the pass covers — "
+  "and only for private, non-commercial cars, jeeps and vans. State-operated roads and some private expressways "
+  "are charged from your balance as usual. Our calculator settles it from your own trip count."),
+
+ ("How much FASTag balance should a {st} driver keep?",
+  "Enough for a round trip rather than one leg. That matters most on closed, distance-based stretches, where the "
+  "whole journey is deducted at the exit — a balance that clears an open plaza can still fail at an exit gantry, "
+  "which is a far worse place to be stuck."),
+
+ ("My town in {st} is not on your list. Do you still cover it?",
+  "Yes. The city pages exist because those places have enough local toll detail to be worth writing up, not "
+  "because coverage stops there. Recharge, KYC, status checks and challan lookups happen over WhatsApp, so the "
+  "town makes no practical difference."),
+
+ ("Can you complete FASTag KYC for a {st} vehicle remotely?",
+  "In most cases yes — send the RC and one owner ID and we complete it with the issuer. Occasionally an issuer "
+  "requires a verification step only the customer can do, and when that happens we tell you exactly what is "
+  "needed rather than leaving it hanging."),
+
+ ("Do toll rates differ from state to state?",
+  "The rates do, because they are set per plaza by the concessionaire and revised periodically, but the FASTag "
+  "does not care — the same tag is read the same way at every NETC plaza in India. What changes as you cross out "
+  "of {st} is the fare, not the system."),
+]
+
+ST_CORR_LEAD = [
+ "These are the tolled routes most used by {st} vehicles — all of them run on FASTag:",
+ "{st}'s tolled network comes down to a handful of corridors. These are the ones that matter:",
+ "Where {st} drivers actually pay toll, and all of it on FASTag lanes:",
+ "The routes below carry most of {st}'s tolled traffic. Every one of them is cashless:",
+]
+
+ST_TOLLING = [
+ "Not all of {st}'s tolled road works the same way. A conventional plaza charges a fixed fare as you pass, so a "
+ "small balance gets you through. A closed, distance-based expressway reads your tag at the entry and deducts the "
+ "whole journey at the exit — and if the balance will not cover it, you find out at an exit gantry with nowhere "
+ "to pull over. Before any long run in {st}, it is worth a <a href=\"../services/fastag-status-check.html\">thirty-second status check</a>.",
+
+ "There are two kinds of toll in {st} and they fail differently. At an open plaza the fare is fixed and deducted "
+ "as you pass, so a thin balance usually survives. On a closed expressway the tag is read at entry and the full "
+ "distance is charged at the exit, which is exactly where you do not want to discover a shortfall. A quick "
+ "<a href=\"../services/fastag-status-check.html\">status check</a> before a long run costs nothing.",
+
+ "Worth knowing before a long drive in {st}: open plazas and closed expressways behave differently. The first "
+ "charges a set fare in passing. The second reads your tag on the way in and bills the whole distance on the way "
+ "out, so the balance has to cover the entire journey before you join. We can "
+ "<a href=\"../services/fastag-status-check.html\">check balance and status</a> in under a minute.",
+
+ "{st} mixes conventional plazas with closed, distance-based expressways, and the difference decides how much "
+ "balance you actually need. A plaza takes a fixed fare as you pass. An expressway reads the tag at entry and "
+ "charges the full distance at the exit — fail there and there is no booth to argue at. "
+ "<a href=\"../services/fastag-status-check.html\">Check the tag</a> before you set off.",
+]
+
+ST_HANDLE = [
+ "New FASTag issuance for every vehicle class, instant recharge across all NETC banks, KYC and re-KYC, "
+ "replacement of damaged or blacklisted tags, status and balance checks, the NHAI annual pass, and e-challan "
+ "lookups — all for {st} vehicles, mostly over WhatsApp.",
+
+ "Everything a tag needs, for any vehicle registered in {st}: issuing it in the right class, topping it up on "
+ "any NETC bank, keeping KYC current, replacing it when it is damaged or hotlisted, checking status and balance, "
+ "activating the annual pass where the vehicle qualifies, and looking up pending challans.",
+
+ "For {st} vehicles we handle the lot — new tags in the correct class, recharge on any issuer, KYC and re-KYC, "
+ "replacement and blacklist removal, status and balance checks, annual pass activation, and e-challan lookups. "
+ "Almost none of it needs you to be anywhere in particular.",
+
+ "Whatever stage the tag is at: issuing a new one against the RC, recharging it whoever the issuer is, fixing "
+ "KYC before it hotlists the tag, replacing a damaged one, checking what the current status actually is, sorting "
+ "the annual pass, or pulling up pending challans — all of it for {st} vehicles.",
+]
+
+ST_CALLOUT = [
+ "<strong>Based in Maharashtra, serving all of {st}.</strong> Our counter is in Pimpri-Chinchwad, but recharge, "
+ "KYC, status checks and challan lookups are handled remotely — just send your vehicle number.",
+
+ "<strong>{st}, without the trip.</strong> The counter is in Pimpri-Chinchwad and the work is not. Everything "
+ "except physically handing over a new tag is done over WhatsApp, wherever in {st} you are.",
+
+ "<strong>Send the vehicle number first.</strong> That is all we need to tell you whether a {st} tag is active, "
+ "what the balance is, and whether the problem is money, KYC or a hotlist — before anyone pays for anything.",
+
+ "<strong>Distance is not a factor.</strong> We are based in Pimpri-Chinchwad, Maharashtra, but recharge, KYC, "
+ "status checks and e-challan lookups for {st} vehicles all happen on WhatsApp and take the same time either way.",
+]
+
+ST_COVERAGE = [
+ "The {n} cities below have pages of their own because each has enough local toll detail — its own corridors, "
+ "plazas and RTO series — to be worth setting out properly. Coverage across {st} is not limited to them.",
+
+ "Each of the {n} {st} cities listed here gets its own page with the corridors and plazas that actually affect "
+ "it. If your town is not among them we still handle it; the list reflects where there is local detail worth writing down.",
+
+ "We have written up {n} cities in {st} in detail, starting with {c1} and {c2}. The rest of the state is covered "
+ "too — the pages exist where there is something specific to say about the local toll routes.",
+
+ "{cities_txt} each have a page of their own covering the local corridors and plazas. That is where the detail "
+ "is; the service itself reaches the whole of {st} regardless of which town you are in.",
+]
+
+_ST_PROSE = (("corr_lead", ST_CORR_LEAD), ("tolling", ST_TOLLING), ("handle", ST_HANDLE),
+             ("callout", ST_CALLOUT), ("coverage", ST_COVERAGE))
+
+
+def _st_draw(slug, seed=0):
+    r = _srng(slug, seed)
+    d = {"pool": tuple(sorted(r.sample(range(len(ST_FAQ_POOL)), 5))),
+         "shuffle": r.randrange(1 << 30)}
+    for k, pool in _ST_PROSE:
+        d[k] = r.randrange(len(pool))
+    return d
+
+
+def _st_overlap(a, b):
+    return (sum(a[k] == b[k] for k, _ in _ST_PROSE)
+            + len(set(a["pool"]) & set(b["pool"])))
+
+
+ST_MAX_OVERLAP = 3
+
+
+def _st_assign(slugs):
+    chosen, rerolled = {}, 0
+    for sl in sorted(slugs):
+        for seed in range(400):
+            d = _st_draw(sl, seed)
+            if all(_st_overlap(d, o) <= ST_MAX_OVERLAP for o in chosen.values()):
+                chosen[sl] = d
+                rerolled += (seed > 0)
+                break
+        else:
+            chosen[sl] = _st_draw(sl, 0)
+    return chosen, rerolled
+
+
+def state_content(state, ss, cs, corridors, draws):
+    d = draws[ss]
+    f = _sfacts(state, cs, corridors)
+    qa = [(q.format(**f), a.format(**f)) for q, a in (ST_FAQ_POOL[i] for i in d["pool"])]
+    _srnd.Random(d["shuffle"]).shuffle(qa)
+    out = {"qa": qa}
+    for k, pool in _ST_PROSE:
+        out[k] = pool[d[k]].format(**f)
+    return out
+
+
 STATE_SLUG = gc.STATE_SLUG
 
 STATE_BLURB = {
@@ -114,6 +316,12 @@ STATE_BLURB = {
  "Andhra Pradesh":"NH 16 crosses Andhra Pradesh end to end, linking Chennai and Kolkata, with Visakhapatnam and Vijayawada as its busiest freight junctions.",
  "Punjab":"NH 44 and the new Delhi–Amritsar–Katra Expressway carry Punjab's industrial output and heavy pilgrim traffic on fully tolled routes.",
  "Telangana":"Hyderabad's 158 km Outer Ring Road plus NH 44 and NH 65 make Telangana one of the most toll-intensive states for daily commuters.",
+ "Bihar":"NH 19 and NH 31 carry Bihar's freight between Kolkata and the north, and the Ganga bridges and Patna's approaches put toll plazas on most routes in and out of the state.",
+ "Odisha":"NH 16 crosses Odisha end to end on the Kolkata\u2013Chennai corridor, with the Bhubaneswar and Cuttack approaches and the port traffic feeding into it.",
+ "Jharkhand":"NH 33 and NH 20 link Jharkhand's mining and steel belt to the ports, so the state's tolled corridors carry commercial traffic far more than cars.",
+ "Assam":"NH 27 runs the length of the Brahmaputra valley and carries almost every road shipment into the North-East, which makes Assam's tolled highways some of the most strategically busy in the country.",
+ "Chhattisgarh":"Chhattisgarh moves steel and coal. NH 30 and NH 53 through Raipur carry heavy commercial-vehicle traffic, and all of it runs on tolled road.",
+ "Uttarakhand":"The Delhi\u2013Dehradun Expressway and NH 7 are tolled long before the hill roads begin, and Char Dham and Haridwar pilgrim traffic puts enormous seasonal pressure on those plazas.",
  "West Bengal":"From Kolkata's port corridors on NH 16 to the Siliguri gateway to the North-East, West Bengal carries some of India's most strategic tolled freight.",
 }
 
@@ -229,7 +437,7 @@ HUB_QA = [('How do I find FASTag service in my city?', 'Pick your city from the 
 blocks = []
 for state, cs in by_state.items():
     ss = STATE_SLUG[state]
-    has_state_page = len(cs) >= 2
+    has_state_page = state not in ("Delhi", "Chandigarh")
     heading = (f'<a href="../states/fastag-{ss}.html">{state}</a>' if has_state_page else state)
     chips = "\n".join(
         f'                <a class="area" href="{gc.HREF.get(c["slug"], "fastag-" + c["slug"] + ".html")}"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg>{c["name"]}</a>'
@@ -280,8 +488,16 @@ pathlib.Path("cities/index.html").write_text(hub)
 # ---------- state pages ----------
 st_dir = pathlib.Path("states"); st_dir.mkdir(exist_ok=True)
 n_states = 0
+# Delhi and Chandigarh are city-states: the city page already is the state page,
+# and a second one would compete with it for the same query. Everywhere else
+# gets a state page even with one city listed, because we serve the whole state
+# regardless of how many of its cities have pages of their own.
+SKIP_STATE_PAGE = {"Delhi", "Chandigarh"}
+STATE_PAGES = [st for st in by_state if st not in SKIP_STATE_PAGE]
+ST_DRAWS, ST_REROLLED = _st_assign([STATE_SLUG[st] for st in STATE_PAGES])
+
 for state, cs in by_state.items():
-    if len(cs) < 2:
+    if state in SKIP_STATE_PAGE:
         continue
     ss = STATE_SLUG[state]
     n_states += 1
@@ -294,7 +510,8 @@ for state, cs in by_state.items():
     corr_li = "\n".join(
         f'                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> {x}</li>'
         for x in corridors)
-    qa = state_faqs(state, cs, corridors)
+    sv = state_content(state, ss, cs, corridors, ST_DRAWS)
+    qa = sv["qa"]
     in_state = [x for x in PRIORITY if x[0] in {c["name"] for c in cs}]
     prio_block = ("" if not in_state else
         '            <h2>Where we go deepest in ' + state + '</h2>\n'
@@ -321,16 +538,16 @@ for state, cs in by_state.items():
     <div class="container">
         <div class="prose" style="max-width:820px;margin:0 auto">
             <h2>Toll corridors across {state}</h2>
-            <p>These are the tolled routes most used by {state} vehicles — all of them run on FASTag:</p>
+            <p>{sv['corr_lead']}</p>
             <ul class="ticks">
 {corr_li}
             </ul>
             <h2>Open plazas or closed expressways — it changes what you need on the tag</h2>
-            <p>Not all of {state}&rsquo;s tolled road works the same way. A conventional plaza charges a fixed fare as you pass, so a small balance gets you through. A closed, distance-based expressway reads your tag at the entry and deducts the whole journey at the exit — and if the balance will not cover it, you find out at an exit gantry with nowhere to pull over. Before any long run in {state}, it is worth a <a href="../services/fastag-status-check.html">thirty-second status check</a>.</p>
+            <p>{sv['tolling']}</p>
 {prio_block}
             <h2>What we handle</h2>
-            <p>New FASTag issuance for every vehicle class, instant recharge across all NETC banks, KYC and re-KYC, replacement of damaged or blacklisted tags, status and balance checks, the NHAI annual pass, and e-challan lookups — all for {state} vehicles, mostly over WhatsApp.</p>
-            <div class="callout"><strong>Based in Maharashtra, serving all of {state}.</strong> Our counter is in Pimpri-Chinchwad, but recharge, KYC, status checks and challan lookups are handled remotely — just send your vehicle number.</div>
+            <p>{sv['handle']}</p>
+            <div class="callout">{sv['callout']}</div>
         </div>
     </div>
 </section>
@@ -338,6 +555,7 @@ for state, cs in by_state.items():
 <section class="section" style="background:var(--bg-2)">
     <div class="container">
         <div class="section-head center"><span class="eyebrow">{state}</span><h2 class="section-title">Cities we cover in {state}</h2></div>
+        <p class="section-lead center" style="max-width:760px;margin:0 auto 26px">{sv['coverage']}</p>
         <div class="related">
 {cards}
         </div>
@@ -354,7 +572,8 @@ print(f"cities hub + {n_states} state pages generated")
 # ---------- /states/ hub ----------
 # The state-page breadcrumbs point at https://fasttagservice.in/states/, so this
 # page has to exist; it also gives every state page a second inbound link.
-st_pages = [(st, STATE_SLUG[st], cs) for st, cs in by_state.items() if len(cs) >= 2]
+st_pages = [(st, STATE_SLUG[st], cs) for st, cs in by_state.items()
+            if st not in SKIP_STATE_PAGE]
 st_pages.sort(key=lambda x: -len(x[2]))
 
 STATES_QA = [
@@ -398,12 +617,22 @@ sp = HEAD.format(
     h1="FASTag service, state by state",
     lead="A NETC FASTag works at every plaza in the country — but what you actually pay, and where, depends on the corridors you drive. Pick your state for the local picture.",
     wa=WA, phone_d=PHONE_D)
+city_state_cards = "\n".join(
+ f'            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div>'
+ f'<h3>{st}</h3><p>{cs[0]["rto"]} &middot; A city-state &mdash; the city page covers the whole of it.</p>'
+ f'<a href="../cities/fastag-{cs[0]["slug"]}.html">FASTag in {st} <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>'
+ for st, cs in by_state.items() if st in SKIP_STATE_PAGE)
+
 sp += f'''
 <section class="section">
     <div class="container">
         <div class="section-head center"><span class="eyebrow">Coverage</span><h2 class="section-title">States we map in <span class="hl">detail</span></h2><p class="section-lead">Each state page lists the tolled corridors that matter there and every city we cover in it.</p></div>
         <div class="related">
 {cards}
+        </div>
+        <h3 class="center" style="margin:38px 0 18px">Union territories and city-states</h3>
+        <div class="related">
+{city_state_cards}
         </div>
         <p class="center" style="margin-top:26px"><a href="../cities/index.html" class="btn btn-outline">See all {len(CITIES)} cities</a></p>
     </div>
