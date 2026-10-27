@@ -370,3 +370,29 @@ section{position:relative;}
     animation-iteration-count: 1 !important; transition-duration: .01ms !important;
     scroll-behavior: auto !important; }
 }
+
+/* Montserrat carries no Devanagari, so on Hindi pages it rendered nothing a
+   reader could see while still costing ~103 KB of Latin Montserrat per visit.
+   Poppins has both scripts. One rule covers the whole subtree rather than a
+   list of selectors, because these pages use no other typeface -- the icons
+   are SVG, and there is no monospace anywhere. */
+html[lang="hi"] body,
+html[lang="hi"] body * {
+  font-family: 'Poppins', sans-serif;
+}
+html[lang="hi"] .brand .bt,
+html[lang="hi"] .brand .bs {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] h4,
+html[lang="hi"] .section-title,
+html[lang="hi"] .brand .bt,
+html[lang="hi"] .eyebrow,
+html[lang="hi"] .faq-q {
+  font-weight: 600;
+  letter-spacing: 0;
+}
