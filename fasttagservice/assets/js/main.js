@@ -154,6 +154,25 @@
     });
   });
 
+  // The same enquiry, as a WhatsApp message. FormSubmit answers success:true
+  // whether or not the destination address has been confirmed, so a "sent"
+  // response is not proof of delivery -- and email is otherwise the only path
+  // an enquiry can take. This gives every submission a second one.
+  function enquiryWa(form) {
+    var lines = ['FASTag enquiry from fasttagservice.in'];
+    ['Name', 'Phone', 'Vehicle', 'Service', 'Message'].forEach(function (n) {
+      var el = form.querySelector('[name="' + n + '"]');
+      if (!el) return;
+      var v = el.tagName === 'SELECT'
+        ? (el.options[el.selectedIndex] || {}).text || ''
+        : el.value;
+      v = (v || '').trim();
+      if (v) lines.push(n + ': ' + v);
+    });
+    lines.push('Page: ' + location.pathname);
+    return 'https://wa.me/919452181700?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
   // Contact form -> email (FormSubmit). Email is the only delivery path,
   // so failures must surface rather than silently losing the enquiry.
   var form = document.getElementById('contactForm');
@@ -176,6 +195,8 @@
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (d) {
           if (d.success !== true && d.success !== 'true') throw new Error('not sent');
+          var wa = document.getElementById('formWa');
+          if (wa) wa.href = enquiryWa(form);
           form.classList.add('is-sent');
           var done = document.getElementById('formDone');
           if (done) done.classList.add('show');
@@ -183,9 +204,11 @@
         .catch(function () {
           if (btn) { btn.disabled = false; btn.innerHTML = original; }
           if (note) {
-            note.textContent = 'Sorry — that didn’t go through. Please call or WhatsApp us on +91 94521 81700.';
-            note.style.color = '#C2410C';
+            note.textContent = 'Sorry — that didn’t go through. Send it to us on WhatsApp instead, it is already filled in.';
+            note.style.color = '#B91C1C';
           }
+          var fail = document.getElementById('formWaFail');
+          if (fail) { fail.href = enquiryWa(form); fail.hidden = false; }
         });
     });
   }
