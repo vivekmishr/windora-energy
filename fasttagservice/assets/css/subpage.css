@@ -16,8 +16,11 @@
 .prose h3{font-size:1.1rem;margin:22px 0 7px;}
 .prose p{color:var(--text-mid);margin-bottom:13px;}
 .prose ul.ticks{margin:8px 0 16px;}
-.prose ul.ticks li{display:flex;gap:10px;align-items:flex-start;color:var(--text-mid);padding:5px 0;}
-.prose ul.ticks li .svgi{color:var(--accent);margin-top:5px;font-size:.85rem;}
+/* The icon hangs in a left gutter rather than being a flex sibling. As a flex
+   container each inline run became its own flex item, so "<strong>long lead-in</strong>
+   followed by text" rendered as two columns instead of one wrapped paragraph. */
+.prose ul.ticks li{position:relative;padding:5px 0 5px 26px;color:var(--text-mid);}
+.prose ul.ticks li .svgi{position:absolute;left:0;top:11px;color:var(--accent);font-size:.85rem;}
 .prose .callout{background:var(--accent-soft);border:1.5px solid #C7CBF5;border-radius:var(--r-md);padding:16px 20px;margin:18px 0;color:var(--text);}
 
 .docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px;}
