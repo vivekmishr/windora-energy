@@ -106,6 +106,40 @@
     });
   }, 1400);
 
+  // Vehicle number -> pre-filled WhatsApp message.
+  // Deliberately no network call and no form action: the registration number
+  // never leaves this page except inside the message the user chooses to send.
+  // That is the whole point of the design -- an open server-side lookup would
+  // mean processing other people's vehicle data on our side.
+  document.querySelectorAll('form.vchk').forEach(function (f) {
+    var input = f.querySelector('input[name="vrn"]');
+    var err = f.querySelector('.vchk-err');
+    if (!input || !err) return;
+    // MH12AB1234, DL1CAB1234, UP16A1234 ... and the BH series 22BH1234AA
+    var STD = /^[A-Z]{2}[0-9]{1,2}[A-Z]{0,3}[0-9]{4}$/;
+    var BH = /^[0-9]{2}BH[0-9]{4}[A-Z]{1,2}$/;
+
+    input.addEventListener('input', function () {
+      var pos = input.selectionStart, up = input.value.toUpperCase();
+      if (up !== input.value) { input.value = up; input.setSelectionRange(pos, pos); }
+      err.hidden = true;
+    });
+
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!STD.test(v) && !BH.test(v)) {
+        err.textContent = f.getAttribute('data-err');
+        err.hidden = false;
+        input.focus();
+        return;
+      }
+      var msg = f.getAttribute('data-msg').replace('{v}', v);
+      window.open('https://wa.me/' + f.getAttribute('data-wa') + '?text=' + encodeURIComponent(msg),
+                  '_blank', 'noopener');
+    });
+  });
+
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(function (btn) {
     btn.addEventListener('click', function () {

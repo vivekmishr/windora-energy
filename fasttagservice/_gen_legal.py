@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the trust and legal pages: /about, /contact, /privacy-policy, /terms.
+"""Generate the trust and legal pages: /about, /contact, /privacy-policy, /terms, /refund-policy.
 
 All four returned 404, and the homepage only ever linked to #contact. For a site
 that handles RC copies and ID documents, that absence is a trust signal in the
@@ -21,7 +21,7 @@ spec.loader.exec_module(gh)
 sys.stdout = _b
 HEAD, FOOT, WA, PHONE_D = gh.HEAD, gh.FOOT, gh.WA, gh.PHONE_D
 
-UPDATED = "27 October 2026"
+UPDATED = "28 October 2026"
 ADDR = "Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Shivraj+Nagar+Rahatani+Pimpri-Chinchwad+Maharashtra+411017"
 
@@ -260,4 +260,61 @@ page("terms",
             <p class="fineprint">These terms describe how we actually work, in plain language. They are not legal advice and have not been reviewed by a lawyer.</p>
 ''')
 
-print("generated: about, contact, privacy-policy, terms")
+# --------------------------------------------------------- refund policy ----
+# Protective where there is a real reason to be -- work already done, money
+# that is the bank's and not ours, outcomes nobody controls -- rather than by
+# denying refunds outright. A blanket "no refunds" clause is an unfair contract
+# term under the Consumer Protection Act 2019 and would simply be read down,
+# which protects nobody. Justified limits hold; sweeping ones do not. The
+# statutory-rights line at the end exists for the same reason.
+#
+# No amounts, fee schedule or entity details appear here, for the same reason
+# they do not appear on /about: nobody has told me what they are.
+page("refund-policy",
+ "Refund &amp; Cancellation Policy — FASTagService.in",
+ "When our service fee is refunded, when it is not, and why the bank's portion — the security deposit and tag balance — is not ours to refund.",
+ "Refund &amp; cancellation policy",
+ "What we refund, what we cannot, and the honest reason for each. Last updated " + UPDATED + ".",
+ "Refunds", body='''
+            <h2>First, the part most pages leave out</h2>
+            <p>When you pay us for a new FASTag, that payment is usually not one thing. It is <strong>our service fee</strong> for doing the work, plus <strong>amounts that pass straight through to the issuing bank</strong> — the cost of the tag itself, the security deposit the bank holds, and any first recharge loaded onto the tag.</p>
+            <div class="callout"><strong>The bank's portion is not ours to refund.</strong> The security deposit and whatever balance sits on the tag are held by the issuing bank, not by us. They come back to you through that bank's own tag-closure process, on that bank's terms and timeline. We will tell you which bank holds it and what they need, and we will help you raise the request — but we cannot decide it, speed it up or guarantee it. Any page that promises you a guaranteed deposit refund is promising something it does not control.</div>
+            <p>Everything below is about <strong>our service fee</strong>, which is the only part we actually hold.</p>
+
+            <h2>When we refund our fee in full</h2>
+            <ul class="ticks">
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> You cancel before we have started the work.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> We could not complete the job, and the reason was not something you were asked for and did not provide.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> You were charged twice for the same job, or charged for something you did not ask for.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> We quoted you one amount and took another without telling you first.</li>
+            </ul>
+
+            <h2>When we refund part of it</h2>
+            <p>If you cancel after we have started but before the tag is issued, we keep the part that covers work already done — document checks, vehicle-class verification, the bank application — and return the rest. We will tell you the split before we process it, not after.</p>
+
+            <h2>When we do not refund our fee</h2>
+            <p>These are the cases where the work is genuinely done, or the outcome was never ours to control:</p>
+            <ul class="ticks">
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg> <strong>The tag has been issued against your RC.</strong> Issuance cannot be reversed. From that point the tag is yours, and the money question moves to the bank's closure process.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg> <strong>Documents were asked for and not provided</strong>, or you stopped responding, and the job could not move for seven days.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg> <strong>A step only you could complete was not completed.</strong> Some banks require a confirmation from the account holder's own net banking, or a video KYC you have to attend. We tell you clearly when this is the case.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg> <strong>The bank declined for a reason on your side</strong> — documents that do not match the RC, an existing active tag on the same registration, or an unresolved dispute against the vehicle.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg> <strong>A status check, balance check or e-challan lookup has been carried out.</strong> You are paying for the lookup and the explanation, not for the answer being the one you hoped for.</li>
+                <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg> <strong>Change of mind after the work is complete.</strong></li>
+            </ul>
+
+            <h2>Things that are not refunds at all</h2>
+            <p><strong>Toll deducted at a plaza</strong> is not our money and never passes through us. If a deduction looks wrong — the same trip charged twice, or a plaza you did not pass — that is a dispute raised with the issuing bank or through NETC, and the decision is theirs. We can help you raise it, and the sooner you do the better; old transactions get harder to argue. We do not charge you for that help, and we cannot promise the outcome.</p>
+            <p><strong>E-challans</strong> are a fine levied by a traffic or transport department. Nobody can cancel one — not us, not any agent. A challan is either paid or contested with the relevant authority or court. We are happy to show you what is on record against your vehicle; that is the whole of what we do here.</p>
+
+            <h2>How to ask for a refund</h2>
+            <p>WhatsApp or call <strong>''' + PHONE_D + '''</strong> with your <strong>vehicle number</strong> and the <strong>payment reference</strong>, and tell us what went wrong. Please do this within <strong>7 days</strong> of the payment, while the record is fresh and the bank will still discuss it with us.</p>
+            <p>We will come back to you within <strong>3 working days</strong> with a yes, a no, or a question. Where a refund is due it goes back to the <strong>same method you paid from</strong>, normally within <strong>7 working days</strong> of us agreeing it. We will not ask you to take store credit instead.</p>
+            <p>If you think we have got it wrong, say so and ask for it to be looked at again. Please raise it with us before going to your bank for a chargeback — a chargeback freezes the matter and takes far longer to resolve than a conversation does.</p>
+
+            <h2>Your rights under the law</h2>
+            <p>Nothing on this page takes away any right you have under Indian consumer law, including the Consumer Protection Act, 2019. Where anything here conflicts with those rights, those rights apply.</p>
+            <p class="fineprint">This policy describes how we actually handle refunds, in plain language. It is not legal advice and has not been reviewed by a lawyer.</p>
+''')
+
+print("generated: about, contact, privacy-policy, terms, refund-policy")

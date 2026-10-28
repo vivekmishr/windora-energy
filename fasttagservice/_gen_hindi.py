@@ -257,7 +257,7 @@ TPL = """<!DOCTYPE html>
             <div class="footer-contact"><h3>संपर्क</h3><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>{phone_d}</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>{addr}</span></div></div>
         </div>
         <div class="footer-geo"><span>English:</span><a href="/help/">FASTag Hindi me (Roman)</a><a href="/">Home</a><a href="/cities/">All cities</a><a href="/banks/">Banks</a><a href="/about">About</a><a href="/contact">Contact</a></div>
-        <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in</div><div><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/terms">Terms</a></div></div>
+        <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in</div><div><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/terms">Terms</a></div></div>
     </div>
     <div class="disclaimer"><div class="container">FASTagService.in एक स्वतंत्र फास्टैग सेवा प्रदाता है। हम NHAI, IHMCL, NPCI, किसी जारीकर्ता बैंक या किसी ट्रैफ़िक/परिवहन विभाग से संबद्ध नहीं हैं और न ही उनके आधिकारिक चैनल हैं। "FASTag" और बैंकों के नाम उनके अपने ट्रेडमार्क हैं।</div></div>
 </footer>
