@@ -625,12 +625,17 @@ PAGE = """<!DOCTYPE html>
                 <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <a href="../services/e-challan.html"><strong>E-challan check</strong></a> — pending challans on your vehicle</li>
             </ul>
 
+<!-- HIDDEN 2026-10-29: "Areas we cover" block, hidden at the owner's request.
+     Kept here rather than deleted so it can be restored by removing this
+     comment wrapper. A comment is genuinely not rendered and not crawled,
+     unlike CSS-hiding a block of local keywords, which is a cloaking pattern.
             <h2>Areas we cover in {name}</h2>
             <p>{areas_lead}</p>
             <div class="area-grid">
 {area_chips}
             </div>
             <p>{areas_para}</p>
+-->
 
             <p>Outside {name}? We cover the rest of the state too — see <a href="{state_href}">FASTag service across {state}</a>, or browse <a href="index.html">every city we serve</a>.</p>
 
