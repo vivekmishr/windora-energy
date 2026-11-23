@@ -12,15 +12,24 @@ here ships except the PNGs.
 import pathlib, re, html, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
-S = "/private/tmp/claude-501/-Users-vivekmishra-Windora/f20db76d-1ba1-4253-8b86-baf80ffb032e/scratchpad"
-MONT = ImageFont.truetype(S + "/Montserrat-800.ttf", 62)
-MONT_S = ImageFont.truetype(S + "/Montserrat-800.ttf", 27)
-POP = ImageFont.truetype(S + "/Poppins-400.ttf", 29)
-POP_S = ImageFont.truetype(S + "/Poppins-400.ttf", 25)
+import os, sys
+# Build-time assets (Montserrat-800.ttf, Poppins-400.ttf, logo512.png). Point
+# OG_ASSETS at a folder holding them to re-render the cards; without them this
+# script only (re)wires each page to the card already in assets/og/, which is
+# what a routine regeneration needs anyway.
+S = os.environ.get("OG_ASSETS", "/private/tmp/claude-501/-Users-vivekmishra-Windora/f20db76d-1ba1-4253-8b86-baf80ffb032e/scratchpad")
+RENDER = all(os.path.exists(S + "/" + f) for f in ("Montserrat-800.ttf", "Poppins-400.ttf", "logo512.png"))
+if RENDER:
+    MONT = ImageFont.truetype(S + "/Montserrat-800.ttf", 62)
+    MONT_S = ImageFont.truetype(S + "/Montserrat-800.ttf", 27)
+    POP = ImageFont.truetype(S + "/Poppins-400.ttf", 29)
+    POP_S = ImageFont.truetype(S + "/Poppins-400.ttf", 25)
+else:
+    print("OG_ASSETS not found - not re-rendering cards, only wiring existing ones", file=sys.stderr)
 
 BG, CARD, LINE, INK, MID, ACCENT = ((242, 242, 242), (255, 255, 255), (226, 226, 226),
                                     (17, 17, 17), (90, 90, 90), (79, 70, 229))
-LOGO = Image.open(S + "/logo512.png").convert("RGBA").resize((92, 92), Image.LANCZOS)
+LOGO = Image.open(S + "/logo512.png").convert("RGBA").resize((92, 92), Image.LANCZOS) if RENDER else None
 
 SECTION = [("cities/", "Service area"), ("states/", "Statewide"), ("services/", "Service"),
            ("banks/", "FASTag by bank"), ("blog/", "Guide"), ("tools/", "Tool"), ("help/", "Hindi me")]
@@ -50,7 +59,7 @@ out_dir = pathlib.Path("assets/og"); out_dir.mkdir(parents=True, exist_ok=True)
 pages = [p for p in pathlib.Path(".").rglob("*.html")
          if not p.as_posix().startswith(("assets/",)) and p.name != "404.html"]
 made = 0
-for p in sorted(pages):
+for p in (sorted(pages) if RENDER else []):
     rel = p.as_posix()
     src = p.read_text()
     m = re.search(r"<title>(.*?)</title>", src, re.S)
