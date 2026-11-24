@@ -482,7 +482,7 @@ hub += f'''
     <div class="container">
         <div class="section-head center"><span class="eyebrow">Priority areas</span><h2 class="section-title">Where we do the most work</h2><p class="section-lead">These are the service areas we cover in the most depth — local plazas, corridors and RTO detail on every one.</p></div>
         <div class="related">
-{chr(10).join('            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div><h3>' + nm + '</h3><p>' + rto + ' · ' + blurb.capitalize() + '.</p><a href="' + href + '">FASTag in ' + nm + ' <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>' for nm, href, rto, blurb in PRIORITY)}
+{chr(10).join('            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div><h3>' + nm + '</h3><p>' + rto + ' · ' + (blurb[:1].upper() + blurb[1:]) + '.</p><a href="' + href + '">FASTag in ' + nm + ' <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>' for nm, href, rto, blurb in PRIORITY)}
         </div>
         <p class="center" style="margin-top:26px"><a href="../states/index.html" class="btn btn-outline">Browse by state</a></p>
     </div>
@@ -610,7 +610,7 @@ cards = "\n".join(
 
 prio_cards = "\n".join(
  f'            <div class="rcard"><div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg></div>'
- f'<h3>{nm}</h3><p>{rto} · {bl.capitalize()}.</p>'
+ f'<h3>{nm}</h3><p>{rto} · {(bl[:1].upper() + bl[1:])}.</p>'
  f'<a href="{h}">FASTag in {nm} <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a></div>'
  for nm, h, rto, bl in PRIORITY)
 
