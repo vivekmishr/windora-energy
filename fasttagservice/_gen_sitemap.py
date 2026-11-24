@@ -55,7 +55,8 @@ dirty = {l.strip() for l in git('ls-files', '-m', '-o', '--exclude-standard').sp
 urls, undated = [], 0
 for f in sorted(ROOT.rglob('*.html')):
     rel = f.as_posix()
-    if rel.startswith('assets/') or rel in SKIP:
+    # Hidden folders (.claude worktrees and the like) are not part of the site.
+    if rel.startswith(('assets/', '.')) or rel in SKIP:
         continue
     if rel in dirty or rel not in committed:
         lastmod = TODAY
