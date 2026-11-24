@@ -460,7 +460,7 @@ TPL = """<!DOCTYPE html>
     <title>@TITLE@</title>
     <meta name="description" content="@DESC@">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#10202B">
     <link rel="canonical" href="https://fasttagservice.in@URL@">
     <meta property="og:type" content="article">
     <meta property="og:title" content="@TITLE@">
@@ -478,9 +478,9 @@ TPL = """<!DOCTYPE html>
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-    <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap">
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/subpage.css">
     <script type="application/ld+json">
@@ -520,8 +520,10 @@ TPL = """<!DOCTYPE html>
 </section>
 @FAQ@@RELATED@
 @FOOT@
-<a href="https://wa.me/@WA@?text=@WATEXT@" class="wa-float" aria-label="WhatsApp"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg></a>
-<button class="to-top" id="toTop" aria-label="Back to top"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-up"/></svg></button>
+<div class="mbar" aria-label="Quick contact">
+  <a class="btn btn-ghost" href="tel:+919452181700"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> Call</a>
+  <a class="btn btn-wa" href="https://wa.me/@WA@?text=@WATEXT@" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg> WhatsApp</a>
+</div>
 <script src="/assets/js/main.js"></script>
 </body>
 </html>

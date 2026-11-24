@@ -55,7 +55,7 @@ def page(*, path, crumb, title, desc, h1, lead, ic, intro_html, eyebrow, grid_ti
     <title>{t}</title>
     <meta name="description" content="{d}">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#10202B">
     <link rel="canonical" href="{url}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{t}">
@@ -74,9 +74,9 @@ def page(*, path, crumb, title, desc, h1, lead, ic, intro_html, eyebrow, grid_ti
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
-    <link rel="preload" href="/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap">
     <link rel="stylesheet" href="/assets/css/style.css">
     <link rel="stylesheet" href="/assets/css/subpage.css">
     <script type="application/ld+json">
