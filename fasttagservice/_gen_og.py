@@ -13,22 +13,23 @@ import pathlib, re, html, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 import os, sys
-# Build-time assets (Montserrat-800.ttf, Poppins-400.ttf, logo512.png). Point
+# Build-time assets (PlusJakartaSans-800.ttf, PlusJakartaSans-400.ttf, logo512.png). Point
 # OG_ASSETS at a folder holding them to re-render the cards; without them this
 # script only (re)wires each page to the card already in assets/og/, which is
 # what a routine regeneration needs anyway.
-S = os.environ.get("OG_ASSETS", "/private/tmp/claude-501/-Users-vivekmishra-Windora/f20db76d-1ba1-4253-8b86-baf80ffb032e/scratchpad")
-RENDER = all(os.path.exists(S + "/" + f) for f in ("Montserrat-800.ttf", "Poppins-400.ttf", "logo512.png"))
+S = os.environ.get("OG_ASSETS", "/private/tmp/claude-501/-Users-vivekmishra--claude-spares-spare-SQ5BoG/c2343b7b-a784-49ce-928e-5678e213e1c2/scratchpad/og-assets")
+RENDER = all(os.path.exists(S + "/" + f) for f in ("PlusJakartaSans-800.ttf", "PlusJakartaSans-400.ttf", "logo512.png"))
 if RENDER:
-    MONT = ImageFont.truetype(S + "/Montserrat-800.ttf", 62)
-    MONT_S = ImageFont.truetype(S + "/Montserrat-800.ttf", 27)
-    POP = ImageFont.truetype(S + "/Poppins-400.ttf", 29)
-    POP_S = ImageFont.truetype(S + "/Poppins-400.ttf", 25)
+    MONT = ImageFont.truetype(S + "/PlusJakartaSans-800.ttf", 62)
+    MONT_S = ImageFont.truetype(S + "/PlusJakartaSans-800.ttf", 27)
+    POP = ImageFont.truetype(S + "/PlusJakartaSans-400.ttf", 29)
+    POP_S = ImageFont.truetype(S + "/PlusJakartaSans-400.ttf", 25)
 else:
     print("OG_ASSETS not found - not re-rendering cards, only wiring existing ones", file=sys.stderr)
 
-BG, CARD, LINE, INK, MID, ACCENT = ((242, 242, 242), (255, 255, 255), (226, 226, 226),
-                                    (17, 17, 17), (90, 90, 90), (79, 70, 229))
+# 2026-11 redesign palette: surface grey, white card, navy ink, brand green.
+BG, CARD, LINE, INK, MID, ACCENT = ((244, 246, 245), (255, 255, 255), (221, 227, 224),
+                                    (16, 32, 43), (92, 104, 110), (11, 110, 58))
 LOGO = Image.open(S + "/logo512.png").convert("RGBA").resize((92, 92), Image.LANCZOS) if RENDER else None
 
 SECTION = [("cities/", "Service area"), ("states/", "Statewide"), ("services/", "Service"),

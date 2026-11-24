@@ -24,7 +24,7 @@ CITIES = gc.CITIES
 
 START, END = "<!-- citylinks:start -->", "<!-- citylinks:end -->"
 
-PRIORITY = ["noida", "greater-noida", "delhi", "pune", "ayodhya", "ambedkar-nagar"]
+PRIORITY = ["pune", "mumbai", "noida", "ambedkar-nagar", "ahmedabad", "vadodara", "mehsana", "patan"]
 
 SERVICES = [
  ("services/new-fastag.html",          "New FASTag in {name}",          "New FASTag, city by city"),

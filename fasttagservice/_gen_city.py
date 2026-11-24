@@ -688,7 +688,7 @@ PAGE = """<!DOCTYPE html>
             <div><h3>Company</h3><ul class="footer-links"><li><a href="index.html">All cities</a></li><li><a href="../banks/index.html">FASTag by bank</a></li><li><a href="../pricing.html">Charges</a></li><li><a href="../tools/fastag-annual-pass-calculator.html">Pass calculator</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog/index.html">Guides &amp; blog</a></li><li><a href="/help/">FASTag Hindi me</a></li><li><a href="/about">About us</a></li><li><a href="/contact">Contact</a></li></ul></div>
             <div class="footer-contact"><h3>Reach us</h3><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>{phone_d}</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017</span></div></div>
         </div>
-        <div class="footer-geo"><span>Popular areas:</span><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a><a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a><a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/">All states</a></div>
+        <div class="footer-geo"><span>Popular areas:</span><a href="/pune">Pune</a><a href="/cities/fastag-mumbai">Mumbai</a><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/cities/fastag-ahmedabad">Ahmedabad</a><a href="/cities/fastag-vadodara">Vadodara (Baroda)</a><a href="/cities/fastag-mehsana">Mehsana</a><a href="/cities/fastag-patan">Patan</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-gujarat">Gujarat</a><a href="/states/">All states</a></div>
         <div class="footer-geo"><span>By bank:</span><a href="/banks/sbi-fastag">SBI</a><a href="/banks/hdfc-fastag">HDFC</a><a href="/banks/icici-fastag">ICICI</a><a href="/banks/axis-bank-fastag">Axis</a><a href="/banks/kotak-fastag">Kotak</a><a href="/banks/idfc-first-fastag">IDFC FIRST</a><a href="/banks/bank-of-baroda-fastag">Bank of Baroda</a><a href="/banks/airtel-payments-bank-fastag">Airtel</a><a href="/banks/paytm-fastag-migration">Paytm</a><a href="/banks/">All banks</a></div>
         <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in — All rights reserved.</div><div><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/terms">Terms</a> · <a href="/hi/" lang="hi">हिंदी</a></div></div>
     </div>
@@ -933,6 +933,18 @@ NEW_CITIES = [
      "is never billed at the wrong rate. For operators running several vehicles we set up central recharge and monthly "
      "statements as well."),
    ]),
+ dict(slug="mehsana", name="Mehsana", state="Gujarat", sc="IN-GJ", rto="GJ 02",
+   corridors=["NH 48 (Ahmedabad–Palanpur)", "NH 68 (Mehsana–Patan–Radhanpur)", "Mehsana–Visnagar–Vadnagar road", "Becharaji–Modhera road"],
+   areas=["Modhera Road", "Radhanpur Road", "Nagalpur", "Palavasna", "Dediyasan GIDC", "Highway side (NH 48)", "Visnagar", "Kadi", "Kalol", "Unjha", "Vijapur", "Vadnagar", "Kheralu", "Becharaji"],
+   intro="Mehsana sits on NH 48 between Ahmedabad and Palanpur, the tolled run north to Rajasthan and Delhi.",
+   context="The Ahmedabad–Mehsana stretch is one of Gujarat's busiest commuter and freight corridors. ONGC field traffic, dairy tankers and the auto belt around Becharaji and Hansalpur keep goods vehicles on NH 48 all day, and thousands of people commute to Ahmedabad daily. A hotlisted tag shows up on the very next trip, so a balance and KYC check before the week starts saves a cash queue at the plaza.",
+   nearby=["patan", "ahmedabad", "gandhinagar"]),
+ dict(slug="patan", name="Patan", state="Gujarat", sc="IN-GJ", rto="GJ 24",
+   corridors=["NH 68 (Mehsana–Patan–Radhanpur)", "NH 27 at Radhanpur (Kutch–Rajasthan run)", "Patan–Sidhpur road", "Patan–Chanasma–Becharaji road"],
+   areas=["Station Road", "Rani ki Vav area", "Hingalachachar", "Anand Sarovar", "GIDC Patan", "Sidhpur", "Chanasma", "Harij", "Sami", "Radhanpur", "Santalpur", "Shankheshwar"],
+   intro="Patan reaches Mehsana and Ahmedabad on NH 68, and joins the Kutch–Rajasthan run on NH 27 at Radhanpur.",
+   context="Inside Patan you rarely meet a plaza; the tolls come on the Mehsana–Ahmedabad run and once you join NH 27 at Radhanpur for Kutch or Rajasthan. Pilgrim traffic to Shankheshwar and Sidhpur and the salt and farm freight out of Santalpur keep those corridors busy. A tag that has sat idle for months is often hotlisted for pending KYC, which is where most Patan calls to us begin.",
+   nearby=["mehsana", "ahmedabad", "gandhinagar"]),
 ]
 
 CITIES.extend(NEW_CITIES)

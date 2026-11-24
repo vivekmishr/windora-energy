@@ -11,23 +11,24 @@ WA, PHONE_D = gc.WA, gc.PHONE_D
 
 import html, json
 
-GEO_STRIP = ('        <div class="footer-geo"><span>Popular areas:</span>'
- '<a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a>'
- '<a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a>'
- '<a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a>'
- '<a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a>'
- '<a href="/states/">All states</a></div>'
+GEO_STRIP = ('        <div class="footer-geo"><span>Popular areas:</span><a href="/pune">Pune</a><a href="/cities/fastag-mumbai">Mumbai</a><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/cities/fastag-ahmedabad">Ahmedabad</a><a href="/cities/fastag-vadodara">Vadodara (Baroda)</a><a href="/cities/fastag-mehsana">Mehsana</a><a href="/cities/fastag-patan">Patan</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-gujarat">Gujarat</a><a href="/states/">All states</a></div>'
  '<div class="footer-geo"><span>By bank:</span><a href="/banks/sbi-fastag">SBI</a><a href="/banks/hdfc-fastag">HDFC</a><a href="/banks/icici-fastag">ICICI</a><a href="/banks/axis-bank-fastag">Axis</a><a href="/banks/kotak-fastag">Kotak</a><a href="/banks/idfc-first-fastag">IDFC FIRST</a><a href="/banks/bank-of-baroda-fastag">Bank of Baroda</a><a href="/banks/airtel-payments-bank-fastag">Airtel</a><a href="/banks/paytm-fastag-migration">Paytm</a><a href="/banks/">All banks</a></div>\n')
 
 # Priority service areas, surfaced on the hubs and in the footer of every page.
-PRIORITY = [
- ("Noida", "/cities/fastag-noida", "UP 16", "Yamuna Expressway, NH 9 and the EPE ring"),
- ("Greater Noida", "/cities/fastag-greater-noida", "UP 16", "Pari Chowk, the Jewar airport corridor and the EPE"),
- ("Delhi", "/cities/fastag-delhi", "DL", "NH 48, the Meerut and Mumbai expressways, plus MCD border tags"),
- ("Pune", "/pune", "MH 12", "Mumbai–Pune Expressway, NH 48 and the Nashik corridor"),
- ("Ayodhya", "/cities/fastag-ayodhya", "UP 42", "NH 27 and the Purvanchal Expressway interchanges"),
- ("Ambedkar Nagar", "/cities/fastag-ambedkar-nagar", "UP 45", "the Purvanchal Expressway through Akbarpur and Tanda"),
+# Focus cities (2026-11-24): name and RTO come from the city dataset so they
+# never drift from the page; href and blurb are ours.
+FOCUS = [
+ ("pune", "/pune", "Mumbai–Pune Expressway, NH 48 and the Nashik corridor"),
+ ("mumbai", "/cities/fastag-mumbai", "the entry-point plazas, Atal Setu, Coastal Road and the Pune and Nashik expressways"),
+ ("noida", "/cities/fastag-noida", "Yamuna Expressway, NH 9 and the EPE ring"),
+ ("ambedkar-nagar", "/cities/fastag-ambedkar-nagar", "the Purvanchal Expressway through Akbarpur and Tanda"),
+ ("ahmedabad", "/cities/fastag-ahmedabad", "NH 48, the Vadodara Expressway and the Delhi–Mumbai Expressway"),
+ ("vadodara", "/cities/fastag-vadodara", "NH 48 and the Ahmedabad–Vadodara and Delhi–Mumbai expressways"),
+ ("mehsana", "/cities/fastag-mehsana", "NH 48 to Ahmedabad and Palanpur, NH 68 to Patan"),
+ ("patan", "/cities/fastag-patan", "NH 68 to Mehsana and NH 27 at Radhanpur"),
 ]
+_BY = {c["slug"]: c for c in CITIES}
+PRIORITY = [(_BY[s]["name"], h, _BY[s]["rto"], bl) for s, h, bl in FOCUS]
 
 
 def faq_section(heading, qa, eyebrow="FAQ"):
@@ -417,7 +418,7 @@ FOOT = """
             <div><h3>Company</h3><ul class="footer-links"><li><a href="../cities/index.html">All cities</a></li><li><a href="../banks/index.html">FASTag by bank</a></li><li><a href="../pricing.html">Charges</a></li><li><a href="../tools/fastag-annual-pass-calculator.html">Pass calculator</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog/index.html">Guides &amp; blog</a></li><li><a href="/help/">FASTag Hindi me</a></li><li><a href="/about">About us</a></li><li><a href="/contact">Contact</a></li></ul></div>
             <div class="footer-contact"><h3>Reach us</h3><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>{phone_d}</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>Shivraj Nagar, Rahatani, Pimpri-Chinchwad, Maharashtra 411017</span></div></div>
         </div>
-        <div class="footer-geo"><span>Popular areas:</span><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a><a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a><a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/">All states</a></div>
+        <div class="footer-geo"><span>Popular areas:</span><a href="/pune">Pune</a><a href="/cities/fastag-mumbai">Mumbai</a><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/cities/fastag-ahmedabad">Ahmedabad</a><a href="/cities/fastag-vadodara">Vadodara (Baroda)</a><a href="/cities/fastag-mehsana">Mehsana</a><a href="/cities/fastag-patan">Patan</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-gujarat">Gujarat</a><a href="/states/">All states</a></div>
         <div class="footer-geo"><span>By bank:</span><a href="/banks/sbi-fastag">SBI</a><a href="/banks/hdfc-fastag">HDFC</a><a href="/banks/icici-fastag">ICICI</a><a href="/banks/axis-bank-fastag">Axis</a><a href="/banks/kotak-fastag">Kotak</a><a href="/banks/idfc-first-fastag">IDFC FIRST</a><a href="/banks/bank-of-baroda-fastag">Bank of Baroda</a><a href="/banks/airtel-payments-bank-fastag">Airtel</a><a href="/banks/paytm-fastag-migration">Paytm</a><a href="/banks/">All banks</a></div>
         <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in — All rights reserved.</div><div><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/terms">Terms</a> · <a href="/hi/" lang="hi">हिंदी</a></div></div>
     </div>
