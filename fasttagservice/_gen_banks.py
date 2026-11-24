@@ -331,7 +331,7 @@ cards = "\n".join(
 hub = HEAD.format(
     title="FASTag by Bank — Recharge, KYC & Replacement Help",
     desc=("Independent help with FASTags from every NETC issuer — SBI, HDFC, ICICI, Axis, Kotak, IDFC FIRST, "
-          "Bank of Baroda, Airtel and Paytm. Recharge, KYC and replacement."),
+          "Bank of Baroda, Airtel, Paytm. Recharge, KYC, replacement."),
     canon="banks/index.html",
     breadcrumb=json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fasttagservice.in/"},

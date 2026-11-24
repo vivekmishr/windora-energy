@@ -90,7 +90,7 @@
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"New FASTag issuance"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"FASTag recharge"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"FASTag KYC update"}},
-          {"@type":"Offer","itemOffered":{"@type":"Service","name":"FASTag replacement and blacklist removal"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"FASTag unblock, hotlist removal and replacement"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"NHAI FASTag annual pass"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"FASTag status and balance check"}},
           {"@type":"Offer","itemOffered":{"@type":"Service","name":"E-challan check and payment assistance"}},
@@ -106,7 +106,7 @@
       "mainEntity":[
         {"@type":"Question","name":"How do I get a new FASTag?","acceptedAnswer":{"@type":"Answer","text":"Share your vehicle's RC and a photo of the vehicle and ID. We issue a FASTag from a leading bank or NHAI, fix it on your windshield and activate it — usually the same day."}},
         {"@type":"Question","name":"Can you recharge any bank's FASTag?","acceptedAnswer":{"@type":"Answer","text":"Yes. We recharge FASTags issued by any NETC member bank — SBI, HDFC, ICICI, Axis, Paytm, Airtel and more — via UPI, card or cash, usually within minutes."}},
-        {"@type":"Question","name":"My FASTag is blacklisted. Can it be fixed?","acceptedAnswer":{"@type":"Answer","text":"Most blacklists are due to low balance or pending KYC. We recharge or complete KYC to remove the hotlist, and if the tag is damaged we replace it."}},
+        {"@type":"Question","name":"My FASTag is blocked or blacklisted. Can it be unblocked?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Blocked, blacklisted and hotlisted mean the same thing: the bank has flagged the tag. Most are due to low balance or pending KYC. We recharge or complete KYC, the bank removes the hotlist, and if the tag itself is damaged we replace it."}},
         {"@type":"Question","name":"What is the FASTag Annual Pass?","acceptedAnswer":{"@type":"Answer","text":"The NHAI FASTag Annual Pass costs ₹3,000 and is valid for one year or 200 trips on National Highways for private (non-commercial) cars, jeeps and vans. We help you activate it on your existing FASTag."}},
         {"@type":"Question","name":"Is KYC mandatory for FASTag?","acceptedAnswer":{"@type":"Answer","text":"Yes, RBI requires KYC for FASTag wallets. We help complete or update your KYC so your tag stays active and isn't hotlisted."}},
         {"@type":"Question","name":"How do I check my FASTag status and balance?","acceptedAnswer":{"@type":"Answer","text":"Send us your vehicle number and we'll check the tag's balance, whether it is active or blacklisted, and its KYC status — usually within minutes — then fix whatever is wrong."}},
@@ -176,7 +176,7 @@
             <p class="muted">Pick a service — we'll take it from there.</p>
             <a class="hc-row" href="#contact"><span class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-tag"/></svg></span><span><span class="tt">New FASTag</span><span class="ds">Any vehicle · activated today</span></span><span class="go"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></span></a>
             <a class="hc-row" href="#contact"><span class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-zap"/></svg></span><span><span class="tt">Recharge / top-up</span><span class="ds">All banks · in minutes</span></span><span class="go"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></span></a>
-            <a class="hc-row" href="#contact"><span class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-id-card"/></svg></span><span><span class="tt">KYC update</span><span class="ds">Fix blacklisted / hotlisted tag</span></span><span class="go"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></span></a>
+            <a class="hc-row" href="#contact"><span class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-id-card"/></svg></span><span><span class="tt">KYC update</span><span class="ds">Unblock a blacklisted / hotlisted tag</span></span><span class="go"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></span></a>
             <a class="hc-row" href="#contact"><span class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-ticket"/></svg></span><span><span class="tt">Annual pass</span><span class="ds">₹3,000 · 200 trips / 1 year</span></span><span class="go"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></span></a>
         </div>
     </div>
@@ -258,10 +258,10 @@
             <article class="svc reveal">
                 <div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-shield"/></svg></div>
                 <h3>Replace &amp; Unblock</h3>
-                <p>Damaged, lost or blacklisted tag? We replace it or clear the hotlist and get you moving.</p>
+                <p>FASTag blocked, blacklisted or hotlisted? We get it unblocked, or replace a damaged or lost tag, and get you moving.</p>
                 <ul>
                     <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> Damaged / torn tags</li>
-                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> Blacklist &amp; hotlist removal</li>
+                    <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> Unblock, blacklist &amp; hotlist removal</li>
                     <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg> Closure &amp; refunds</li>
                 </ul>
                 <a href="/services/fastag-replacement" class="more">Learn more <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a>
@@ -292,6 +292,10 @@
                 <a href="/services/fastag-status-check" class="more">Check status <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a>
             </article>
 
+            <!-- HIDDEN 2026-11-23: E-Challan service card, hidden at the owner's request.
+                 Kept so it can be restored by removing this comment wrapper. The
+                 /services/e-challan page, its footer link and the homepage FAQ and
+                 JSON-LD entries stay live.
             <article class="svc reveal">
                 <div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-receipt"/></svg></div>
                 <h3>E-Challan</h3>
@@ -303,6 +307,7 @@
                 </ul>
                 <a href="/services/e-challan" class="more">Check challans <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-arrow-right"/></svg></a>
             </article>
+            -->
 
             <article class="svc reveal d1">
                 <div class="ic"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-truck"/></svg></div>
@@ -391,16 +396,16 @@
             <p class="section-lead">New tag or recharge — choose any issuer, or let us recommend the best one for your usage.</p>
         </div>
         <div class="banks">
-            <div class="bank reveal"><span class="blogo" style="--bc:#1B458F">SBI</span><span class="bname">State Bank of India</span></div>
-            <div class="bank reveal"><span class="blogo" style="--bc:#004C8F">HDFC</span><span class="bname">HDFC Bank</span></div>
-            <div class="bank reveal"><span class="blogo" style="--bc:#AE282E">ICICI</span><span class="bname">ICICI Bank</span></div>
-            <div class="bank reveal"><span class="blogo" style="--bc:#97144D">AXIS</span><span class="bname">Axis Bank</span></div>
-            <div class="bank reveal"><span class="blogo" style="--bc:#C0202A">kotak</span><span class="bname">Kotak Mahindra</span></div>
-            <div class="bank reveal"><span class="blogo" style="--bc:#9C1D26">IDFC</span><span class="bname">IDFC FIRST Bank</span></div>
-            <div class="bank reveal"><span class="blogo" style="--bc:#E2761B">BoB</span><span class="bname">Bank of Baroda</span></div>
+            <a class="bank reveal" href="/banks/sbi-fastag" aria-label="State Bank of India FASTag help"><span class="blogo" style="--bc:#1B458F">SBI</span><span class="bname">State Bank of India</span></a>
+            <a class="bank reveal" href="/banks/hdfc-fastag" aria-label="HDFC Bank FASTag help"><span class="blogo" style="--bc:#004C8F">HDFC</span><span class="bname">HDFC Bank</span></a>
+            <a class="bank reveal" href="/banks/icici-fastag" aria-label="ICICI Bank FASTag help"><span class="blogo" style="--bc:#AE282E">ICICI</span><span class="bname">ICICI Bank</span></a>
+            <a class="bank reveal" href="/banks/axis-bank-fastag" aria-label="Axis Bank FASTag help"><span class="blogo" style="--bc:#97144D">AXIS</span><span class="bname">Axis Bank</span></a>
+            <a class="bank reveal" href="/banks/kotak-fastag" aria-label="Kotak Mahindra FASTag help"><span class="blogo" style="--bc:#C0202A">kotak</span><span class="bname">Kotak Mahindra</span></a>
+            <a class="bank reveal" href="/banks/idfc-first-fastag" aria-label="IDFC FIRST Bank FASTag help"><span class="blogo" style="--bc:#9C1D26">IDFC</span><span class="bname">IDFC FIRST Bank</span></a>
+            <a class="bank reveal" href="/banks/bank-of-baroda-fastag" aria-label="Bank of Baroda FASTag help"><span class="blogo" style="--bc:#E2761B">BoB</span><span class="bname">Bank of Baroda</span></a>
             <div class="bank reveal"><span class="blogo" style="--bc:#98233B">IndusInd</span><span class="bname">IndusInd Bank</span></div>
             <div class="bank reveal"><span class="blogo" style="--bc:#00549F">YES</span><span class="bname">Yes Bank</span></div>
-            <div class="bank reveal"><span class="blogo" style="--bc:#E40000">airtel</span><span class="bname">Airtel Payments Bank</span></div>
+            <a class="bank reveal" href="/banks/airtel-payments-bank-fastag" aria-label="Airtel Payments Bank FASTag help"><span class="blogo" style="--bc:#E40000">airtel</span><span class="bname">Airtel Payments Bank</span></a>
             <div class="bank reveal"><span class="blogo" style="--bc:#003A70">Federal</span><span class="bname">Federal Bank</span></div>
             <div class="bank reveal"><span class="blogo" style="--bc:#00529B">Canara</span><span class="bname">Canara Bank</span></div>
             <div class="bank reveal"><span class="blogo" style="--bc:#A6242E">PNB</span><span class="bname">Punjab National Bank</span></div>
@@ -482,7 +487,7 @@
         <div class="faq-list">
             <div class="faq-item reveal"><button class="faq-q">How do I get a new FASTag? <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button><div class="faq-a"><p>Share your vehicle's RC plus a photo of the vehicle and your ID over WhatsApp. We issue a FASTag from a leading bank or NHAI, fix it on your windshield and activate it — usually the same day.</p></div></div>
             <div class="faq-item reveal"><button class="faq-q">Can you recharge any bank's FASTag? <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button><div class="faq-a"><p>Yes. We recharge FASTags issued by any NETC member bank — SBI, HDFC, ICICI, Axis, Paytm, Airtel and more — via UPI, card or cash, usually within minutes.</p></div></div>
-            <div class="faq-item reveal"><button class="faq-q">My FASTag is blacklisted — can it be fixed? <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button><div class="faq-a"><p>Most blacklists happen because of low balance or pending KYC. We recharge or complete your KYC to remove the hotlist. If the tag itself is damaged, we replace it.</p></div></div>
+            <div class="faq-item reveal"><button class="faq-q">My FASTag is blocked or blacklisted — can it be unblocked? <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button><div class="faq-a"><p>Usually yes. Blocked, blacklisted and hotlisted mean the same thing: the bank has flagged the tag. Most happen because of low balance or pending KYC. We recharge or complete your KYC, the bank removes the hotlist, and if the tag itself is damaged we replace it.</p></div></div>
             <div class="faq-item reveal"><button class="faq-q">What is the FASTag Annual Pass? <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button><div class="faq-a"><p>The NHAI FASTag Annual Pass costs ₹3,000 and is valid for one year or 200 trips on National Highways, for private (non-commercial) cars, jeeps and vans. We help you activate it on your existing FASTag.</p></div></div>
             <div class="faq-item reveal"><button class="faq-q">Is KYC mandatory? <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button><div class="faq-a"><p>Yes — RBI requires KYC for FASTag wallets. We help you complete or update KYC so your tag stays active and isn't hotlisted.</p></div></div>
             <div class="faq-item reveal"><button class="faq-q">Can you check pending e-challans on my vehicle? <svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-chevron-down"/></svg></button><div class="faq-a"><p>Yes. Send us your vehicle number and we'll pull up every pending traffic challan with the date, offence and amount, then help you pay it through the official government channel. We can't reduce or cancel a challan — but we'll tell you honestly when contesting it, or waiting for a National Lok Adalat sitting, is the better option.</p></div></div>
@@ -606,9 +611,10 @@
             </div>
         </div>
         <div class="footer-geo"><span>Popular areas:</span><a href="/cities/fastag-noida">Noida</a><a href="/cities/fastag-greater-noida">Greater Noida</a><a href="/cities/fastag-delhi">Delhi</a><a href="/pune">Pune</a><a href="/cities/fastag-ayodhya">Ayodhya</a><a href="/cities/fastag-ambedkar-nagar">Ambedkar Nagar</a><a href="/states/fastag-uttar-pradesh">Uttar Pradesh</a><a href="/states/fastag-maharashtra">Maharashtra</a><a href="/states/">All states</a></div>
+        <div class="footer-geo"><span>By bank:</span><a href="/banks/sbi-fastag">SBI</a><a href="/banks/hdfc-fastag">HDFC</a><a href="/banks/icici-fastag">ICICI</a><a href="/banks/axis-bank-fastag">Axis</a><a href="/banks/kotak-fastag">Kotak</a><a href="/banks/idfc-first-fastag">IDFC FIRST</a><a href="/banks/bank-of-baroda-fastag">Bank of Baroda</a><a href="/banks/airtel-payments-bank-fastag">Airtel</a><a href="/banks/paytm-fastag-migration">Paytm</a><a href="/banks/">All banks</a></div>
         <div class="footer-bottom">
             <div>© <span id="year">2026</span> FASTagService.in — All rights reserved.</div>
-            <div><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/terms">Terms</a></div>
+            <div><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/terms">Terms</a> · <a href="/hi/" lang="hi">हिंदी</a></div>
         </div>
     </div>
     <div class="disclaimer">

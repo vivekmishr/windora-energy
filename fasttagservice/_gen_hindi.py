@@ -93,10 +93,10 @@ PAGES = [
             <p>गाड़ी की RC और मालिक का कोई एक ID — आधार, PAN, ड्राइविंग लाइसेंस या पासपोर्ट। कमर्शियल गाड़ी के लिए परमिट और फ़िटनेस भी। कभी-कभी बैंक एक ऐसा स्टेप माँगता है जो सिर्फ़ खाताधारक ही कर सकता है; ऐसा हो तो हम साफ़ बता देते हैं कि आपको क्या करना है, अधर में नहीं छोड़ते।</p>
 """),
 
- dict(slug="fastag-badalna", en="services/fastag-replacement", title="फास्टैग बदलवाना और ब्लैकलिस्ट हटवाना",
-   desc="टूटा, उखड़ा या ब्लैकलिस्टेड फास्टैग? वजह पहले पता कीजिए — बैलेंस, KYC या हॉटलिस्ट। उसी हिसाब से हल निकलता है।",
-   h1="फास्टैग बदलवाना और ब्लैकलिस्ट हटवाना",
-   lead="हर बंद टैग को बदलने की ज़रूरत नहीं होती। पहले यह देखना चाहिए कि दिक्कत है कहाँ।",
+ dict(slug="fastag-badalna", en="services/fastag-replacement", title="फास्टैग ब्लॉक या ब्लैकलिस्ट? अनब्लॉक और हॉटलिस्ट हटवाना",
+   desc="फास्टैग ब्लॉक, ब्लैकलिस्ट या हॉटलिस्ट हो गया? वजह पहले पता कीजिए — बैलेंस, KYC या बैंक का हॉटलिस्ट। उसी हिसाब से अनब्लॉक या नया टैग।",
+   h1="फास्टैग ब्लॉक या ब्लैकलिस्ट? अनब्लॉक कराइए",
+   lead="ब्लॉक, ब्लैकलिस्ट और हॉटलिस्ट — तीनों का मतलब एक ही है: बैंक ने टैग पर रोक लगा दी है। हर बंद टैग को बदलने की ज़रूरत नहीं होती, पहले वजह देखनी चाहिए।",
    body="""
             <h2>टैग कब बदलवाना पड़ता है</h2>
             <p>जब दिक्कत टैग में ही हो — वह टूट गया हो, किनारे से उखड़ गया हो, या बैलेंस और KYC दोनों ठीक होने के बावजूद प्लाज़ा पर पढ़ा न जा रहा हो। अगर वजह बैलेंस या KYC है, तो नया टैग लेना पैसे की बर्बादी है, और हम आपको यही कहेंगे।</p>
@@ -257,6 +257,7 @@ TPL = """<!DOCTYPE html>
             <div class="footer-contact"><h3>संपर्क</h3><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg><span>{phone_d}</span></div><div class="row"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-pin"/></svg><span>{addr}</span></div></div>
         </div>
         <div class="footer-geo"><span>English:</span><a href="/help/">FASTag Hindi me (Roman)</a><a href="/">Home</a><a href="/cities/">All cities</a><a href="/banks/">Banks</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+        <div class="footer-geo"><span>बैंक के अनुसार:</span><a href="/banks/sbi-fastag">SBI</a><a href="/banks/hdfc-fastag">HDFC</a><a href="/banks/icici-fastag">ICICI</a><a href="/banks/axis-bank-fastag">Axis</a><a href="/banks/kotak-fastag">Kotak</a><a href="/banks/idfc-first-fastag">IDFC FIRST</a><a href="/banks/bank-of-baroda-fastag">Bank of Baroda</a><a href="/banks/airtel-payments-bank-fastag">Airtel</a><a href="/banks/paytm-fastag-migration">Paytm</a><a href="/banks/">सभी बैंक</a></div>
         <div class="footer-bottom"><div>© <span id="year">2026</span> FASTagService.in</div><div><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/refund-policy">Refunds</a> · <a href="/terms">Terms</a></div></div>
     </div>
     <div class="disclaimer"><div class="container">FASTagService.in एक स्वतंत्र फास्टैग सेवा प्रदाता है। हम NHAI, IHMCL, NPCI, किसी जारीकर्ता बैंक या किसी ट्रैफ़िक/परिवहन विभाग से संबद्ध नहीं हैं और न ही उनके आधिकारिक चैनल हैं। "FASTag" और बैंकों के नाम उनके अपने ट्रेडमार्क हैं।</div></div>

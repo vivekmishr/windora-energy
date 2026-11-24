@@ -4,8 +4,26 @@
     {
       "name": "vivek-shops",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "5173", "--directory", "vivek-shops"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5173",
+        "--directory",
+        "vivek-shops"
+      ],
       "port": 5173
+    },
+    {
+      "name": "fasttagservice",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5174",
+        "--directory",
+        "fasttagservice"
+      ],
+      "port": 5174
     }
   ]
 }
