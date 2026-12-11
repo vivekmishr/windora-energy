@@ -283,11 +283,11 @@ for b in BANKS:
         <div class="prose" style="max-width:820px;margin:0 auto">
             %s
 
-            <h2>What is actually different about a %s</h2>
+            <h2>What is actually different about the %s</h2>
             <p>%s</p>
             <p>%s</p>
 
-            <h2>What we can do with a %s</h2>
+            <h2>What we can do with your %s</h2>
             <ul class="ticks">
 %s
             </ul>

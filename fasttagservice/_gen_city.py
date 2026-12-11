@@ -583,8 +583,6 @@ PAGE = """<!DOCTYPE html>
         <ul class="nav-menu" id="navMenu">
             <li><a href="../index.html">Home</a></li>
             <li><a href="../index.html#services">Services</a></li>
-            <!-- Cities nav link hidden at the owner's request; remove this wrapper to restore. -->
-            
             <li><a href="/banks/">Banks</a></li>
             <li><a href="../blog/index.html">Guides</a></li>
             <li><a href="../index.html#contact" class="nav-cta">Get FASTag</a></li>
@@ -629,17 +627,6 @@ PAGE = """<!DOCTYPE html>
                 <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <a href="../services/e-challan.html"><strong>E-challan check</strong></a> — pending challans on your vehicle</li>
             </ul>
 
-<!-- HIDDEN 2026-10-29: "Areas we cover" block, hidden at the owner's request.
-     Kept here rather than deleted so it can be restored by removing this
-     comment wrapper. A comment is genuinely not rendered and not crawled,
-     unlike CSS-hiding a block of local keywords, which is a cloaking pattern.
-            <h2>Areas we cover in {name}</h2>
-            <p>{areas_lead}</p>
-            <div class="area-grid">
-{area_chips}
-            </div>
-            <p>{areas_para}</p>
--->
 
             <p>Outside {name}? We cover the rest of the state too — see <a href="{state_href}">FASTag service across {state}</a>, or browse <a href="index.html">every city we serve</a>.</p>
 
@@ -668,13 +655,6 @@ PAGE = """<!DOCTYPE html>
 </section>
 
 {faq_block}
-<!-- HIDDEN 2026-10-29: the "FASTag in nearby cities" section was removed at the
-     owner's request. It could not be comment-wrapped (its style attribute contains
-     var(--bg-2), and "--" is illegal inside an HTML comment), so it was deleted.
-     Restore it from git history if it is wanted back. NOTE: this was the internal
-     linking backbone between city pages -- inbound links per city drop from a
-     median of 10 to 4. NEARBY/_build_nearby() above is left in place so the data
-     survives; only the rendering is gone. -->
 
 <footer class="footer">
     <div class="container">
@@ -1081,15 +1061,16 @@ ANCHOR = ("How do I get a new FASTag in {n}?", [
 
  "It starts with a photo. Send your RC and vehicle number on WhatsApp to {phone} and we check the vehicle "
  "class against the registration before anything is issued, because the wrong class means the wrong toll "
- "rate at every plaza. Once that is confirmed we issue the tag and arrange collection or delivery in {n}.",
+ "rate at every plaza. Once that is confirmed we issue the tag and tell you exactly how and when it will "
+ "reach you in {n}.",
 
  "Message us on {phone} with the RC and the vehicle number. There is no form to fill in and no queue. We "
  "confirm the class, issue from a NETC bank that fits how you prefer to recharge, and get the tag to you in "
- "{n} — usually the same day for a {rto} vehicle.",
+ "{n}.",
 
  "Two things get it moving: a photo of the RC and the vehicle number, sent to {phone} on WhatsApp. We verify "
- "the vehicle class first, then issue the tag from whichever NETC issuer makes sense for you and sort "
- "collection or delivery within {n}.",
+ "the vehicle class first, then issue the tag from whichever NETC issuer makes sense for you and tell you "
+ "exactly how and when it will reach you in {n}.",
 ])
 
 # --- pool: each city draws six of these -----------------------------------

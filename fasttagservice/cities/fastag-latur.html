@@ -68,8 +68,6 @@
         <ul class="nav-menu" id="navMenu">
             <li><a href="/">Home</a></li>
             <li><a href="/#services">Services</a></li>
-            <!-- Cities nav link hidden at the owner's request; remove this wrapper to restore. -->
-            
             <li><a href="/banks/">Banks</a></li>
             <li><a href="/blog/">Guides</a></li>
             <li><a href="/#contact" class="nav-cta">Get FASTag</a></li>
@@ -116,28 +114,6 @@
                 <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <a href="/services/e-challan"><strong>E-challan check</strong></a> — pending challans on your vehicle</li>
             </ul>
 
-<!-- HIDDEN 2026-10-29: "Areas we cover" block, hidden at the owner's request.
-     Kept here rather than deleted so it can be restored by removing this
-     comment wrapper. A comment is genuinely not rendered and not crawled,
-     unlike CSS-hiding a block of local keywords, which is a cloaking pattern.
-            <h2>Areas we cover in Latur</h2>
-            <p>Coverage is the whole of Latur, not a shortlist of neighbourhoods. Some of what that includes:</p>
-            <div class="area-grid">
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Ausa Road</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Barshi Road</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Nanded Road</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>MIDC</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Shivaji Chowk</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Gandhi Chowk</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Sai Nagar</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Renapur</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Harangul</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Chakur</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Udgir Road</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Kavha</span>
-            </div>
-            <p>Customers from Ausa Road, Barshi Road, Nanded Road and the rest of Latur get the same service, because almost none of it depends on where you are. Only an in-person tag collection has a location attached to it; everything else is a message.</p>
--->
 
             <p>Outside Latur? We cover the rest of the state too — see <a href="/states/fastag-maharashtra">FASTag service across Maharashtra</a>, or browse <a href="/cities/">every city we serve</a>.</p>
 
@@ -205,13 +181,6 @@
     </div>
 </section>
 
-<!-- HIDDEN 2026-10-29: the "FASTag in nearby cities" section was removed at the
-     owner's request. It could not be comment-wrapped (its style attribute contains
-     var(--bg-2), and "--" is illegal inside an HTML comment), so it was deleted.
-     Restore it from git history if it is wanted back. NOTE: this was the internal
-     linking backbone between city pages -- inbound links per city drop from a
-     median of 10 to 4. NEARBY/_build_nearby() above is left in place so the data
-     survives; only the rendering is gone. -->
 
 <footer class="footer">
     <div class="container">

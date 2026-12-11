@@ -68,8 +68,6 @@
         <ul class="nav-menu" id="navMenu">
             <li><a href="/">Home</a></li>
             <li><a href="/#services">Services</a></li>
-            <!-- Cities nav link hidden at the owner's request; remove this wrapper to restore. -->
-            
             <li><a href="/banks/">Banks</a></li>
             <li><a href="/blog/">Guides</a></li>
             <li><a href="/#contact" class="nav-cta">Get FASTag</a></li>
@@ -117,28 +115,6 @@
                 <li><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg> <a href="/services/e-challan"><strong>E-challan check</strong></a> — pending challans on your vehicle</li>
             </ul>
 
-<!-- HIDDEN 2026-10-29: "Areas we cover" block, hidden at the owner's request.
-     Kept here rather than deleted so it can be restored by removing this
-     comment wrapper. A comment is genuinely not rendered and not crawled,
-     unlike CSS-hiding a block of local keywords, which is a cloaking pattern.
-            <h2>Areas we cover in Bhopal</h2>
-            <p>The areas below are a sample, not a boundary. If yours is not listed, we still cover it:</p>
-            <div class="area-grid">
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Arera Colony</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>MP Nagar</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Kolar Road</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Hoshangabad Road</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Shahpura</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Bairagarh</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Ayodhya Bypass</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Katara Hills</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Govindpura</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Awadhpuri</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Lalghati</span>
-                <span class="area"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-circle-check"/></svg>Misrod</span>
-            </div>
-            <p>Whether you are in Arera Colony, MP Nagar or anywhere else across Bhopal, the process is identical: send the vehicle number, we tell you what the tag needs, and it is dealt with remotely unless you specifically want to collect in person.</p>
--->
 
             <p>Outside Bhopal? We cover the rest of the state too — see <a href="/states/fastag-madhya-pradesh">FASTag service across Madhya Pradesh</a>, or browse <a href="/cities/">every city we serve</a>.</p>
 
@@ -206,13 +182,6 @@
     </div>
 </section>
 
-<!-- HIDDEN 2026-10-29: the "FASTag in nearby cities" section was removed at the
-     owner's request. It could not be comment-wrapped (its style attribute contains
-     var(--bg-2), and "--" is illegal inside an HTML comment), so it was deleted.
-     Restore it from git history if it is wanted back. NOTE: this was the internal
-     linking backbone between city pages -- inbound links per city drop from a
-     median of 10 to 4. NEARBY/_build_nearby() above is left in place so the data
-     survives; only the rendering is gone. -->
 
 <footer class="footer">
     <div class="container">

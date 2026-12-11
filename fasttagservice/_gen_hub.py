@@ -381,8 +381,6 @@ HEAD = """<!DOCTYPE html>
         <ul class="nav-menu" id="navMenu">
             <li><a href="../index.html">Home</a></li>
             <li><a href="../index.html#services">Services</a></li>
-            <!-- Cities nav link hidden at the owner's request; remove this wrapper to restore. -->
-            
             <li><a href="/banks/">Banks</a></li>
             <li><a href="../blog/index.html">Guides</a></li>
             <li><a href="../index.html#contact" class="nav-cta">Get FASTag</a></li>

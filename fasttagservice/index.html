@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FASTag Service — New FASTag, Recharge, KYC | All India</title>
-    <meta name="description" content="New FASTag for any vehicle, recharge for all banks, KYC update, blacklist fix, annual pass and e-challan help. Message us on WhatsApp – a real person replies in minutes.">
+    <meta name="description" content="New FASTag, recharge for every bank, KYC update, blacklist fix, annual pass and e-challan help. WhatsApp us and a real person replies in minutes.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="geo.region" content="IN-MH">
     <meta name="geo.country" content="India">
@@ -22,7 +22,7 @@
     <meta property="og:url" content="https://fasttagservice.in/">
     <meta property="og:site_name" content="FASTag Service">
     <meta property="og:title" content="FASTag Service — New FASTag, Recharge, KYC | All India">
-    <meta property="og:description" content="New FASTag for any vehicle, recharge for all banks, KYC update, blacklist fix, annual pass and e-challan help. Message us on WhatsApp – a real person replies in minutes.">
+    <meta property="og:description" content="New FASTag, recharge for every bank, KYC update, blacklist fix, annual pass and e-challan help. WhatsApp us and a real person replies in minutes.">
     <meta property="og:image" content="https://fasttagservice.in/assets/og/index.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="FASTag Service — New FASTag, Recharge, KYC | All India">
-    <meta name="twitter:description" content="New FASTag for any vehicle, recharge for all banks, KYC update, blacklist fix, annual pass and e-challan help. Message us on WhatsApp – a real person replies in minutes.">
+    <meta name="twitter:description" content="New FASTag, recharge for every bank, KYC update, blacklist fix, annual pass and e-challan help. WhatsApp us and a real person replies in minutes.">
     <meta name="twitter:image" content="https://fasttagservice.in/assets/og/index.png">
 
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -48,12 +48,12 @@
       "@id":"https://fasttagservice.in/#organization",
       "name":"FASTag Service",
       "alternateName":["FASTagService.in","FASTag Service India"],
-      "description":"Independent all-India FASTag facilitator: new FASTag, recharge for every bank, KYC update, unblock and hotlist removal, annual pass and e-challan help on WhatsApp.",
       "url":"https://fasttagservice.in/",
       "logo":"https://fasttagservice.in/assets/images/logo.svg",
       "image":"https://fasttagservice.in/assets/images/og-image.png",
       "description":"Independent FASTag service provider in Pimpri-Chinchwad, helping vehicle owners across India with new FASTag issuance, recharge, KYC update, replacement, status checks, the NHAI annual pass and e-challan assistance.",
       "telephone":"+91-94521-81700",
+      "hasMap":"https://www.google.com/maps/search/?api=1&query=Shivraj+Nagar+Rahatani+Pimpri-Chinchwad+Maharashtra+411017",
       "address":{
         "@type":"PostalAddress",
         "streetAddress":"Shivraj Nagar, Rahatani",
@@ -273,19 +273,6 @@
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section id="reviews">
-  <div class="wrap">
-    <h2>Drivers who skipped the queue</h2>
-    <p class="lead">What customers told us.</p>
-    <div class="reviews">
-      <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>My tag was blacklisted the night before a trip. KYC fixed and recharged in about 15 minutes, all on WhatsApp.</blockquote><figcaption><b>Rohit Sharma</b>Car owner, Lucknow</figcaption></figure>
-      <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>Twelve trucks, tags issued and recharged from one place, with proper statements every month.</blockquote><figcaption><b>Ashok Kumar</b>Transport fleet owner</figcaption></figure>
-      <figure class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>FASTag fitted and active the same evening. They explained the annual pass clearly too.</blockquote><figcaption><b>Priya Menon</b>New car owner</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <!-- About -->
 <section id="about">
   <div class="wrap">
@@ -418,7 +405,7 @@ function pick(id, scroll){
       <p style="margin:10px 0 6px;font-weight:600">What to send us:</p>
       <ul>${s.send.map(x=>`<li>${x}</li>`).join("")}</ul>
       <p style="margin:12px 0 0"><b>Cost:</b> <span style="color:var(--ink-muted)">${s.price}</span></p>
-      ${s.url?`<p style="margin:8px 0 0"><a href="/services/${s.url}">More about ${s.name.toLowerCase()} →</a></p>`:""}
+      ${s.url?`<p style="margin:8px 0 0"><a href="${'/services/'+s.url}">More about ${s.name.toLowerCase()} →</a></p>`:""}
     </div>
     <form class="row" id="quick" novalidate>
       <div id="qf"><label for="qplate">Vehicle number</label>

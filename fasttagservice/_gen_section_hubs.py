@@ -137,7 +137,7 @@ def page(*, path, crumb, title, desc, h1, lead, ic, intro_html, eyebrow, grid_ti
 
 
 SERVICES = [
-    ("i-tag", "New FASTag", "A new tag for any vehicle class, issued from a leading bank or NHAI and activated the same day. Share the RC on WhatsApp and we do the rest.", "/services/new-fastag", "Get a new FASTag"),
+    ("i-tag", "New FASTag", "A new tag for any vehicle class, issued by a NETC member bank and activated the same day. Share the RC on WhatsApp and we do the rest.", "/services/new-fastag", "Get a new FASTag"),
     ("i-zap", "Recharge & top-up", "Top up any bank's FASTag in minutes by UPI, card or cash, so you are never stopped at a plaza for a low balance.", "/services/fastag-recharge", "Recharge now"),
     ("i-id-card", "KYC & re-KYC", "Complete or update your FASTag KYC to RBI norms: pending KYC, mobile linking and address changes, before the tag is hotlisted.", "/services/fastag-kyc-update", "Update KYC"),
     ("i-shield", "Replacement & blacklist removal", "Damaged, lost or blacklisted tag? We replace faulty tags, clear hotlist status and handle closure and security-deposit refunds.", "/services/fastag-replacement", "Replace or unblock"),
@@ -148,8 +148,8 @@ SERVICES = [
 
 page(
     path="/services/", crumb="Services",
-    title="FASTag Services — New Tag, Recharge, KYC, Replacement & E-Challan",
-    desc="Every FASTag service in one place: new tag for any vehicle, recharge on all banks, KYC update, replacement and blacklist removal, NHAI annual pass, status check and e-challan help. All India.",
+    title="FASTag Services — New Tag, Recharge, KYC & E-Challan",
+    desc="Every FASTag service in one place: new tag, recharge on any bank, KYC update, blacklist removal, the NHAI annual pass, status check and e-challan help.",
     h1="Every FASTag service, <span class=\"hl\">one place</span>",
     lead="Issuing, recharging, fixing or upgrading: pick the service you need below, or just send us the vehicle number on WhatsApp and we will tell you which one it is.",
     ic="i-tag",
@@ -181,7 +181,7 @@ TOOLS = [
 
 page(
     path="/tools/", crumb="Tools",
-    title="FASTag Tools — Annual Pass Calculator, Status & Challan Check",
+    title="FASTag Tools — Annual Pass Calculator & Status Check",
     desc="Free FASTag tools: the NHAI Annual Pass break-even calculator, a vehicle-number FASTag status check and an e-challan check. No login, no app, nothing stored.",
     h1="Free <span class=\"hl\">FASTag tools</span>",
     lead="Work out whether the annual pass is worth it, check a tag's status or look up pending challans. No login, no app to install, and your vehicle number is never stored.",
