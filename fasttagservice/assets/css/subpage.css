@@ -60,7 +60,7 @@
 .bcard:hover{border-color:var(--accent);}
 .bcard .top{height:104px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);font-size:1.8rem;}
 .bcard .body{padding:20px;}
-.bcard .cat{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+.bcard .cat{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
 .bcard h3{font-size:1.08rem;margin:7px 0;}
 .bcard p{color:var(--text-mid);font-size:.88rem;margin-bottom:11px;}
 .bcard a.more{color:var(--ink);font-weight:600;font-size:.87rem;border-bottom:2px solid var(--accent);padding-bottom:1px;}
