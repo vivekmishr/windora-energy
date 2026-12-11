@@ -162,9 +162,23 @@ form .f{margin-bottom:16px}
 .home-hero .btn-ghost{color:inherit;border-color:currentColor}
 .home-hero .btn-ghost:hover{background:var(--on-ink-deep);color:var(--ink-deep)}
 .tile{font-family:inherit}
-.site-head .logo img{width:36px;height:36px;float:left;margin-right:10px}
+.site-head .logo img{width:36px;height:36px}
 .site-head .logo{display:flex;align-items:center;gap:10px}
 .site-head .logo>span{display:block}
 .site-foot .areas{margin-top:28px;padding-top:18px;border-top:1px solid rgba(243,246,244,.15);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px}
 .site-foot .areas b{color:var(--amber);font-weight:700}
 .lang:hover{color:var(--brand)}
+
+/* Header on small phones (2026-12-11): the tagline wrapped onto two lines
+   below 414px and the Call button ran past the screen edge at 320px.
+   The logo img no longer adds margin on top of the flex gap. */
+.logo small{white-space:nowrap}
+@media(max-width:400px){
+  .nav{gap:10px}
+  .site-head .btn{padding:12px 14px}
+  .logo small{letter-spacing:.02em}
+}
+@media(max-width:359px){
+  .site-head .btn{padding:12px}
+  .site-head .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
