@@ -581,11 +581,12 @@ PAGE = """<!DOCTYPE html>
             <span><span class="bt">FASTag<span class="in">Service</span></span><span class="bs">Issue · Recharge · KYC</span></span>
         </a>
         <ul class="nav-menu" id="navMenu">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#services">Services</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services/">Services</a></li>
             <li><a href="/banks/">Banks</a></li>
-            <li><a href="../blog/index.html">Guides</a></li>
-            <li><a href="../index.html#contact" class="nav-cta">Get FASTag</a></li>
+            <li><a href="/pricing">Charges</a></li>
+            <li><a href="/blog/">Guides</a></li>
+            <li><a href="/#contact" class="nav-cta">Get FASTag</a></li>
         </ul>
         <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>

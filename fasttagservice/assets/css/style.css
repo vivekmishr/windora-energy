@@ -3,30 +3,31 @@
    Light, flat design system
    ========================================================================== */
 :root{
-  --ink:#10202B;
-  --text:#10202B;
-  --text-mid:#4B5A63;
-  --text-soft:#6B7A83;
+  /* Theme: Trust Blue, chosen 2026-12-11 (see fasttagservice-seo/patches/themes_2026-12-11.py). */
+  --ink:#0E1726;
+  --text:#0E1726;
+  --text-mid:#475467;
+  --text-soft:#5D6B80;
   --bg:#FFFFFF;
-  --bg-2:#F3F6F4;
+  --bg-2:#F5F7FB;
   --surface:#FFFFFF;
-  --surface-300:#E6ECE8;
-  --line:#D5DDD8;
-  --line-2:#7D8B85;
+  --surface-300:#E6EBF3;
+  --line:#DCE2EC;
+  --line-2:#7B8799;
 
-  --accent:#0B6E3A;
-  --accent-dark:#08562D;
-  --accent-soft:#E3F3EA;
+  --accent:#2251CC;
+  --accent-dark:#1A3FA3;
+  --accent-soft:#E8EEFC;
   --on-brand:#FFFFFF;
-  --green:#0B6E3A;
+  --green:#2251CC;
   --wa:#1A7F45;
   --on-whatsapp:#FFFFFF;
-  --amber:#F2B705;
-  --amber-tint:#FFF4CF;
+  --amber:#F59E0B;
+  --amber-tint:#FEF3C7;
   --danger:#B42318;
   --danger-tint:#FDECEA;
   --focus:#1D5FD1;
-  --ink-deep:#10202B;
+  --ink-deep:#0E1A33;
   --on-ink-deep:#F3F6F4;
 
   /* Redesign token names, aliased so home.css can use them verbatim. */
@@ -39,8 +40,8 @@
   --navy:var(--ink-deep); --navy-dark:var(--ink-deep);
   --blue:var(--accent); --blue-dark:var(--accent-dark); --cyan-light:var(--amber);
 
-  --r-sm:6px; --r-md:12px; --r-lg:20px; --r-pill:999px;
-  --radius-sm:6px; --radius-md:12px; --radius-lg:20px; --radius-pill:999px;
+  --r-sm:4px; --r-md:8px; --r-lg:12px; --r-pill:999px;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-pill:999px;
   --container:1120px;
   --max:1120px;
   --header-h:64px;
@@ -54,12 +55,14 @@
   --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root{
-  --ink:#EEF3F1; --text:#EEF3F1; --text-mid:#A9B8B2; --text-soft:#8A9A94;
-  --bg:#0D1820; --bg-2:#14222C; --surface:#0D1820; --surface-300:#1D2F3B;
-  --line:#2A3D49; --line-2:#6F8590;
-  --accent:#3FBF7A; --accent-dark:#6FD69C; --accent-soft:#123A27; --on-brand:#0B1A12;
-  --amber-tint:#3A3010; --ink-deep:#1E3140; --wa:#25D366; --on-whatsapp:#0B1A12;
+  --ink:#EDF1F8; --text:#EDF1F8; --text-mid:#AAB5C8; --text-soft:#8B97AB;
+  --bg:#0B1220; --bg-2:#111A2E; --surface:#0B1220; --surface-300:#1A2540;
+  --line:#24304A; --line-2:#6C7A93;
+  --accent:#7AA2FF; --accent-dark:#A3BEFF; --accent-soft:#16254A; --on-brand:#0B1220;
+  --amber-tint:#3A2A08; --ink-deep:#14203A; --wa:#25D366; --on-whatsapp:#0B1A12;
   --danger:#FF8A7A; --danger-tint:#3A1814; --focus:#8DB4FF;
+ --green:#7AA2FF;
+ --amber:#F59E0B;
 }}
 
 *{margin:0;padding:0;box-sizing:border-box;}

@@ -29,6 +29,17 @@
     });
   }
 
+  // Mark the menu item for the section this page belongs to.
+  if (menu) {
+    var path = location.pathname;
+    var section = { '/services': '/services/', '/banks': '/banks/', '/pricing': '/pricing', '/blog': '/blog/', '/help': '/blog/' };
+    var current = path === '/' ? '/' : null;
+    Object.keys(section).forEach(function (prefix) { if (path.indexOf(prefix) === 0) current = section[prefix]; });
+    menu.querySelectorAll('a:not(.nav-cta)').forEach(function (a) {
+      if (current && a.getAttribute('href') === current) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+    });
+  }
+
   // Scroll-spy active nav link
   var sections = document.querySelectorAll('section[id]');
   var links = document.querySelectorAll('.nav-menu a[href^="#"]');
