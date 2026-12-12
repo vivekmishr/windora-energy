@@ -1,29 +1,112 @@
-# Cloudflare's "Managed robots.txt" feature injects a block of AI-crawler rules
-# ABOVE this file's contents, and that block contains:
+# robots.txt for fasttagservice.in
 #
-#     User-agent: Google-Extended
-#     Disallow: /
+# Search engines may crawl and index every page. AI training crawlers are
+# blocked. Google-Extended is allowed on purpose: it lets Google use these pages
+# for Gemini and Gemini app answers. It does not affect Google Search or
+# AI Overviews, which use Googlebot.
 #
-# Google-Extended governs whether Google may use these pages to ground AI
-# Overviews -- the answer panel that sits above the ordinary results. Blocking it
-# keeps this site out of precisely the surface its FAQ and local city content is
-# built to answer, so it is re-permitted below.
-#
-# Google merges groups that share a user-agent, and where an Allow and a Disallow
-# match a URL with equal specificity it applies the least restrictive rule. The
-# group below therefore re-permits Google-Extended despite the injected Disallow.
-#
-# This is a workaround, not the fix. The fix is to disable or edit the managed
-# block in the Cloudflare dashboard for this zone. The other AI crawlers that
-# block disallows (GPTBot, ClaudeBot, CCBot and the rest) are left blocked on
-# purpose -- only Google-Extended is re-permitted here.
+# The AI-crawler list below was copied from Cloudflare's managed robots.txt on
+# 2026-12-12 so the site keeps the same blocks once that Cloudflare setting is
+# turned off. Content-Signal follows https://contentsignals.org/.
+
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+Disallow: /.git/
 
 User-agent: Google-Extended
 Allow: /
 
-User-agent: *
-Allow: /
+# AI training and other blocked crawlers
+User-agent: Amazonbot
+Disallow: /
 
-Disallow: /.git/
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: AwarioSmartBot
+User-agent: AwarioRssBot
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
+User-agent: QualifiedBot
+Disallow: /
+
+User-agent: Cotoyogi
+Disallow: /
+
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: atlassian-bot
+Disallow: /
+
+User-agent: FishBot
+Disallow: /
+
+User-agent: BorderxBot
+Disallow: /
+
+User-agent: NavuBot
+Disallow: /
+
+User-agent: SemrushBot-SWA
+Disallow: /
+
+User-agent: WARDBot
+Disallow: /
+
+User-agent: magpie-crawler
+Disallow: /
+
+User-agent: KimiBot
+Disallow: /
+
+User-agent: CitibotSiteCrawler
+Disallow: /
 
 Sitemap: https://fasttagservice.in/sitemap.xml
