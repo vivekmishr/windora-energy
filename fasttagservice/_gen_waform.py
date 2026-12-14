@@ -16,14 +16,14 @@ import pathlib, re
 
 WA_SVG = '<svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg>'
 
-NOTE = '''                    <p class="form-note">Your details come straight to us — we'll reply within working hours. In a hurry? Call or WhatsApp +91 94521 81700.</p>'''
+NOTE = '''                    <p class="form-note">Your details come straight to us — we'll reply within working hours. In a hurry? Call or WhatsApp +91 91989 77230.</p>'''
 NOTE_NEW = NOTE + '''
-                    <a href="https://wa.me/919452181700" class="btn btn-wa" id="formWaFail" target="_blank" rel="noopener" hidden style="width:100%;margin-top:10px">''' + WA_SVG + ''' Send it on WhatsApp instead</a>'''
+                    <a href="https://wa.me/919198977230" class="btn btn-wa" id="formWaFail" target="_blank" rel="noopener" hidden style="width:100%;margin-top:10px">''' + WA_SVG + ''' Send it on WhatsApp instead</a>'''
 
 DONE = '''                    <p class="sub">Your request has reached us. We'll be in touch on the phone number you shared, shortly.</p>
                 </div>'''
 DONE_NEW = '''                    <p class="sub">Your request has reached us. We'll be in touch on the phone number you shared, shortly.</p>
-                    <a href="https://wa.me/919452181700" class="btn btn-wa" id="formWa" target="_blank" rel="noopener">''' + WA_SVG + ''' Send it on WhatsApp too</a>
+                    <a href="https://wa.me/919198977230" class="btn btn-wa" id="formWa" target="_blank" rel="noopener">''' + WA_SVG + ''' Send it on WhatsApp too</a>
                     <p class="fineprint" style="margin-top:10px">One tap and the same details reach us instantly — worth doing if it is urgent.</p>
                 </div>'''
 

@@ -30,7 +30,7 @@ def mbar(href, hindi):
     call = 'कॉल करें' if hindi else 'Call'
     label = 'संपर्क' if hindi else 'Quick contact'
     return ('<div class="mbar" aria-label="' + label + '">\n'
-            '  <a class="btn btn-ghost" href="tel:+919452181700"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> ' + call + '</a>\n'
+            '  <a class="btn btn-ghost" href="tel:+919198977230"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> ' + call + '</a>\n'
             '  <a class="btn btn-wa" href="' + href + '" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg> WhatsApp</a>\n'
             '</div>')
 

@@ -31,8 +31,8 @@ NAV = SRC[SRC.index('<nav class="navbar"'):SRC.index('</nav>') + 6]
 FOOT = SRC[SRC.index('<footer class="footer">'):SRC.index('</footer>') + len('</footer>')]
 assert 'nav-menu' in NAV and 'disclaimer' in FOOT, "nav/footer lift failed"
 
-WA = "919452181700"
-PHONE_D = "+91 94521 81700"
+WA = "919198977230"
+PHONE_D = "+91 91989 77230"
 WA_TEXT = "Hi%2C%20mujhe%20FASTag%20me%20help%20chahiye"
 
 # --- the guides -------------------------------------------------------------
@@ -520,7 +520,7 @@ TPL = """<!DOCTYPE html>
 @FAQ@@RELATED@
 @FOOT@
 <div class="mbar" aria-label="Quick contact">
-  <a class="btn btn-ghost" href="tel:+919452181700"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> Call</a>
+  <a class="btn btn-ghost" href="tel:+919198977230"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> Call</a>
   <a class="btn btn-wa" href="https://wa.me/@WA@?text=@WATEXT@" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg> WhatsApp</a>
 </div>
 <script src="/assets/js/main.js"></script>

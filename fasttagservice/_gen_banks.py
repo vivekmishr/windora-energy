@@ -205,7 +205,7 @@ def service_ld(b):
           "serviceType": "FASTag recharge, KYC update, replacement and status check assistance",
           "provider": {"@type": "Organization", "@id": "https://fasttagservice.in/#organization",
                        "name": "FASTag Service", "url": "https://fasttagservice.in/",
-                       "telephone": "+91-94521-81700"},
+                       "telephone": "+91-91989-77230"},
           "areaServed": {"@type": "Country", "name": "India"},
           "url": "https://fasttagservice.in/banks/%s" % b["slug"]}
     return ('    <script type="application/ld+json">\n    ' + json.dumps(ld, ensure_ascii=False)
