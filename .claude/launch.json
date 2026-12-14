@@ -24,6 +24,21 @@
         "fasttagservice"
       ],
       "port": 5174
+    },
+    {
+      "name": "vehicle-services",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5188",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "vehicle-services"
+      ],
+      "port": 5188,
+      "autoPort": false
     }
   ]
 }
