@@ -17,7 +17,7 @@ it for anything legal; it is service copy, not a contract.
 """
 import pathlib, html, json
 
-WA, PHONE_D = "919452181700", "+91 94521 81700"
+WA, PHONE_D = "919198977230", "+91 91989 77230"
 ADDR = "शिवराज नगर, रहाटणी, पिंपरी-चिंचवड, महाराष्ट्र 411017"
 
 PAGES = [
@@ -265,7 +265,7 @@ TPL = """<!DOCTYPE html>
 </footer>
 
 <div class="mbar" aria-label="संपर्क">
-  <a class="btn btn-ghost" href="tel:+919452181700"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> कॉल करें</a>
+  <a class="btn btn-ghost" href="tel:+919198977230"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> कॉल करें</a>
   <a class="btn btn-wa" href="https://wa.me/{wa}?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg> WhatsApp</a>
 </div>
 <script src="/assets/js/main.js"></script>

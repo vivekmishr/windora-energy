@@ -21,7 +21,7 @@ Idempotent: the block lives between HTML markers and is replaced wholesale.
 """
 import pathlib, re
 
-WA = "919452181700"
+WA = "919198977230"
 START, END = "<!-- vcheck:start -->", "<!-- vcheck:end -->"
 
 # per language: heading, sub, placeholder, button, error, WhatsApp message, note

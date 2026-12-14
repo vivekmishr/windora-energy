@@ -13,7 +13,7 @@ NAV = SRC[SRC.index("<body>") + len("<body>"):SRC.index('<header class="subhero"
 FOOT = SRC[SRC.index('<footer class="footer">'):]
 GA = SRC[SRC.index("    <!-- Google Analytics 4 -->"):SRC.index("</head>")]
 
-WA = "https://wa.me/919452181700?text="
+WA = "https://wa.me/919198977230?text="
 
 
 def icon(name):
@@ -98,7 +98,7 @@ def page(*, path, crumb, title, desc, h1, lead, ic, intro_html, eyebrow, grid_ti
         <p>{lead}</p>
         <div class="hero-ctas">
             <a href="{WA}Hi%2C%20I%20need%20FASTag%20service" class="btn btn-wa">{icon("i-whatsapp")} WhatsApp us</a>
-            <a href="tel:+919452181700" class="btn btn-ghost">{icon("i-phone")} +91 94521 81700</a>
+            <a href="tel:+919198977230" class="btn btn-ghost">{icon("i-phone")} +91 91989 77230</a>
         </div>
     </div>
 </header>

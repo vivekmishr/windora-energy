@@ -181,7 +181,7 @@
       if (v) lines.push(n + ': ' + v);
     });
     lines.push('Page: ' + location.pathname);
-    return 'https://wa.me/919452181700?text=' + encodeURIComponent(lines.join('\n'));
+    return 'https://wa.me/919198977230?text=' + encodeURIComponent(lines.join('\n'));
   }
 
   // Contact form -> email (FormSubmit). Email is the only delivery path,

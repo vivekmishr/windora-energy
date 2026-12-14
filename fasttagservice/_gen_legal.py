@@ -99,14 +99,14 @@ page("about",
 CONTACT_LD = '    <script type="application/ld+json">\n    ' + json.dumps({
     "@context": "https://schema.org", "@type": "LocalBusiness",
     "@id": "https://fasttagservice.in/#organization", "name": "FASTag Service",
-    "url": "https://fasttagservice.in/", "telephone": "+91-94521-81700",
+    "url": "https://fasttagservice.in/", "telephone": "+91-91989-77230",
     "address": {"@type": "PostalAddress", "streetAddress": "Shivraj Nagar, Rahatani",
                 "addressLocality": "Pimpri-Chinchwad", "addressRegion": "Maharashtra",
                 "postalCode": "411017", "addressCountry": "IN"},
     "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         "opens": "08:00", "closes": "21:00"},
-    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-94521-81700",
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-91989-77230",
                      "contactType": "customer service", "areaServed": "IN",
                      "availableLanguage": ["en", "hi"]}}, ensure_ascii=False) + '\n    </script>\n'
 

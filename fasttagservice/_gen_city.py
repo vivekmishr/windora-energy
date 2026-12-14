@@ -12,8 +12,8 @@ def _esc(x):
     return html.escape(html.unescape(x))
 
 
-WA = "919452181700"
-PHONE_D = "+91 94521 81700"
+WA = "919198977230"
+PHONE_D = "+91 91989 77230"
 
 # slug, name, state, state_code, rto, corridors[], areas[], intro, context, nearby[]
 CITIES = [
@@ -677,7 +677,7 @@ PAGE = """<!DOCTYPE html>
 </footer>
 
 <div class="mbar" aria-label="Quick contact">
-  <a class="btn btn-ghost" href="tel:+919452181700"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> Call</a>
+  <a class="btn btn-ghost" href="tel:+919198977230"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-phone"/></svg> Call</a>
   <a class="btn btn-wa" href="https://wa.me/{wa}?text=Hi%2C%20I%20need%20help%20with%20FASTag" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"/></svg> WhatsApp</a>
 </div>
 <script src="/assets/js/main.js"></script>
@@ -939,10 +939,10 @@ for _c in CITIES:
 # Organization, so the shared @id stays consistent across both forms.
 ORG_PROVIDER = ('{"@type":"Organization","@id":"https://fasttagservice.in/#organization",'
                 '"name":"FASTag Service","url":"https://fasttagservice.in/",'
-                '"telephone":"+91-94521-81700"}')
+                '"telephone":"+91-91989-77230"}')
 LOCAL_PROVIDER = ('{"@type":"LocalBusiness","@id":"https://fasttagservice.in/#organization",'
                   '"name":"FASTag Service","url":"https://fasttagservice.in/",'
-                  '"telephone":"+91-94521-81700",'
+                  '"telephone":"+91-91989-77230",'
                   '"address":{"@type":"PostalAddress","streetAddress":"Shivraj Nagar, Rahatani",'
                   '"addressLocality":"Pimpri-Chinchwad","addressRegion":"Maharashtra",'
                   '"postalCode":"411017","addressCountry":"IN"},'
