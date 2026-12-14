@@ -25,9 +25,9 @@ SITE = {
     "name": "VahanDesk",                  # placeholder brand until the domain is final
     "domain": "vahandesk.in",             # placeholder domain: change here, rebuild
     "tagline": "RC · CHALLAN · FASTAG",
-    "phone": "+91 94521 81700",
-    "tel": "+919452181700",
-    "wa": "919452181700",
+    "phone": "+91 91989 77230",
+    "tel": "+919198977230",
+    "wa": "919198977230",
     "email": "support@vahandesk.in",
     "fastag_url": "https://fasttagservice.in/",
     "hours": "8 am to 9 pm, all 7 days",
