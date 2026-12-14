@@ -22,11 +22,14 @@ python3 -m http.server 5188 --bind 127.0.0.1 --directory vehicle-services
 
 ## Deploy
 
+Live (pre-launch, noindex): https://vahandesk.pages.dev, Cloudflare Pages project `vahandesk`.
+When the real domain is connected, set `SITE["launched"] = True` and rebuild so search engines can index it.
+
 Any static host works. For Cloudflare Pages, make a **new** Pages project, not the
 `fasttagservice` one:
 
 ```bash
-wrangler pages deploy vehicle-services --project-name=<new-project> --branch=main
+wrangler pages deploy <copy of vehicle-services without _build.py and README.md> --project-name=vahandesk --branch=main
 ```
 
 `_headers` sets the security headers and keeps `/admin/` out of search engines.

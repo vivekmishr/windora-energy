@@ -1,6 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /admin/
-Disallow: /track-order/
-
-Sitemap: https://vahandesk.in/sitemap.xml
+Disallow: /

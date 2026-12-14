@@ -32,6 +32,9 @@ SITE = {
     "fastag_url": "https://fasttagservice.in/",
     "hours": "8 am to 9 pm, all 7 days",
     "operator": "FASTag Service",         # the business that runs this site
+    # False until the real domain is connected: every page is noindex and
+    # robots.txt blocks crawlers, so the placeholder name never gets indexed.
+    "launched": False,
 }
 
 # Customer prices in rupees, inclusive of GST. Provider cost is tracked in the
@@ -171,7 +174,7 @@ def footer() -> str:
 def page(path: str, title: str, desc: str, body: str, *, noindex: bool = False,
          schema: list | None = None, css: str = "site", chrome: bool = True) -> None:
     url = f"{BASE}/{path}" if path else f"{BASE}/"
-    robots = "noindex, nofollow" if noindex else "index, follow, max-image-preview:large"
+    robots = "noindex, nofollow" if noindex or not SITE["launched"] else "index, follow, max-image-preview:large"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in (schema or []))
     cfg = json.dumps({"wa": SITE["wa"], "prices": PRICES})
     full_title = title if SITE["name"] in title else f"{title} | {SITE['name']}"
@@ -709,10 +712,15 @@ def build_static() -> None:
     urls = "".join(f"<url><loc>{BASE}/{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in INDEXABLE)
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
-    (OUT / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /track-order/\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    if SITE["launched"]:
+        robots = f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /track-order/\n\nSitemap: {BASE}/sitemap.xml\n"
+        prelaunch = ""
+    else:
+        robots = "User-agent: *\nDisallow: /\n"
+        prelaunch = "  X-Robots-Tag: noindex, nofollow\n"
+    (OUT / "robots.txt").write_text(robots, encoding="utf-8")
     (OUT / "_headers").write_text("""/*
-  X-Frame-Options: SAMEORIGIN
+""" + prelaunch + """  X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000
