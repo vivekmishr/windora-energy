@@ -182,3 +182,11 @@ form .f{margin-bottom:16px}
   .site-head .btn{padding:12px}
   .site-head .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+
+/* order form */
+.order-grid{display:grid;gap:0 16px}
+@media(min-width:600px){.order-grid{grid-template-columns:1fr 1fr}}
+.home select{appearance:auto}
+.invalid select,.invalid textarea{border-color:var(--danger)}
+.hero-order{margin:14px 0 0;font-weight:700}
+.hero-order a{color:inherit;text-decoration:underline;text-underline-offset:3px}

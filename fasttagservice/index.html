@@ -167,6 +167,7 @@
         <a class="btn btn-wa" href="https://wa.me/919198977230?text=Hi%2C%20I%20need%20help%20with%20FASTag" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp us</a>
         <a class="btn btn-ghost" href="tel:+919198977230"><svg class="icon"><use href="#i-phone"/></svg>+91 91989 77230</a>
       </div>
+      <p class="hero-order"><a href="#order">Order a new FASTag online &rarr;</a></p>
       <ul class="chips">
         <li><svg class="icon"><use href="#i-check"/></svg>All NETC banks</li>
         <li><svg class="icon"><use href="#i-check"/></svg>New tag active same day</li>
@@ -308,8 +309,45 @@
   </div>
 </section>
 
+<!-- ORDER NEW FASTAG -->
+<section id="order">
+  <div class="wrap home-contact">
+    <div>
+      <h2>Order a new FASTag</h2>
+      <p class="lead">Fill in your details. It opens WhatsApp with your order ready to send, then you send your documents in the same chat.</p>
+      <form id="orderForm" novalidate>
+        <div class="order-grid">
+          <div class="f"><label for="oname">Full name <span class="hi" style="display:inline">(as on RC)</span></label><input id="oname" name="name" autocomplete="name" required><p class="err">Please enter your name.</p></div>
+          <div class="f"><label for="ophone">Mobile number</label><input id="ophone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required><p class="err">Enter a 10-digit mobile number.</p></div>
+          <div class="f"><label for="oreg">Is the vehicle registered?</label><select id="oreg" name="registered"><option value="yes">Yes, it has a number plate</option><option value="no">New vehicle, no number yet</option></select></div>
+          <div class="f" id="ovehF"><label for="oveh">Vehicle number</label><input id="oveh" class="plate" name="vehicle" placeholder="MH 14 AB 1234" autocapitalize="characters" maxlength="13"><p class="err">Enter your vehicle number, like MH14AB1234.</p></div>
+          <div class="f"><label for="otype">Vehicle type</label><select id="otype" name="type"><option>Car / jeep / van</option><option>Light commercial (LCV, mini truck, pickup)</option><option>Bus or truck (2 axle)</option><option>Truck (3 axle)</option><option>Multi-axle truck (4 to 6 axle)</option><option>Oversized vehicle (7+ axle)</option><option>Tractor / construction machine</option></select></div>
+          <div class="f"><label for="obank">Preferred bank <span class="hi" style="display:inline">(optional)</span></label><select id="obank" name="bank"><option value="">Any, suggest the best</option><option>SBI</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option><option>IDFC FIRST Bank</option><option>Bank of Baroda</option><option>Airtel Payments Bank</option><option>Other</option></select></div>
+          <div class="f"><label for="ocity">City</label><input id="ocity" name="city" autocomplete="address-level2" required><p class="err">Please enter your city.</p></div>
+          <div class="f"><label for="opin">PIN code</label><input id="opin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6 digits" required><p class="err">Enter a 6-digit PIN code.</p></div>
+        </div>
+        <div class="f"><label for="oaddr">Address for the tag <span class="hi" style="display:inline">(optional)</span></label><textarea id="oaddr" name="address" autocomplete="street-address"></textarea></div>
+        <div class="f"><label for="onote">Anything else? <span class="hi" style="display:inline">(optional)</span></label><textarea id="onote" name="details" placeholder="For example: need it today, old tag is blacklisted"></textarea></div>
+        <button class="btn btn-wa btn-block" type="submit"><svg class="icon"><use href="#i-wa"/></svg>Send order on WhatsApp</button>
+        <p class="safe"><svg class="icon"><use href="#i-shield"/></svg><span>Nothing is sent to this website: your details only go into the WhatsApp message you choose to send. We will <b>never</b> ask for your OTP, bank password or card details.</span></p>
+      </form>
+      <div class="ok" id="orderOk" role="status"><h3>Almost done.</h3><p style="margin:6px 0 0">Press send in WhatsApp, then send your documents in the same chat. If WhatsApp didn't open, call us on <a href="tel:+919198977230">+91 91989 77230</a>.</p></div>
+    </div>
+    <div>
+      <h2>Keep these ready</h2>
+      <p class="lead">Send clear photos in the WhatsApp chat after your order.</p>
+      <ul class="info">
+        <li><svg class="icon"><use href="#i-id"/></svg><div><b>RC, both sides</b><br>For a new vehicle without a number, the sale invoice instead.</div></li>
+        <li><svg class="icon"><use href="#i-truck"/></svg><div><b>Photo of the vehicle</b><br>Front side, with the number plate visible.</div></li>
+        <li><svg class="icon"><use href="#i-id"/></svg><div><b>Your ID</b><br>Aadhaar, PAN or driving licence of the RC owner.</div></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><div><b>We confirm the price first</b><br>Tag cost, deposit, first recharge and our fee, before you pay anything.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" class="band">
   <div class="wrap home-contact">
     <div>
       <h2>Request a callback</h2>
@@ -347,6 +385,7 @@
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="/services/new-fastag">New FASTag</a></li>
+        <li><a href="/fastag-dealer">FASTag dealer</a></li>
         <li><a href="/services/fastag-recharge">Recharge</a></li>
         <li><a href="/services/fastag-kyc-update">KYC update</a></li>
         <li><a href="/services/fastag-replacement">Replacement</a></li>
@@ -406,6 +445,7 @@ function pick(id, scroll){
       <ul>${s.send.map(x=>`<li>${x}</li>`).join("")}</ul>
       <p style="margin:12px 0 0"><b>Cost:</b> <span style="color:var(--ink-muted)">${s.price}</span></p>
       ${s.url?`<p style="margin:8px 0 0"><a href="${'/services/'+s.url}">More about ${s.name.toLowerCase()} →</a></p>`:""}
+      ${s.id==="new"?`<p style="margin:8px 0 0"><a href="#order"><b>Fill the order form →</b></a></p>`:""}
     </div>
     <form class="row" id="quick" novalidate>
       <div id="qf"><label for="qplate">Vehicle number</label>
@@ -446,6 +486,34 @@ $("#callForm").addEventListener("submit", e => {
   const svc = sel.options[sel.selectedIndex].text, veh = cleanPlate($("#cveh").value), msg = $("#cmsg").value.trim();
   window.open(wa(`Hi, I'm ${name.value.trim()} (${digits}). I need: ${svc}.${veh?` Vehicle: ${veh}.`:""}${msg?` ${msg}`:""} Please call me back.`), "_blank", "noopener");
   form.style.display = "none"; $("#ok").classList.add("show");
+});
+$("#oreg").addEventListener("change", () => {
+  const isNew = $("#oreg").value === "no";
+  $("#ovehF").hidden = isNew; $("#ovehF").classList.remove("invalid");
+});
+$("#orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const form = e.target, v = id => $(id).value.trim();
+  const isNew = $("#oreg").value === "no";
+  const digits = $("#ophone").value.replace(/\D/g,"").slice(-10), plate = cleanPlate($("#oveh").value), pin = $("#opin").value.replace(/\D/g,"");
+  const checks = [["#oname", !!v("#oname")], ["#ophone", digits.length === 10], ["#oveh", isNew || validPlate(plate)], ["#ocity", !!v("#ocity")], ["#opin", /^[1-9]\d{5}$/.test(pin)]];
+  checks.forEach(([id, ok]) => $(id).closest(".f").classList.toggle("invalid", !ok));
+  const bad = checks.find(([, ok]) => !ok);
+  if (bad) { $(bad[0]).focus(); return; }
+  const lines = [
+    "Hi, I want to order a new FASTag.",
+    `Name: ${v("#oname")}`,
+    `Mobile: ${digits}`,
+    `Vehicle: ${isNew ? "New vehicle, no number yet" : plate}`,
+    `Type: ${v("#otype")}`,
+    `Bank: ${v("#obank") || "Any"}`,
+    `City: ${v("#ocity")} - ${pin}`,
+  ];
+  if (v("#oaddr")) lines.push(`Address: ${v("#oaddr")}`);
+  if (v("#onote")) lines.push(`Note: ${v("#onote")}`);
+  lines.push("I will send the RC, vehicle photo and ID in this chat.");
+  window.open(wa(lines.join("\n")), "_blank", "noopener");
+  form.style.display = "none"; $("#orderOk").classList.add("show");
 });
 $("#year").textContent = new Date().getFullYear();
 </script>
